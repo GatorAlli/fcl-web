@@ -1,13 +1,14 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { Suspense } from "react";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { pageCopy } from "@/lib/seo-copy";
 import { ProjectGallery } from "@/components/site/project-gallery";
 import Link from "next/link";
 import { DisplayText } from "@/components/site/display-text";
 export const metadata = sitePageMetadata(
   "/projects",
-  "Reference Projects",
-  "See Felix Controls Limited engineering projects in transport, pharmaceuticals, healthcare, commercial developments and institutions.",
+  pageCopy.projects.title,
+  pageCopy.projects.description,
 );
 export default function Projects() {
   return (

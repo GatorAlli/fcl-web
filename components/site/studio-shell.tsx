@@ -15,6 +15,7 @@ import {
 } from "@/lib/company-profile";
 import { FooterPrivacyLinks } from "./analytics-consent";
 import { DirectionIcon } from "./direction-icon";
+import { businessDetails } from "@/lib/business-details";
 
 export function ActionChevron() {
   return (
@@ -599,6 +600,16 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 Dhaka 1208, Bangladesh
               </AnimatedCopy>
             </address>
+            <span className="footer-data-label">Office hours</span>
+            <span>{businessDetails.hoursText}</span>
+            <span className="footer-data-label">Follow us</span>
+            <a
+              href={businessDetails.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facebook
+            </a>
           </div>
         </div>
         <FooterPrivacyLinks />

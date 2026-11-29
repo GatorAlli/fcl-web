@@ -1,13 +1,14 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { pageCopy } from "@/lib/seo-copy";
 import Link from "next/link";
 import { solutions } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
 export const metadata = sitePageMetadata(
   "/solutions",
-  "Solutions & Systems",
-  "Explore building management, industrial automation, lighting, fire protection, security, parking, home automation and HVAC solutions from Felix Controls Limited.",
+  pageCopy.solutions.title,
+  pageCopy.solutions.description,
 );
 export default function Solutions() {
   return (

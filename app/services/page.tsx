@@ -1,14 +1,15 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { pageCopy } from "@/lib/seo-copy";
 import Link from "next/link";
 import { profileResources } from "@/lib/profile-content";
 import { serviceStages } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
 export const metadata = sitePageMetadata(
   "/services",
-  "Engineering Services & Support",
-  "Explore how Felix Controls Limited designs, implements, commissions and supports integrated engineering systems for buildings and industrial facilities.",
+  pageCopy.services.title,
+  pageCopy.services.description,
 );
 export default function Services() {
   return (
@@ -16,7 +17,7 @@ export default function Services() {
       <Breadcrumbs items={[{ label: "Services" }]} />
       <PageIntro
         label="ENGINEERING, IMPLEMENTATION & SUPPORT"
-        title="What we do?"
+        title="Engineering services and support"
         image="sector-industry"
         imageHref="/contact"
 

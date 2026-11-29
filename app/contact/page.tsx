@@ -2,12 +2,14 @@ import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { Suspense } from "react";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { pageCopy } from "@/lib/seo-copy";
 import { DisplayText } from "@/components/site/display-text";
 import { EnquiryForm } from "@/components/site/enquiry-form";
+import { businessDetails } from "@/lib/business-details";
 export const metadata = sitePageMetadata(
   "/contact",
-  "Contact",
-  "Contact Felix Controls Limited in Dhaka to discuss your building systems or engineering project by email, phone or the website’s enquiry draft.",
+  pageCopy.contact.title,
+  pageCopy.contact.description,
 );
 export default function Contact() {
   return (
@@ -94,6 +96,14 @@ export default function Contact() {
                   >
                     <AnimatedCopy>+880 2 222240073</AnimatedCopy>
                   </a>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <AnimatedCopy>Office hours</AnimatedCopy>
+                </dt>
+                <dd>
+                  <AnimatedCopy>{businessDetails.hoursText}</AnimatedCopy>
                 </dd>
               </div>
               <div>

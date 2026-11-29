@@ -1,14 +1,15 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { pageCopy } from "@/lib/seo-copy";
 import Link from "next/link";
 import { profileSectorIntro } from "@/lib/profile-content";
 import { sectors } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
 export const metadata = sitePageMetadata(
   "/sectors",
-  "Sectors",
-  "See how Felix Controls Limited brings integrated building systems to commercial, industrial, healthcare and other settings.",
+  pageCopy.sectors.title,
+  pageCopy.sectors.description,
 );
 export default function Sectors() {
   return (
@@ -16,7 +17,7 @@ export default function Sectors() {
       <Breadcrumbs items={[{ label: "Sectors" }]} />
       <PageIntro
         label="UNDERSTANDING YOUR BUSINESS"
-        title="Understanding Your Business Needs"
+        title="Sectors we serve"
         image="sector-commercial"
         imageHref="/sectors/commercial"
         text={profileSectorIntro}

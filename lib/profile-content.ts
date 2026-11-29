@@ -38,7 +38,7 @@ export const profileSolutions: Record<string, ProfileSolution> = {
   },
   "home-automation": {
     "page": 10,
-    "title": "Home Automation & Lighting Control System",
+    "title": "Home Automation System",
     "brands": [
       "control4"
     ],
@@ -67,7 +67,7 @@ export const profileSolutions: Record<string, ProfileSolution> = {
   },
   "fire-detection": {
     "page": 12,
-    "title": "Life Safety & Critical Asset Protection",
+    "title": "Fire Detection & Protection",
     "brands": [
       "fike"
     ],

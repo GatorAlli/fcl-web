@@ -7,6 +7,7 @@ import { referenceProjects, brochure } from "@/lib/company-profile";
 import { Breadcrumbs, Photo } from "@/components/site/page-parts";
 import { projectPhotography } from "@/lib/project-photography";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { projectCopy } from "@/lib/seo-copy";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 export function generateStaticParams() {
@@ -18,11 +19,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = referenceProjects.find((p) => p.slug === slug);
   if (!p) notFound();
-  return sitePageMetadata(
-    `/projects/${slug}`,
-    p.title,
-    `${p.title} (${p.description}): a reference project from Felix Controls Limited.`,
-  );
+  const seo = projectCopy[slug];
+  return sitePageMetadata(`/projects/${slug}`, seo.title, seo.description);
 }
 export default async function Project({
   params,

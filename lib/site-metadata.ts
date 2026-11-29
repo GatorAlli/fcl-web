@@ -5,7 +5,7 @@ export const siteOrigin = "https://felixbd.com";
 export const homeTitle = siteName;
 export const titleSuffix = " | Felix Controls";
 export const homeDescription =
-  "Felix Controls Limited. Building management, automation, fire safety and integrated engineering solutions in Bangladesh since 2010.";
+  "Building management, fire safety, security and HVAC control systems in Bangladesh since 2010. Talk to our Dhaka engineers about design and installation.";
 
 const shareImage = {
   url: `${siteOrigin}/assets/felix-social-preview.jpg`,

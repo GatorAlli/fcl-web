@@ -6,6 +6,7 @@ import { ProfileProse } from "@/components/site/profile-prose";
 import { profileSectorFocus } from "@/lib/profile-content";
 import { sectors, solutions } from "@/lib/company-profile";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { sectorCopy } from "@/lib/seo-copy";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 import {
@@ -22,11 +23,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const s = sectors.find((s) => s.slug === slug);
   if (!s) notFound();
-  return sitePageMetadata(
-    `/sectors/${slug}`,
-    s.title,
-    `${s.title}: ${s.intro} See the building systems Felix Controls Limited offers for this sector.`,
-  );
+  const seo = sectorCopy[slug];
+  return sitePageMetadata(`/sectors/${slug}`, seo.title, seo.description);
 }
 export default async function SectorPage({
   params,

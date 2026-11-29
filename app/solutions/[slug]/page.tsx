@@ -10,7 +10,8 @@ import { ProductGallery } from "@/components/site/product-gallery";
 import { ProfileProse } from "@/components/site/profile-prose";
 import { ManufacturerLinks } from "@/components/site/manufacturer-links";
 import { technologyContext } from "@/lib/technology-context";
-import { sitePageMetadata, summarize } from "@/lib/site-metadata";
+import { sitePageMetadata } from "@/lib/site-metadata";
+import { solutionCopy } from "@/lib/seo-copy";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
@@ -21,13 +22,9 @@ export async function generateMetadata({
   params,
 }: PageProps<"/solutions/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const copy = profileSolutions[slug];
-  if (!copy) notFound();
-  return sitePageMetadata(
-    `/solutions/${slug}`,
-    copy.title,
-    summarize(copy.paragraphs[0]),
-  );
+  const seo = solutionCopy[slug];
+  if (!seo) notFound();
+  return sitePageMetadata(`/solutions/${slug}`, seo.title, seo.description);
 }
 export default async function SolutionPage({
   params,
@@ -44,7 +41,7 @@ export default async function SolutionPage({
         data={serviceJsonLd({
           path: `/solutions/${slug}`,
           name: copy.title,
-          description: summarize(copy.paragraphs[0]),
+          description: solutionCopy[slug].description,
           brands: copy.brands.map((id) => manufacturers[id].name),
         })}
       />
@@ -92,7 +89,10 @@ export default async function SolutionPage({
         aria-label={copy.title}
       >
         <div className="solution-overview-copy">
-          <ProfileProse paragraphs={copy.paragraphs} bullets={copy.bullets} />
+          <ProfileProse
+            paragraphs={[solutionCopy[slug].lead, ...copy.paragraphs]}
+            bullets={copy.bullets}
+          />
           <ManufacturerLinks
             brands={
               slug === "building-management"

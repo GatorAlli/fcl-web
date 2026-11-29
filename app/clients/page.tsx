@@ -1,6 +1,7 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { pageCopy } from "@/lib/seo-copy";
 import Link from "next/link";
 import { CompanyLogo } from "@/components/site/company-logo";
 import { brochure, clients } from "@/lib/company-profile";
@@ -8,8 +9,8 @@ import { DisplayText } from "@/components/site/display-text";
 import { Photo } from "@/components/site/page-parts";
 export const metadata = sitePageMetadata(
   "/clients",
-  "Client References",
-  "Explore client references from the Felix Controls Limited company profile and see the organisations behind its engineering projects.",
+  pageCopy.clients.title,
+  pageCopy.clients.description,
 );
 export default function Clients() {
   return (

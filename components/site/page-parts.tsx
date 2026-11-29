@@ -179,7 +179,7 @@ export function SolutionLinks({ items }: { items: Solution[] }) {
     >
       {items.map((s) => (
         <Link key={s.slug} href={`/solutions/${s.slug}`}>
-          <Photo name={s.image} alt="" />
+          <Photo name={s.image} alt={s.short} />
           <div>
             <small>
               <AnimatedCopy>{s.partner}</AnimatedCopy>

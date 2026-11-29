@@ -1,6 +1,7 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { pageCopy } from "@/lib/seo-copy";
 import { manufacturers } from "@/lib/official-sites";
 import { profilePartnerCopy, profilePartnerIntro } from "@/lib/profile-content";
 import { CompanyLogo } from "@/components/site/company-logo";
@@ -8,8 +9,8 @@ import { partners } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro } from "@/components/site/page-parts";
 export const metadata = sitePageMetadata(
   "/partners",
-  "Technology Partners",
-  "Meet the technology partners behind Felix Controls Limited’s building automation, HVAC, lighting, safety and security systems.",
+  pageCopy.partners.title,
+  pageCopy.partners.description,
 );
 export default function Partners() {
   return (

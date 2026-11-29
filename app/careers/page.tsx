@@ -1,12 +1,13 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { pageCopy } from "@/lib/seo-copy";
 import Link from "next/link";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
 export const metadata = sitePageMetadata(
   "/careers",
-  "Careers",
-  "Learn about engineering work at Felix Controls Limited across building systems and industrial automation, and find out how to make a career enquiry.",
+  pageCopy.careers.title,
+  pageCopy.careers.description,
 );
 export default function Careers() {
   return (

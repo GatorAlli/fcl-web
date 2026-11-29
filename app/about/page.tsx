@@ -1,5 +1,6 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { pageCopy } from "@/lib/seo-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { ProfileProse } from "@/components/site/profile-prose";
 import { profileAbout, profileReasons } from "@/lib/profile-content";
@@ -11,8 +12,8 @@ import { brochure } from "@/lib/company-profile";
 
 export const metadata = sitePageMetadata(
   "/about",
-  "About Felix",
-  "Meet the leaders and engineering team at Felix Controls Limited and learn how the company develops and delivers integrated building systems in Bangladesh.",
+  pageCopy.about.title,
+  pageCopy.about.description,
 );
 
 export default function About() {
@@ -31,10 +32,10 @@ export default function About() {
       <section className="pt-10 pb-6" aria-labelledby="who-we-are">
         <header className="about-opening !mb-0 !min-h-0 !pb-0 text-center">
           <p className="section-label">
-            <AnimatedCopy>About Felix</AnimatedCopy>
+            <AnimatedCopy>Who we are</AnimatedCopy>
           </p>
           <h1 id="who-we-are" className="!mb-0 !pb-0">
-            <DisplayText text="Who we are ?" />
+            <DisplayText text="About Felix Controls" />
           </h1>
         </header>
         <div className="profile-content-section mx-auto !mt-4 max-w-5xl !pt-0 [&_.profile-copy]:!max-w-none [&_p]:!max-w-none">
