@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { solutions, sectors, referenceProjects } from "@/lib/company-profile";
 import { canonicalSiteUrl } from "@/lib/site-metadata";
 
+// The site is rebuilt for every release, so the build date marks the last change.
+const lastModified = new Date();
+
 // Opt into one static response without a route segment config.
 export function generateStaticParams() {
   return [{}];
@@ -27,5 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...referenceProjects.map((p) => `/projects/${p.slug}`),
   ].map((path) => ({
     url: canonicalSiteUrl(path),
+    lastModified,
   }));
 }

@@ -11,6 +11,8 @@ import { ProfileProse } from "@/components/site/profile-prose";
 import { ManufacturerLinks } from "@/components/site/manufacturer-links";
 import { technologyContext } from "@/lib/technology-context";
 import { sitePageMetadata, summarize } from "@/lib/site-metadata";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return solutions.map((solution) => ({ slug: solution.slug }));
@@ -38,6 +40,20 @@ export default async function SolutionPage({
   const context = technologyContext[slug];
   return (
     <PageCanvas id="main" className="solution-article profile-article">
+      <JsonLd
+        data={serviceJsonLd({
+          path: `/solutions/${slug}`,
+          name: copy.title,
+          description: summarize(copy.paragraphs[0]),
+          brands: copy.brands.map((id) => manufacturers[id].name),
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Solutions", path: "/solutions" },
+          { name: solution.short, path: `/solutions/${slug}` },
+        ])}
+      />
       <header className="solution-detail-intro fcl-container">
         <div className="solution-meta-row">
           <Breadcrumbs

@@ -12,10 +12,10 @@ import { DisplayText } from "@/components/site/display-text";
 import {
   homeDescription,
   sitePageMetadata,
-  siteTagline,
+  siteName,
 } from "@/lib/site-metadata";
 
-export const metadata = sitePageMetadata("/", siteTagline, homeDescription);
+export const metadata = sitePageMetadata("/", siteName, homeDescription);
 
 export default function Home() {
   return (

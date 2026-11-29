@@ -1,5 +1,7 @@
 /** Verbatim body copy from the supplied Company Profile. Page numbers include the cover.
  * Only paragraph wrapping and typographic quotation marks are normalized.
+ * Solution titles are the page headings: spelling is corrected and two are
+ * reworded to name the service (docs/seo-plan.md, section 5).
  */
 export type ProfileSolution = {
   page: number;
@@ -12,7 +14,7 @@ export type ProfileSolution = {
 export const profileSolutions: Record<string, ProfileSolution> = {
   "building-management": {
     "page": 8,
-    "title": "Integrated Building Managment System",
+    "title": "Integrated Building Management System",
     "brands": [
       "honeywell",
       "trend"
@@ -81,7 +83,7 @@ export const profileSolutions: Record<string, ProfileSolution> = {
   },
   "security": {
     "page": 13,
-    "title": "Integreted Security Management System",
+    "title": "Integrated Security Management System",
     "brands": [
       "rbh"
     ],
@@ -155,7 +157,7 @@ export const profileSolutions: Record<string, ProfileSolution> = {
   },
   "parking": {
     "page": 18,
-    "title": "Parking Guidance & Managment System",
+    "title": "Parking Guidance & Management System",
     "brands": [
       "parkhelp"
     ],

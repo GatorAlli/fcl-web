@@ -6,6 +6,8 @@ import { ProfileProse } from "@/components/site/profile-prose";
 import { profileSectorFocus } from "@/lib/profile-content";
 import { sectors, solutions } from "@/lib/company-profile";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import {
   Breadcrumbs,
   PageIntro,
@@ -34,6 +36,12 @@ export default async function SectorPage({
   if (!s) notFound();
   return (
     <PageCanvas id="main" className="sector-article profile-article">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Sectors", path: "/sectors" },
+          { name: s.title, path: `/sectors/${slug}` },
+        ])}
+      />
       <PageIntro
         label="Sectors"
         title={s.title}

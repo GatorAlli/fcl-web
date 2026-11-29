@@ -7,6 +7,8 @@ import { referenceProjects, brochure } from "@/lib/company-profile";
 import { Breadcrumbs, Photo } from "@/components/site/page-parts";
 import { projectPhotography } from "@/lib/project-photography";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 export function generateStaticParams() {
   return referenceProjects.map((p) => ({ slug: p.slug }));
 }
@@ -34,6 +36,12 @@ export default async function Project({
     ];
   return (
     <PageCanvas id="main" className="project-reference-page">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Projects", path: "/projects" },
+          { name: project.title, path: `/projects/${slug}` },
+        ])}
+      />
       <article className="project-reference-article fcl-container">
         <div className="project-reference-copy">
           <Breadcrumbs

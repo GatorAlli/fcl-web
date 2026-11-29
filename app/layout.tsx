@@ -2,14 +2,16 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { AnalyticsConsentProvider } from "@/components/site/analytics-consent";
+import { JsonLd } from "@/components/site/json-ld";
 import { StudioShell } from "@/components/site/studio-shell";
 import {
   homeDescription,
   homeTitle,
-  siteName,
   siteOrigin,
   siteShareMetadata,
+  titleSuffix,
 } from "@/lib/site-metadata";
+import { siteJsonLd } from "@/lib/structured-data";
 
 const manrope = localFont({
   src: [
@@ -53,7 +55,7 @@ export const metadata: Metadata = {
     process.env.FCL_STATIC_EXPORT === "1"
       ? { index: false, follow: true }
       : undefined,
-  title: { default: homeTitle, template: `%s | ${siteName}` },
+  title: { default: homeTitle, template: `%s${titleSuffix}` },
   description: homeDescription,
   ...siteShareMetadata,
 };
@@ -67,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${poppins.variable} ${archivo.variable} ${plexMono.variable} ${publicSans.variable}`}
     >
       <body>
+        <JsonLd data={siteJsonLd} />
         <AnalyticsConsentProvider>
           <StudioShell>{children}</StudioShell>
         </AnalyticsConsentProvider>

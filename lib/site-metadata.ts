@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const siteName = "Felix Controls Limited";
 export const siteOrigin = "https://felixbd.com";
-export const siteTagline = "Engineering Better Buildings";
-export const homeTitle = `${siteName} | ${siteTagline}`;
+export const homeTitle = siteName;
+export const titleSuffix = " | Felix Controls";
 export const homeDescription =
   "Felix Controls Limited. Building management, automation, fire safety and integrated engineering solutions in Bangladesh since 2010.";
 
@@ -52,7 +52,7 @@ export function sitePageMetadata(
   description: string,
 ): Metadata {
   const url = canonicalSiteUrl(path);
-  const fullTitle = path === "/" ? homeTitle : `${title} | ${siteName}`;
+  const fullTitle = path === "/" ? homeTitle : `${title}${titleSuffix}`;
 
   return {
     title: path === "/" ? { absolute: fullTitle } : title,
