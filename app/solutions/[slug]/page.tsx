@@ -16,6 +16,12 @@ import { sitePageMetadata } from "@/lib/site-metadata";
 import { solutionCopy } from "@/lib/seo-copy";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/structured-data";
+import { RelatedLinks } from "@/components/site/related-links";
+import {
+  relatedSolutions,
+  solutionProjects,
+  solutionSectors,
+} from "@/lib/related-links";
 
 export function generateStaticParams() {
   return solutions.map((solution) => ({ slug: solution.slug }));
@@ -137,6 +143,29 @@ export default async function SolutionPage({
         )}
       </section>
       <ProductGallery slug={slug} />
+      <div className="fcl-container fcl-section">
+        <RelatedLinks
+          title="Relevant sectors"
+          items={solutionSectors(slug).map((item) => ({
+            href: `/sectors/${item.slug}`,
+            label: item.title,
+          }))}
+        />
+        <RelatedLinks
+          title="Reference projects"
+          items={solutionProjects(slug).map((item) => ({
+            href: `/projects/${item.slug}`,
+            label: `${item.title}: ${item.description}`,
+          }))}
+        />
+        <RelatedLinks
+          title="Related solutions"
+          items={relatedSolutions(slug).map((item) => ({
+            href: `/solutions/${item.slug}`,
+            label: item.title,
+          }))}
+        />
+      </div>
     </PageCanvas>
   );
 }

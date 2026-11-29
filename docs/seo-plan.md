@@ -220,6 +220,8 @@ answer engines, but only worth writing if an engineer can review each article. N
 ### 6.4 Internal linking (hub and spoke)
 
 - Solutions ↔ partners ↔ projects ↔ sectors linked by shared data, not hand-written lists.
+  Solution, sector and project links come from `lib/related-links.ts`. Projects link to a solution
+  only where the record names the system (today, Dhaka Metro Rail), and no project links to a brand.
 - Every new page gets links from at least three existing pages, a breadcrumb with
   `BreadcrumbList` markup, and a sitemap entry.
 

@@ -77,7 +77,7 @@ export default function Home() {
             title="Engineering services"
             headingId="delivery-heading"
             className="delivery-section"
-            action={{ href: "/services", label: "Learn more" }}
+            action={{ href: "/services", label: "Our services" }}
           >
             <Photo
               name="engineering-design"

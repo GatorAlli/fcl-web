@@ -194,6 +194,7 @@ fcl-web/
 │       ├── profile-prose.tsx           # long-form company profile prose renderer
 │       ├── project-gallery.tsx         # project image gallery
 │       ├── project-showcase.tsx        # featured project showcase block
+│       ├── related-links.tsx           # linked list section for related solutions, sectors and projects
 │       ├── route-loading.tsx           # route-transition loading indicator
 │       ├── site-analytics.tsx          # consented GA4 + Cloudflare loading and click events
 │       ├── studio-shell.tsx            # app shell (header/footer/nav wrapper)
@@ -210,6 +211,7 @@ fcl-web/
 │   ├── profile-content.ts              # long-form profile content
 │   ├── partners.ts                     # partner brand page content
 │   ├── project-photography.ts          # project image metadata/mapping
+│   ├── related-links.ts                # cross-links between solution, sector and project pages
 │   ├── seo-copy.ts                     # search titles and descriptions per page
 │   ├── site-metadata.ts                # site origin, canonical URLs, page + share metadata
 │   ├── structured-data.ts              # JSON-LD builders (organization, breadcrumbs, service)

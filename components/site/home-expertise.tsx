@@ -10,10 +10,14 @@ export function HomeExpertise() {
       headingId="expertise-heading"
       id="solutions"
       className="expertise-section"
-      action={{ href: "/solutions", label: "Learn more" }}
+      action={{ href: "/solutions", label: "All solutions" }}
     >
       <figure className="expertise-image">
-        <Photo href="https://www.control4.com/" name="home-automation" alt="Contemporary residential interior" />
+        <Photo
+          href="https://www.control4.com/"
+          name="home-automation"
+          alt="Contemporary residential interior"
+        />
       </figure>
       <div className="expertise-index">
         {solutionGroups.map(([key, label]) => (

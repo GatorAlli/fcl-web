@@ -11,6 +11,8 @@ import { sitePageMetadata } from "@/lib/site-metadata";
 import { sectorCopy } from "@/lib/seo-copy";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { RelatedLinks } from "@/components/site/related-links";
+import { sectorProjects } from "@/lib/related-links";
 import {
   Breadcrumbs,
   PageIntro,
@@ -94,6 +96,15 @@ export default async function SectorPage({
           </div>
         )}
       </section>
+      <div className="fcl-container">
+        <RelatedLinks
+          title="Reference projects"
+          items={sectorProjects(slug).map((item) => ({
+            href: `/projects/${item.slug}`,
+            label: item.title,
+          }))}
+        />
+      </div>
     </PageCanvas>
   );
 }

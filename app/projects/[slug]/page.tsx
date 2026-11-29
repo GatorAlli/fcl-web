@@ -10,6 +10,8 @@ import { sitePageMetadata } from "@/lib/site-metadata";
 import { projectCopy } from "@/lib/seo-copy";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { RelatedLinks } from "@/components/site/related-links";
+import { projectSector, projectSolutions } from "@/lib/related-links";
 export function generateStaticParams() {
   return referenceProjects.map((p) => ({ slug: p.slug }));
 }
@@ -35,6 +37,8 @@ export default async function Project({
   const related = referenceProjects.filter(
     (item) => item.category === project.category && item.slug !== slug,
   );
+  const sector = projectSector(project.category);
+  const systems = projectSolutions(slug);
   return (
     <PageCanvas id="main" className="project-reference-page">
       <JsonLd
@@ -62,8 +66,35 @@ export default async function Project({
               <AnimatedCopy>Sector</AnimatedCopy>
             </dt>
             <dd>
-              <AnimatedCopy>{project.category}</AnimatedCopy>
+              {sector ? (
+                <Link
+                  href={`/sectors/${sector.slug}`}
+                  className="text-link underline"
+                >
+                  {sector.title}
+                </Link>
+              ) : (
+                <AnimatedCopy>{project.category}</AnimatedCopy>
+              )}
             </dd>
+            {systems.length > 0 && (
+              <>
+                <dt>
+                  <AnimatedCopy>System</AnimatedCopy>
+                </dt>
+                <dd>
+                  {systems.map((system) => (
+                    <Link
+                      key={system.slug}
+                      href={`/solutions/${system.slug}`}
+                      className="block text-link underline"
+                    >
+                      {system.title}
+                    </Link>
+                  ))}
+                </dd>
+              </>
+            )}
           </dl>
           <div className="project-source-links">
             <Link href="/services" className="fcl-link">
@@ -119,24 +150,15 @@ export default async function Project({
           </figure>
         </div>
       </article>
-      {related.length > 0 && (
-        <section className="fcl-container detail-explanation">
-          <div>
-            <h2>
-              <AnimatedCopy>Related projects</AnimatedCopy>
-            </h2>
-          </div>
-          <ul className="capability-list">
-            {related.map((item) => (
-              <li key={item.slug}>
-                <Link href={`/projects/${item.slug}`} className="fcl-link">
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div className="fcl-container">
+        <RelatedLinks
+          title="Related projects"
+          items={related.map((item) => ({
+            href: `/projects/${item.slug}`,
+            label: item.title,
+          }))}
+        />
+      </div>
       <div className="fcl-container project-next">
         <Link href="/projects" className="fcl-link">
           All projects
