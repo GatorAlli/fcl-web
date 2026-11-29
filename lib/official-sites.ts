@@ -1,7 +1,13 @@
 /** Official destinations for product cards and project references. */
 export const manufacturers: Record<string, { name: string; href: string }> = {
-  honeywell: { name: "Honeywell", href: "https://www.honeywellbuildings.com/bms/building-control-system/honeywell-webs" },
-  trend: { name: "Trend Controls", href: "https://buildings.honeywell.com/gb/en/brands/our-brands/trend-controls" },
+  honeywell: {
+    name: "Honeywell",
+    href: "https://buildings.honeywell.com/gb/en/products/by-brand/honeywell-bms/webs-n4",
+  },
+  trend: {
+    name: "Trend Controls",
+    href: "https://buildings.honeywell.com/gb/en/brands/our-brands/trend-controls",
+  },
   trane: { name: "Trane", href: "https://www.trane.com/" },
   siemens: { name: "Siemens", href: "https://www.siemens.com/" },
   control4: { name: "Control4", href: "https://www.control4.com/" },
