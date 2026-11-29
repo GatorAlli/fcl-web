@@ -97,6 +97,8 @@ fcl-web/
 │
 ├── docs/
 │   ├── cpanel-deployment.md          # initial cutover, routine deployment, and rollback
+│   ├── seo-keyword-research.md       # competitor/keyword research and per-page keyword map
+│   ├── seo-plan.md                   # SEO audit findings, title/schema proposals, phased plan
 │   └── website-readiness-plan.md     # privacy, analytics, SEO, performance, and form plan
 │
 ├── .github/
