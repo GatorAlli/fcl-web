@@ -3,11 +3,7 @@ import { PageCanvas } from "@/components/site/page-canvas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  referenceProjects,
-  projectCategories,
-  brochure,
-} from "@/lib/company-profile";
+import { referenceProjects, brochure } from "@/lib/company-profile";
 import { Breadcrumbs, Photo } from "@/components/site/page-parts";
 import { projectPhotography } from "@/lib/project-photography";
 import { sitePageMetadata } from "@/lib/site-metadata";
@@ -39,9 +35,6 @@ export default async function Project({
   const related = referenceProjects.filter(
     (item) => item.category === project.category && item.slug !== slug,
   );
-  const categoryLabel = projectCategories.find(
-    ([value]) => value === project.category,
-  )![1];
   return (
     <PageCanvas id="main" className="project-reference-page">
       <JsonLd
@@ -130,7 +123,7 @@ export default async function Project({
         <section className="fcl-container detail-explanation">
           <div>
             <h2>
-              <AnimatedCopy>{`More ${categoryLabel.toLowerCase()} projects`}</AnimatedCopy>
+              <AnimatedCopy>Related projects</AnimatedCopy>
             </h2>
           </div>
           <ul className="capability-list">
