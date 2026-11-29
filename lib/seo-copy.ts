@@ -165,7 +165,7 @@ export const sectorCopy: Record<string, PageCopy> = {
   lodging: {
     title: "Hotel Building Automation",
     description:
-      "Hotel building automation in Bangladesh: home automation, lighting control, BMS and HVAC controls. Talk to our engineers about yours.",
+      "Hotel building automation in Bangladesh: home automation, lighting control, BMS and HVAC controls for guest comfort. Talk to our engineers about yours.",
   },
   residential: {
     title: "Residential Automation",

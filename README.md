@@ -1,6 +1,6 @@
 # Felix Controls Limited
 
-The Felix Controls Limited frontend website, built with Next.js App Router, React, TypeScript and Tailwind CSS v4. It includes 48 pages: the homepage; About, Services, Partners, Clients, Contact, Careers and Resources; Privacy Policy and Terms of Service; a solutions index and 11 solution details; a sectors index and 9 sector details; and a projects index and 15 project references.
+The Felix Controls Limited frontend website, built with Next.js App Router, React, TypeScript and Tailwind CSS v4. It includes 54 pages: the homepage; About, Services, Partners, Clients, Contact, Careers and Resources; Privacy Policy and Terms of Service; six partner brand pages; a solutions index and 11 solution details; a sectors index and 9 sector details; and a projects index and 15 project references.
 
 ## Requirements
 

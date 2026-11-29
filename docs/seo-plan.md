@@ -4,8 +4,17 @@ Drafted 2026-11-29 using the `seo-audit` and `programmatic-seo` skills
 (coreyhaines31/marketingskills). Keyword research and competitor notes are in
 [seo-keyword-research.md](seo-keyword-research.md).
 
-**Status:** draft for owner review. Nothing in this plan has been implemented yet. All visible copy
-changes (titles, headings, page text) wait for the owner's approval of section 5.
+**Status (2026-11-29):** phases 1 and 2 and the brand pages (6.1) are built on `feat/seo-plan`, not
+yet deployed. Final wording is in [seo-copy-review.md](seo-copy-review.md).
+
+Changes from this draft, decided by the owner:
+
+- The home title is "Felix Controls Limited", and the other titles are shorter than section 5's.
+- The six suggested brands have pages, using only claims already on the site.
+- Project detail pages are all kept.
+
+Still open: phase 0 (certificate, `www` DNS, Search Console), phase 3 (Business Profile), the
+project data in 6.2 (only the "related projects" links are built) and phase 5.
 
 ## 1. Context
 

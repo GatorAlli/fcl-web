@@ -8,8 +8,8 @@ never duplicates content from it.
 
 **Felix Controls Limited** — the marketing/brochure website for an engineering firm (building
 management systems, HVAC controls, fire & security, lighting, parking, home automation, etc.).
-It is a content-driven, image-led site: 48 routes (home, About/Services/Partners/Clients/
-Contact/Careers/Resources, Privacy/Terms, a solutions index + solution detail pages, a sectors index + sector
+It is a content-driven, image-led site: 54 routes (home, About/Services/Partners/Clients/
+Contact/Careers/Resources, Privacy/Terms, six partner brand pages, a solutions index + solution detail pages, a sectors index + sector
 detail pages, a projects index + project detail pages). There is currently **no backend, API, or
 database** — all content is authored in `lib/*.ts` data modules and rendered statically/server-side
 by Next.js.
@@ -97,6 +97,7 @@ fcl-web/
 │
 ├── docs/
 │   ├── cpanel-deployment.md          # initial cutover, routine deployment, and rollback
+│   ├── seo-copy-review.md            # titles, descriptions and claims awaiting owner review
 │   ├── seo-keyword-research.md       # competitor/keyword research and per-page keyword map
 │   ├── seo-plan.md                   # SEO audit findings, title/schema proposals, phased plan
 │   └── website-readiness-plan.md     # privacy, analytics, SEO, performance, and form plan
@@ -138,7 +139,11 @@ fcl-web/
 │   ├── careers/page.tsx               # Careers page
 │   ├── clients/page.tsx               # Clients page
 │   ├── contact/page.tsx               # Contact page
-│   ├── partners/page.tsx              # Partners page
+│   ├── partners/
+│   │   ├── page.tsx                    # Partners page
+│   │   └── [brand]/
+│   │       ├── page.tsx                # Partner brand page
+│   │       └── loading.tsx             # Loading skeleton for brand page
 │   ├── privacy/page.tsx               # Privacy Policy page
 │   ├── terms/page.tsx                 # Terms of Service page
 │   ├── services/page.tsx              # Services page
@@ -178,6 +183,7 @@ fcl-web/
 │       ├── home-expertise.tsx          # home page "expertise/solutions" section
 │       ├── home-sectors.tsx            # home page sectors section
 │       ├── leadership-profile.tsx      # About page leadership row: circular photo (left/right), bio, optional inline "Read More"
+│       ├── json-ld.tsx                 # renders a JSON-LD structured data script
 │       ├── manufacturer-links.tsx      # manufacturer/partner link list
 │       ├── page-canvas.tsx             # shared black-canvas page layout wrapper
 │       ├── page-parts.tsx              # shared page section building blocks
@@ -194,6 +200,7 @@ fcl-web/
 │       └── text-entrances.tsx          # text entrance animation wrapper
 │
 ├── lib/
+│   ├── business-details.ts             # address, phones, hours and Facebook link (page + JSON-LD)
 │   ├── company-data.ts                 # structured company data (offices, contacts, etc.)
 │   ├── company-logos.json              # client/partner logo metadata
 │   ├── company-profile.ts              # company profile content model
@@ -201,8 +208,11 @@ fcl-web/
 │   ├── media-policy.ts                 # rules for selecting/using media assets
 │   ├── official-sites.ts               # official manufacturer/partner site links
 │   ├── profile-content.ts              # long-form profile content
+│   ├── partners.ts                     # partner brand page content
 │   ├── project-photography.ts          # project image metadata/mapping
+│   ├── seo-copy.ts                     # search titles and descriptions per page
 │   ├── site-metadata.ts                # site origin, canonical URLs, page + share metadata
+│   ├── structured-data.ts              # JSON-LD builders (organization, breadcrumbs, service)
 │   ├── solution-photography.ts         # solution image metadata/mapping
 │   ├── technology-context.ts           # technology/solution descriptive content
 │   └── utils.ts                        # shared utilities (re-exports `cn` from the `cn` package)
