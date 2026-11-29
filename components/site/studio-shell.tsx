@@ -16,6 +16,7 @@ import {
 import { FooterPrivacyLinks } from "./analytics-consent";
 import { DirectionIcon } from "./direction-icon";
 import { businessDetails } from "@/lib/business-details";
+import { brandPages } from "@/lib/partners";
 
 export function ActionChevron() {
   return (
@@ -91,6 +92,12 @@ const searchItems = [
     href: `/solutions/${s.slug}`,
     type: "Solution",
     text: `${s.partner} ${s.description}`,
+  })),
+  ...brandPages.map((page) => ({
+    title: page.title,
+    href: `/partners/${page.slug}`,
+    type: "Partner",
+    text: `${page.name} ${page.products.join(" ")}`,
   })),
   ...sectors.map((s) => ({
     title: s.title,

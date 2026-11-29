@@ -1,6 +1,8 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { brandPages } from "@/lib/partners";
 import { notFound } from "next/navigation";
 import { solutions } from "@/lib/company-profile";
 import { profileSolutions } from "@/lib/profile-content";
@@ -100,6 +102,21 @@ export default async function SolutionPage({
                 : copy.brands
             }
           />
+          {brandPages.some((page) => page.solution === slug) && (
+            <div className="manufacturer-links">
+              {brandPages
+                .filter((page) => page.solution === slug)
+                .map((page) => (
+                  <Link
+                    key={page.slug}
+                    href={`/partners/${page.slug}`}
+                    className="fcl-link"
+                  >
+                    {page.title}
+                  </Link>
+                ))}
+            </div>
+          )}
         </div>
         {context && (
           <Photo

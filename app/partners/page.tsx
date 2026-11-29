@@ -1,6 +1,8 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { sitePageMetadata } from "@/lib/site-metadata";
+import Link from "next/link";
+import { brandPages } from "@/lib/partners";
 import { pageCopy } from "@/lib/seo-copy";
 import { manufacturers } from "@/lib/official-sites";
 import { profilePartnerCopy, profilePartnerIntro } from "@/lib/profile-content";
@@ -47,6 +49,21 @@ export default function Partners() {
               <p>
                 <AnimatedCopy>{profilePartnerCopy[p.logo]}</AnimatedCopy>
               </p>
+              {brandPages.some((page) => page.partner === p.logo) && (
+                <div className="manufacturer-links">
+                  {brandPages
+                    .filter((page) => page.partner === p.logo)
+                    .map((page) => (
+                      <Link
+                        key={page.slug}
+                        href={`/partners/${page.slug}`}
+                        className="fcl-link"
+                      >
+                        {page.title}
+                      </Link>
+                    ))}
+                </div>
+              )}
             </div>
             <a
               className="section-action"

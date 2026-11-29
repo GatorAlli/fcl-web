@@ -2,6 +2,8 @@ import { AnimatedCopy } from "@/components/site/animated-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { brandPages } from "@/lib/partners";
 import { ProfileProse } from "@/components/site/profile-prose";
 import { profileSectorFocus } from "@/lib/profile-content";
 import { sectors, solutions } from "@/lib/company-profile";
@@ -32,6 +34,9 @@ export default async function SectorPage({
   const { slug } = await params;
   const s = sectors.find((s) => s.slug === slug);
   if (!s) notFound();
+  const brands = brandPages.filter((page) =>
+    s.solutions.includes(page.solution),
+  );
   return (
     <PageCanvas id="main" className="sector-article profile-article">
       <JsonLd
@@ -75,6 +80,19 @@ export default async function SectorPage({
             s.solutions.includes(solution.slug),
           )}
         />
+        {brands.length > 0 && (
+          <div className="manufacturer-links">
+            {brands.map((page) => (
+              <Link
+                key={page.slug}
+                href={`/partners/${page.slug}`}
+                className="fcl-link"
+              >
+                {page.title}
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
     </PageCanvas>
   );

@@ -3,7 +3,11 @@ import { PageCanvas } from "@/components/site/page-canvas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { referenceProjects, brochure } from "@/lib/company-profile";
+import {
+  referenceProjects,
+  projectCategories,
+  brochure,
+} from "@/lib/company-profile";
 import { Breadcrumbs, Photo } from "@/components/site/page-parts";
 import { projectPhotography } from "@/lib/project-photography";
 import { sitePageMetadata } from "@/lib/site-metadata";
@@ -32,6 +36,12 @@ export default async function Project({
     referenceProjects[
       (referenceProjects.indexOf(project) + 1) % referenceProjects.length
     ];
+  const related = referenceProjects.filter(
+    (item) => item.category === project.category && item.slug !== slug,
+  );
+  const categoryLabel = projectCategories.find(
+    ([value]) => value === project.category,
+  )![1];
   return (
     <PageCanvas id="main" className="project-reference-page">
       <JsonLd
@@ -116,6 +126,24 @@ export default async function Project({
           </figure>
         </div>
       </article>
+      {related.length > 0 && (
+        <section className="fcl-container detail-explanation">
+          <div>
+            <h2>
+              <AnimatedCopy>{`More ${categoryLabel.toLowerCase()} projects`}</AnimatedCopy>
+            </h2>
+          </div>
+          <ul className="capability-list">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/projects/${item.slug}`} className="fcl-link">
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className="fcl-container project-next">
         <Link href="/projects" className="fcl-link">
           All projects
