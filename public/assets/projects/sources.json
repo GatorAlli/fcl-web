@@ -20,8 +20,8 @@
     "width": 1024,
     "height": 576,
     "file": "/assets/projects/ship-hospital.webp",
-    "processing": "Original hospital photograph transcoded to WebP; no generated detail; original retained privately.",
-    "sha256": "18629944efd1c0c9b498ab74d75b9613bf72affd0b8a6e1d4900b2ed3ed6a2ac",
+    "processing": "Original hospital photograph transcoded to WebP; no generated detail; original retained privately. Recompressed with Sharp at WebP quality 82 without resizing.",
+    "sha256": "d13cf9edb1e79e74e5e6076fabd9d5836389c9cea69b8e93e24af6ef9fd986b5",
     "assetKey": "project-ship-hospital",
     "credit": "SHIP International Hospital"
   },
@@ -37,8 +37,8 @@
     "subject": "Exterior terrace of Bay’s Edgewater",
     "sourceWidth": 1000,
     "sourceHeight": 686,
-    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "2ddb99e671a721b7f261f746127cdf735d0390cc3d037a03945e111dcd1f1697"
+    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 74 without resizing.",
+    "sha256": "ffbe70bbc13bec7d8d06702b2fcf821b49d1aec5884abadee93343a566a08d4c"
   },
   {
     "assetKey": "project-beacon",
@@ -52,8 +52,8 @@
     "subject": "Beacon Pharmaceuticals manufacturing facility",
     "sourceWidth": 1600,
     "sourceHeight": 1201,
-    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "9b93dd04b1a15fce6fb22fd9d8d317f7b9a8c7acc5193c7624c7068ab159295a"
+    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 78 without resizing.",
+    "sha256": "63a0d37de9000e71a5bc1d8cef3be08c32dff3894dcfded2a64a7d8547bf94f8"
   },
   {
     "assetKey": "project-beximco",
@@ -67,8 +67,8 @@
     "subject": "Beximco pharmaceutical facility exterior",
     "sourceWidth": 680,
     "sourceHeight": 454,
-    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately.",
-    "sha256": "9abf97519770f4094fcf4f7bf30d4488ee84b54bd8d7d084152ecdc42e423a47"
+    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 84 without resizing.",
+    "sha256": "32c0d8e453e329426fde9da3cc28f2f47fdef2d5a07460bc25f3c552b7b38acd"
   },
   {
     "assetKey": "project-dbl",
@@ -97,8 +97,8 @@
     "subject": "Eastern Bank headquarters exterior",
     "sourceWidth": 900,
     "sourceHeight": 1350,
-    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately.",
-    "sha256": "5084e706646815446afc315295f942b51b549b711ea14f83de3dc8e1f6e5a7fb"
+    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 82 without resizing.",
+    "sha256": "1ac537977a685288e557f3046defd72048644e7e53a197a4b5e6aa06bbd6fa1f"
   },
   {
     "assetKey": "project-eskayef",
@@ -112,8 +112,8 @@
     "subject": "Eskayef Pharmaceuticals manufacturing campus",
     "sourceWidth": 1920,
     "sourceHeight": 1087,
-    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately.",
-    "sha256": "82db3eda55b729911961d6489f17f5155e248e0ff07bbad4b072a81d0abe375b"
+    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 84 without resizing.",
+    "sha256": "11f8e0310315e9ccddce98e0a6fb6bf15114786815458c9a4c1911e2c47baa0d"
   },
   {
     "assetKey": "project-essential-drugs",
@@ -127,8 +127,8 @@
     "subject": "Essential Drugs Company Limited site exterior",
     "sourceWidth": 4928,
     "sourceHeight": 3264,
-    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "8f36a03e98ef66c48cf5628c1108710316640a574423603156206f207c533df9"
+    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 76 without resizing.",
+    "sha256": "ff01cf5efd2729ef00f5c182f94a928984dcf45693806c71c6e4000a8d88a94c"
   },
   {
     "assetKey": "project-liberation-war-museum",
@@ -156,8 +156,8 @@
     "source": "https://upload.wikimedia.org/wikipedia/commons/6/66/Dhaka_Metro_Rail_at_Diabari_depot_01_%28cropped%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Dhaka_Metro_Rail_at_Diabari_depot_01_(cropped).jpg",
     "credit": "Press Information Department, Bangladesh (public domain)",
-    "processing": "Actual Dhaka Metro train at Diabari depot. Original 4061 x 2037 photograph resized to WebP, no generated detail; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "f327cab5c519f771e124fad5f1840648fddb2988141f01c3d735881bb9052967"
+    "processing": "Actual Dhaka Metro train at Diabari depot. Original 4061 x 2037 photograph resized to WebP, no generated detail; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 74 without resizing.",
+    "sha256": "37734c666954c73150a663b3b9ee19993ada8a664c5af940b9c2e3e345da2a8a"
   },
   {
     "assetKey": "project-shahjalal-bank",
@@ -186,8 +186,8 @@
     "subject": "Shanta Forum completed building",
     "sourceWidth": 1920,
     "sourceHeight": 1080,
-    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "f0ccde90146ef6ea4f460f0752bd388a82ce5003f4529685a7e4bba99bde236d"
+    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 76 without resizing.",
+    "sha256": "edf3e822e0b1bc70892362fe37982aa57ecc39c843075ea5d51a440343f993e7"
   },
   {
     "assetKey": "project-shanta-pinnacle",
@@ -201,8 +201,8 @@
     "subject": "Shanta Pinnacle completed building",
     "sourceWidth": 2560,
     "sourceHeight": 1440,
-    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "4e402c71d90fff77ecc459a410902fde00cc380758c5da4b7e7a0113d6bbee0b"
+    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 72 without resizing.",
+    "sha256": "8d0a5600ba9274923fd6faf623dd2a3a75cada2a250c1ef99dac80d0cec5578f"
   },
   {
     "assetKey": "project-square",
@@ -216,7 +216,7 @@
     "subject": "Entrance to Square Pharmaceuticals Dhaka site",
     "sourceWidth": 700,
     "sourceHeight": 467,
-    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately.",
-    "sha256": "3559dece9d338d9370b7589e5ddfde81ab18339361da28946f132b8cebb477a5"
+    "processing": "Authentic site photograph resized without enlargement and converted to WebP. No AI-generated detail or watermark removal; original retained privately. Recompressed with Sharp at WebP quality 84 without resizing.",
+    "sha256": "ebd3e506235eee4577176c18898118958f7e74652bc42ca691f7d4d2a45d698d"
   }
 ]

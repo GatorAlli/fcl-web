@@ -108,13 +108,15 @@ export function LeadershipProfile({
                       </p>
                     ))}
                   </div>
-                  <p className="!mt-6 !mb-0 text-sm font-bold">
-                    {more.signOff[0]}
-                    <br />
-                    <span className="font-normal opacity-80">
-                      {more.signOff[1]}
-                    </span>
-                  </p>
+                  {more.signOff && (
+                    <p className="!mt-6 !mb-0 text-sm font-bold">
+                      {more.signOff[0]}
+                      <br />
+                      <span className="font-normal opacity-80">
+                        {more.signOff[1]}
+                      </span>
+                    </p>
+                  )}
                   <button
                     type="button"
                     className="fcl-button mt-6"

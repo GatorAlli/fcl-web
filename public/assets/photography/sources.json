@@ -152,8 +152,8 @@
     "height": 1740,
     "deliveredWidth": 1600,
     "deliveredHeight": 1066,
-    "processing": "Original Control4 promotional photograph resized and converted to WebP without generated detail. Source retained privately.",
-    "sha256": "1b7286c0aba4f5723f45391b6ffdf567c90898d9d7948167ce440cac57431d8c"
+    "processing": "Original Control4 promotional photograph resized and converted to WebP without generated detail. Source retained privately. Recompressed with Sharp at WebP quality 78 without resizing.",
+    "sha256": "eaa439f9fccfd93cf8b1268bf2982c9ad500c9278f4f8e10fb42bb92541f9520"
   },
   {
     "name": "technology-bms",
@@ -165,8 +165,8 @@
     "height": 1200,
     "deliveredWidth": 1800,
     "deliveredHeight": 1200,
-    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately.",
-    "sha256": "8d17ca5f62c0dab239bc68e0d98f85db3af93102ef7305e4a93580114606aa20"
+    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately. Recompressed with Sharp at WebP quality 76 without resizing.",
+    "sha256": "018d970c50b35f2652efdab1529401e8a2b0ea6c967df8346fb769523af85ef8"
   },
   {
     "name": "technology-lighting",
@@ -178,8 +178,8 @@
     "height": 750,
     "deliveredWidth": 1000,
     "deliveredHeight": 750,
-    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately.",
-    "sha256": "e00c0355f9e3d2b1e9c72be8fbd81bd65ff2629ab323186af0d31659b31cf795"
+    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately. Recompressed with Sharp at WebP quality 82 without resizing.",
+    "sha256": "032682ed94c5237164ef3c5a7202c3335cf57b3ba5570fe9006fc93acbfd0076"
   },
   {
     "name": "technology-fire",
@@ -191,8 +191,8 @@
     "height": 1000,
     "deliveredWidth": 1000,
     "deliveredHeight": 1000,
-    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately.",
-    "sha256": "b655a3bf69d21bc9ebb1c3d9f3c03e39b0a2759baf4255cc4682b0c47ed02895"
+    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately. Recompressed with Sharp at WebP quality 84 without resizing.",
+    "sha256": "e253665433f3e7f837504ac4007ace00f7dcae9e5cf68d94da40ed3b7d1324a8"
   },
   {
     "name": "technology-security",
@@ -217,8 +217,8 @@
     "height": 2560,
     "deliveredWidth": 1350,
     "deliveredHeight": 1800,
-    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "4caa816cb40a303dc8c2fb439b5b5ad8bd6cfcc54705440a1e26d6043a84b0f2"
+    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 76 without resizing.",
+    "sha256": "6703924d036fc148071bf6efef3ec60482494c289e14b1668a9abe7ec45fa258"
   },
   {
     "name": "technology-hvac",
@@ -230,8 +230,8 @@
     "height": 1440,
     "deliveredWidth": 1800,
     "deliveredHeight": 1350,
-    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "bfa872fcfa57b78e40a23fef8f62cfa0efb50a3f2b12ed9d4fdded9b45e9bd8f"
+    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 78 without resizing.",
+    "sha256": "afc5d1da5faa00f95358d9629ebbbd6a10a2b5c045a54066c32d32694dda30b6"
   },
   {
     "name": "technology-sensors",
@@ -269,8 +269,8 @@
     "height": 614,
     "deliveredWidth": 819,
     "deliveredHeight": 614,
-    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately.",
-    "sha256": "2f520fb885101e786690d1cfff0be28e0f64c84d3019a76c4a70b60c1b956e66"
+    "processing": "Published source image resized without enlargement and converted to WebP. No AI-generated detail or watermark removal. Original retained privately. Recompressed with Sharp at WebP quality 82 without resizing.",
+    "sha256": "0172940c2af2923a8ba5d1513b76d176c5347332895005bcb58ac905c46e664a"
   },
   {
     "source": "https://lirp.cdn-website.com/16916dbb/dms3rep/multi/opt/USPS-%2BMonterey%2BPark%2B3-1920w.jpg",
@@ -295,8 +295,8 @@
     "deliveredWidth": 1800,
     "deliveredHeight": 1200,
     "name": "solution-scada",
-    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "98706d0250588b5d24b0db69f7b402c7a7c2460b1b0b12d0c89bb5d825c3dffc"
+    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 80 without resizing.",
+    "sha256": "239ee8fd6adc11a9845f911ee80e3ff339afb393502101264e94d438519e691a"
   },
   {
     "source": "https://cyberhomes.co.uk/images/projects/lutterworth-smart-home/lutterworth-smart-home-13.jpg",
@@ -308,8 +308,8 @@
     "deliveredWidth": 1800,
     "deliveredHeight": 1201,
     "name": "solution-home",
-    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "209d29e0529f81d68f3488859f35d63eb83a87034ec4c905663ec24c20850102"
+    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 74 without resizing.",
+    "sha256": "9a57d69d66e13c3a4ed78d918b7e5e432a495e27a2170a9692d918fdbb0c080d"
   },
   {
     "source": "https://www-prod-ue1.lutron.com/us/sites/hub_americas/files/styles/cards_short_desktop_medium_2x/public/2024-11/bedroom-with-wallpaper-ritz-tower-palladiom-keypad-with-hand-29.jpg?h=6372fb0d&itok=m9SRFurf",
@@ -321,8 +321,8 @@
     "deliveredWidth": 832,
     "deliveredHeight": 470,
     "name": "solution-lighting",
-    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping.",
-    "sha256": "c544214a51567052ed28f4e6a1a1bcff91c539a162a742f5f6461abf29396ec4"
+    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 84 without resizing.",
+    "sha256": "7f9d6e7bdf2fd4d5cb428fdb850c20534f697d145351952c69134d84810666fc"
   },
   {
     "source": "https://denovo.ua/storage/uploads/T2PUAZZgE08elOHTQUqThwnmNomH44JwZ5cDbwsF.jpeg",
@@ -334,8 +334,8 @@
     "deliveredWidth": 1600,
     "deliveredHeight": 1037,
     "name": "solution-fire",
-    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "0fb5a22e6205cbac70ec9feea7aa89b763a7848f727299c990e1ad7b19d52a5d"
+    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 78 without resizing.",
+    "sha256": "bd8d30460d3cadbaebf2125deda9f1805c0855e8f904a054da6e02cadaecb1c0"
   },
   {
     "source": "https://www.sys-et-com.fr/wp-content/uploads/2021/03/IMG_2512.jpg",
@@ -347,8 +347,8 @@
     "deliveredWidth": 1200,
     "deliveredHeight": 1600,
     "name": "solution-drives",
-    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "5c53dc640656f6cbd0d4678e378f0466b3ccdce86bcd3c0c9b49b15a7cb0eccf"
+    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 76 without resizing.",
+    "sha256": "a21323149adcfb26d20de5815a4277fa22e313ba4ff408ecc4da547a4692048d"
   },
   {
     "source": "https://www.belimo.com/.imaging/mte/belimo/text-image-left-high/contentservDam/mam/americas/marketing_communication/case_studies/images/alabama-office-building.jpg/alabama-office-building.jpg",
@@ -373,8 +373,8 @@
     "deliveredWidth": 845,
     "deliveredHeight": 624,
     "name": "solution-sensors",
-    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping.",
-    "sha256": "334118e6e88624ffbd09c3c3bbd44a05b19295873e929a7a9a50d5492069ace5"
+    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 84 without resizing.",
+    "sha256": "6701de7722be52d3f4196ad5a6f73d55c4fced8e98dc829ea5f22d5589d14ab6"
   },
   {
     "source": "https://www.parking.net/Upload/ContentManagersPictures/ParkHelp/brazil_Original.jpg",
@@ -399,8 +399,8 @@
     "deliveredWidth": 1280,
     "deliveredHeight": 864,
     "name": "solution-entry",
-    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping.",
-    "sha256": "ad97e9e689147ccbfd8676e7a8b50fe527e8641642fa1c80429271ee5743a61d"
+    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 84 without resizing.",
+    "sha256": "da6069e9c2f6d569760524984d1f375e381d51ae5990a40e61fe618e9abb84a4"
   },
   {
     "source": "https://www.tecofi.fr/wp-content/uploads/2021/09/bkg-vannes.jpg",
@@ -412,7 +412,7 @@
     "deliveredWidth": 1800,
     "deliveredHeight": 1359,
     "name": "solution-valves",
-    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing.",
-    "sha256": "e804edb6070861946d8e11d39f7956cdc3f2efa883dc6d128d515ff601910e21"
+    "processing": "Complete original composition, resized without enlargement, WebP quality 90; no generated detail, background removal, padding or cropping. Recompressed with Sharp at WebP quality 80 without resizing. Recompressed with Sharp at WebP quality 78 without resizing.",
+    "sha256": "75deb1678b324a3180ac80cf593aa9b26a480a17ffe1a7935dee5324af8c5d53"
   }
 ]

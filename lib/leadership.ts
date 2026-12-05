@@ -9,20 +9,29 @@ export type LeadershipMember = {
   /** Revealed by "Read More". Omit for no button. */
   more?: {
     paragraphs: readonly string[];
-    signOff: readonly string[];
+    signOff?: readonly string[];
   };
   /** Accessible label for the expandable message. */
   moreLabel?: string;
 };
 
 export const managingDirector: LeadershipMember = {
-  name: "ABCDE ABCDE",
+  name: "Mohammad Jubaer Hossain",
   role: "Managing Director",
   photo: "/assets/ceo_logo.jpg",
   photoFit: "contain",
   intro: [
-    "Visionary leader with a decade of industry experience in building management systems.",
+    "As the founder of Felix Controls Limited, Mohammad Jubaer Hossain leads the company with a clear vision: to deliver reliable, intelligent and energy-efficient solutions that create lasting value for clients. That vision rests on a belief that technology, innovation and engineering excellence drive sustainable progress, and that well-engineered systems can contribute to a smarter, safer and more sustainable future.",
+    "Under this leadership, Felix Controls works across building management systems, industrial automation, HVAC controls, fire detection and protection, and integrated security. Strategic partnerships with globally recognised technology leaders, including Danfoss, Honeywell and Siemens, bring world-class technologies, engineering expertise and international standards to the local market. The aim is to match each project with solutions that are dependable, efficient and suited to the way a facility operates.",
+    "The company's commitment goes beyond supplying products. Clients receive comprehensive support covering engineering, design, supply, installation, commissioning and after-sales service. Every project is treated as both a responsibility and an opportunity to demonstrate quality, integrity, innovation and customer satisfaction. This approach has helped build lasting trust with clients, consultants, technology partners and business associates, supported by a dedicated team.",
+    "Looking ahead, Mohammad Jubaer Hossain remains focused on embracing new technologies, strengthening technical capabilities and improving the quality of service. The goal is to further establish Felix Controls as a leading engineering solutions provider in Bangladesh, while building long-term partnerships founded on trust, transparency and mutual success. Clients, partners and colleagues are central to that journey, and their continued confidence inspires the company to achieve more.",
   ],
+  moreLabel: "More about the Managing Director",
+  more: {
+    paragraphs: [
+      "In closing, Mohammad Jubaer Hossain extends sincere thanks to the clients, partners, consultants, suppliers and dedicated team members whose support has shaped the company's journey in Bangladesh. Their trust encourages Felix Controls to pursue excellence in everything it does, and to help build a smarter, safer and more sustainable tomorrow.",
+    ],
+  },
 };
 
 export const director: LeadershipMember = {

@@ -227,7 +227,7 @@ fcl-web/
 │       ├── felix-social-preview.jpg    # 1200×630 Open Graph / Twitter share image
 │       ├── *.ttf / *.txt               # self-hosted fonts (Archivo Black, Manrope, Poppins, Anybody) + OFL/license text
 │       ├── hero/                       # 3 hero background images
-│       ├── logos/                      # 40 files — client logos (`client-NN.{svg,png,jpg,webp}`) + partner logos (`partner-<name>.{svg,png,webp}`)
+│       ├── logos/                      # 76 files — client logos (`client-NN.{svg,png,jpg,webp}`) and partner logos (`partner-<name>.{svg,png,webp}`)
 │       ├── photography/                # 37 files — sector/solution/technology photography, plus `solution-media.json` + `sources.json` metadata
 │       ├── projects/                   # 16 files — one showcase photo per project, plus `sources.json` metadata
 │       └── brochure/                   # 155 files extracted from the company brochure: `client-01..64.webp` (client logo crops), `profile-page-01..20.webp` (full brochure pages), one-off sector/partner/project/product crops (e.g. `sector-healthcare.webp`, `partner-siemens.webp`, `project-beacon.webp`, `bms-dashboard.webp`), plus `manifest.json`
@@ -279,7 +279,7 @@ fcl-web/
 ```
 
 > **Note on `public/assets/{logos,photography,projects,brochure}`:** these four directories hold
-> 248 image/metadata files between them. Rather than one comment per image (which would add
+> 284 image/metadata files between them. Rather than one comment per image (which would add
 > noise, not signal, over self-explanatory filenames), each directory above is documented with
 > its file count and naming pattern. If a per-file manifest is ever needed, it belongs in that
 > directory's own `sources.json`/`manifest.json`, not here.
