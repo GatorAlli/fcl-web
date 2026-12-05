@@ -5,6 +5,7 @@ import { pageCopy } from "@/lib/seo-copy";
 import Link from "next/link";
 import { CompanyLogo } from "@/components/site/company-logo";
 import { brochure, clients } from "@/lib/company-profile";
+import { clientSites } from "@/lib/official-sites";
 import { DisplayText } from "@/components/site/display-text";
 import { Photo } from "@/components/site/page-parts";
 export const metadata = sitePageMetadata(
@@ -39,16 +40,25 @@ export default function Clients() {
           className="fcl-container client-logo-board"
           aria-label="Complete client reference board from the Company Profile"
         >
-          {Array.from({ length: 64 }, (_, i) => (
-            <div key={i}>
+          {Array.from({ length: 64 }, (_, i) => {
+            const id = `client-${String(i + 1).padStart(2, "0")}`;
+            const href = clientSites[id];
+            const logo = (
               <CompanyLogo
-                name={`client-${String(i + 1).padStart(2, "0")}`}
+                name={id}
                 width={150}
                 height={78}
                 alt={clients[i] ?? "Client reference from Company Profile"}
               />
-            </div>
-          ))}
+            );
+            return href ? (
+              <a key={id} href={href} target="_blank" rel="noopener noreferrer">
+                {logo}
+              </a>
+            ) : (
+              <div key={id}>{logo}</div>
+            );
+          })}
         </section>
       </div>
       <section className="fcl-container profile-download-row">

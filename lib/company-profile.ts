@@ -590,7 +590,7 @@ export const clients = [
   "Ship International Hospital",
   "East West University",
   "Citizen",
-  "Client reference from Company Profile",
+  "BGMEA",
   "Group QA",
   "Samuda",
   "Savoy",
