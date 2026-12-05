@@ -86,11 +86,6 @@ export default function Home() {
               className="delivery-image"
             />
             <div className="delivery-content">
-              <p>
-                <AnimatedCopy>
-                  Design & implement a high-performance solution
-                </AnimatedCopy>
-              </p>
               <ol className="delivery-steps">
                 {serviceStages.map((step) => (
                   <li key={step.title}>

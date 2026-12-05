@@ -14,11 +14,7 @@ export default function Solutions() {
   return (
     <PageCanvas id="main">
       <Breadcrumbs items={[{ label: "Solutions" }]} />
-      <PageIntro
-        label="OUR EXPERTISE"
-        title="Solutions & systems."
-        image="technology-bms"
-      />
+      <PageIntro label="OUR EXPERTISE" title="Solutions & systems." />
       <div className="fcl-container solution-index">
         {[
           "Building & industrial systems",

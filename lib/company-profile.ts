@@ -578,7 +578,7 @@ export const clients = [
   "Incepta",
   "Navana Pharmaceuticals",
   "Synovia",
-  "Client reference from Company Profile",
+  "ACME Laboratories",
   "ACI Limited",
   "Genvio",
   "Globe",
@@ -608,7 +608,7 @@ export const clients = [
   "Saiham",
   "Concord",
   "Bay",
-  "Volumezero / Spacezero",
+  "Volume Zero",
   "Charuta",
 ];
 
