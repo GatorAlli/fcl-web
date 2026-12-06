@@ -166,7 +166,7 @@ export function AnalyticsConsentProvider({
       >
         <div>
           <h2 id="analytics-consent-title" ref={title} tabIndex={-1}>
-            {preferencesOpen ? "Cookie Settings" : "Optional analytics"}
+            {preferencesOpen ? "Cookie Settings" : "Optional Analytics"}
           </h2>
           <p>
             Help us understand visits and improve site performance by allowing

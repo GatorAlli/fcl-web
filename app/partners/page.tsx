@@ -9,6 +9,7 @@ import { profilePartnerCopy, profilePartnerIntro } from "@/lib/profile-content";
 import { CompanyLogo } from "@/components/site/company-logo";
 import { partners } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro } from "@/components/site/page-parts";
+import { titleCase } from "@/lib/title-case";
 export const metadata = sitePageMetadata(
   "/partners",
   pageCopy.partners.title,
@@ -44,7 +45,7 @@ export default function Partners() {
             </a>
             <div>
               <h2>
-                <AnimatedCopy>{p.name}</AnimatedCopy>
+                <AnimatedCopy>{titleCase(p.name)}</AnimatedCopy>
               </h2>
               <p>
                 <AnimatedCopy>{profilePartnerCopy[p.logo]}</AnimatedCopy>
@@ -72,7 +73,7 @@ export default function Partners() {
               rel="noopener noreferrer"
               aria-label={`Learn more about ${p.name}`}
             >
-              Learn more
+              Learn More
             </a>
           </article>
         ))}

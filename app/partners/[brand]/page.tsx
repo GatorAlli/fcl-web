@@ -65,7 +65,7 @@ export default async function BrandPage({
             href={`/contact?solution=${solution.slug}`}
             className="fcl-button"
           >
-            Send an enquiry
+            Send an Enquiry
           </Link>
           <a
             href={manufacturer.href}
@@ -81,7 +81,7 @@ export default async function BrandPage({
         <section className="detail-explanation">
           <div>
             <h2>
-              <AnimatedCopy>Product lines</AnimatedCopy>
+              <AnimatedCopy>Product Lines</AnimatedCopy>
             </h2>
             <Link href={`/solutions/${solution.slug}`} className="fcl-link">
               {solution.title}
@@ -98,7 +98,7 @@ export default async function BrandPage({
         <section className="detail-explanation">
           <div>
             <h2>
-              <AnimatedCopy>Relevant sectors</AnimatedCopy>
+              <AnimatedCopy>Relevant Sectors</AnimatedCopy>
             </h2>
           </div>
           <ul className="capability-list">
@@ -116,7 +116,7 @@ export default async function BrandPage({
         <section className="detail-explanation">
           <div>
             <h2>
-              <AnimatedCopy>Support from Felix</AnimatedCopy>
+              <AnimatedCopy>Support From Felix</AnimatedCopy>
             </h2>
           </div>
           <ul className="capability-list">

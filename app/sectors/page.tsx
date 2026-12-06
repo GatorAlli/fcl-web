@@ -6,6 +6,7 @@ import Link from "next/link";
 import { profileSectorIntro } from "@/lib/profile-content";
 import { sectors } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
+import { titleCase } from "@/lib/title-case";
 export const metadata = sitePageMetadata(
   "/sectors",
   pageCopy.sectors.title,
@@ -34,7 +35,7 @@ export default function Sectors() {
               alt={`${s.title} illustration from the Company Profile`}
             />
             <h2>
-              <AnimatedCopy>{s.title}</AnimatedCopy>
+              <AnimatedCopy>{titleCase(s.title)}</AnimatedCopy>
             </h2>
           </Link>
         ))}

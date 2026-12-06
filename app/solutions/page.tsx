@@ -5,6 +5,7 @@ import { pageCopy } from "@/lib/seo-copy";
 import Link from "next/link";
 import { solutions } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
+import { titleCase } from "@/lib/title-case";
 export const metadata = sitePageMetadata(
   "/solutions",
   pageCopy.solutions.title,
@@ -24,7 +25,7 @@ export default function Solutions() {
         ].map((group) => (
           <section key={group} className="solution-group">
             <h2>
-              <AnimatedCopy>{group}</AnimatedCopy>
+              <AnimatedCopy>{titleCase(group)}</AnimatedCopy>
             </h2>
             <div className="solution-editorial-grid">
               {solutions
@@ -41,7 +42,7 @@ export default function Solutions() {
                     />
                     <span className="fcl-label">{s.partner}</span>
                     <h3>
-                      <AnimatedCopy>{s.title}</AnimatedCopy>
+                      <AnimatedCopy>{titleCase(s.title)}</AnimatedCopy>
                     </h3>
                     <p>
                       <AnimatedCopy>{s.intro}</AnimatedCopy>

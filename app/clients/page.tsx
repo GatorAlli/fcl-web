@@ -23,7 +23,7 @@ export default function Clients() {
           </h1>
           <div className="clients-intro-row">
             <Link href="/projects" className="section-action">
-              Reference projects
+              Reference Projects
             </Link>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function Clients() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          View original references
+          View Original References
         </a>
       </section>
     </PageCanvas>

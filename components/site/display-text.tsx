@@ -1,3 +1,5 @@
+import { titleCase } from "@/lib/title-case";
+
 export function DisplayText({ text }: { text: string }) {
-  return <span>{text}</span>;
+  return <span>{titleCase(text)}</span>;
 }

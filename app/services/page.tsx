@@ -6,6 +6,7 @@ import Link from "next/link";
 import { profileResources } from "@/lib/profile-content";
 import { serviceStages } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
+import { titleCase } from "@/lib/title-case";
 export const metadata = sitePageMetadata(
   "/services",
   pageCopy.services.title,
@@ -28,14 +29,14 @@ export default function Services() {
           <section key={stage.title} className="process-stage">
             <div>
               <h2>
-                <AnimatedCopy>{stage.title}</AnimatedCopy>
+                <AnimatedCopy>{titleCase(stage.title)}</AnimatedCopy>
               </h2>
               <p>
                 <AnimatedCopy>{stage.text}</AnimatedCopy>
               </p>
               {i === 0 && (
                 <Link className="fcl-link" href="/solutions">
-                  Explore our technical expertise
+                  Explore Our Technical Expertise
                 </Link>
               )}
             </div>

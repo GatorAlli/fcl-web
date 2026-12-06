@@ -4,6 +4,7 @@ import { pageCopy } from "@/lib/seo-copy";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { PageIntro } from "@/components/site/page-parts";
 import { brochure, profilePages } from "@/lib/company-profile";
+import { titleCase } from "@/lib/title-case";
 export const metadata = sitePageMetadata(
   "/resources",
   pageCopy.resources.title,
@@ -36,7 +37,7 @@ export default function Resources() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {page.title}
+                    {titleCase(page.title)}
                   </a>
                 </h2>
                 <p>{page.summary}</p>

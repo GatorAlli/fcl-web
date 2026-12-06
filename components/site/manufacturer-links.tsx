@@ -16,7 +16,7 @@ export function ManufacturerLinks({ brands }: { brands: string[] }) {
               brands.length > 1 ? undefined : `Learn more about ${brand.name}`
             }
           >
-            Learn more{brands.length > 1 ? ` — ${brand.name}` : ""}
+            Learn More{brands.length > 1 ? ` — ${brand.name}` : ""}
           </a>
         );
       })}

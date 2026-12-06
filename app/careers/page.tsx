@@ -31,7 +31,7 @@ export default function Careers() {
         </div>
         <div>
           <h2>
-            <AnimatedCopy>Engineering across disciplines</AnimatedCopy>
+            <AnimatedCopy>Engineering Across Disciplines</AnimatedCopy>
           </h2>
           <p>
             <AnimatedCopy>
@@ -42,11 +42,11 @@ export default function Careers() {
             </AnimatedCopy>
           </p>
           <Link href="/services" className="fcl-link">
-            Explore how we work
+            Explore How We Work
           </Link>
           <div className="career-enquiry">
             <h3>
-              <AnimatedCopy>Interested in working with us?</AnimatedCopy>
+              <AnimatedCopy>Interested in Working With Us?</AnimatedCopy>
             </h3>
             <p>
               <AnimatedCopy>
@@ -58,7 +58,7 @@ export default function Careers() {
               className="fcl-button"
               href="mailto:info@felixbd.com?subject=Career%20enquiry"
             >
-              Ask about opportunities
+              Ask About Opportunities
             </a>
           </div>
         </div>

@@ -22,6 +22,7 @@ import {
   solutionProjects,
   solutionSectors,
 } from "@/lib/related-links";
+import { titleCase } from "@/lib/title-case";
 
 export function generateStaticParams() {
   return solutions.map((solution) => ({ slug: solution.slug }));
@@ -81,7 +82,7 @@ export default async function SolutionPage({
           </div>
         </div>
         <h1>
-          <AnimatedCopy>{copy.title}</AnimatedCopy>
+          <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
         </h1>
         <div className="solution-hero-media">
           <Photo

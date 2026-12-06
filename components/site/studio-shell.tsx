@@ -17,6 +17,7 @@ import { FooterPrivacyLinks } from "./analytics-consent";
 import { DirectionIcon } from "./direction-icon";
 import { businessDetails } from "@/lib/business-details";
 import { brandPages } from "@/lib/partners";
+import { titleCase } from "@/lib/title-case";
 
 export function ActionChevron() {
   return (
@@ -65,7 +66,7 @@ function ProjectDirectory({ close }: { close: () => void }) {
         className="project-menu-heading"
         onClick={navigate}
       >
-        All projects
+        All Projects
       </Link>
       <Link href="/clients" className="project-menu-heading" onClick={navigate}>
         Clients
@@ -411,7 +412,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                   <div className="menu-overview">
                     {menu === "solutions" && (
                       <h2>
-                        <AnimatedCopy>Solutions & services</AnimatedCopy>
+                        <AnimatedCopy>Solutions & Services</AnimatedCopy>
                       </h2>
                     )}
                     <nav
@@ -420,11 +421,11 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                     >
                       {menu === "solutions" && (
                         <Link href="/solutions" onClick={close}>
-                          All solutions
+                          All Solutions
                         </Link>
                       )}
                       <Link href="/services" onClick={close}>
-                        Engineering services
+                        Engineering Services
                       </Link>
                       <Link href="/sectors" onClick={close}>
                         Sectors
@@ -435,7 +436,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                     {solutionGroups.map(([key, label]) => (
                       <section key={key}>
                         <h3>
-                          <AnimatedCopy>{label}</AnimatedCopy>
+                          <AnimatedCopy>{titleCase(label)}</AnimatedCopy>
                         </h3>
                         <ul>
                           {solutions
@@ -447,7 +448,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                                     href={`/solutions/${item.slug}`}
                                     onClick={close}
                                   >
-                                    {item.short}
+                                    {titleCase(item.short)}
                                   </Link>
                                 </AnimatedCopy>
                               </li>
@@ -462,8 +463,8 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               {(menu === "company" || menu === "all") && (
                 <div className="menu-company-links">
                   {[
-                    ["/partners", "Our partners"],
-                    ["/clients", "Our clients"],
+                    ["/partners", "Our Partners"],
+                    ["/clients", "Our Clients"],
                     ["/careers", "Careers"],
                     ["/resources", "Resources"],
                   ].map(([href, label]) => (
@@ -520,7 +521,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               <div className="contact-feature-heading">
                 <div>
                   <h2 id="home-contact-heading">
-                    <AnimatedCopy>Talk to our engineers</AnimatedCopy>
+                    <AnimatedCopy>Talk to Our Engineers</AnimatedCopy>
                   </h2>
                   <p>
                     <AnimatedCopy>
@@ -532,7 +533,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 <Link href="/contact" className="contact-feature-action">
                   <span className="min-[1025px]:whitespace-nowrap">
                     Discuss
-                    <br className="min-[1025px]:hidden" /> your project
+                    <br className="min-[1025px]:hidden" /> Your Project
                   </span>
                   <DirectionIcon />
                 </Link>
@@ -553,7 +554,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             <Link href="/solutions">Solutions</Link>
             <Link href="/sectors">Sectors</Link>
             <Link href="/services">Services</Link>
-            <Link href="/projects">Reference projects</Link>
+            <Link href="/projects">Reference Projects</Link>
             <Link href="/resources">Browse Company Profile</Link>
             <a
               href={brochure}
@@ -577,10 +578,10 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               )
               .map((item) => (
                 <Link key={item.slug} href={`/sectors/${item.slug}`}>
-                  {item.title}
+                  {titleCase(item.title)}
                 </Link>
               ))}
-            <Link href="/sectors">All sectors</Link>
+            <Link href="/sectors">All Sectors</Link>
           </div>
           <div className="footer-business-details">
             <h2 className="footer-heading">Contact</h2>
@@ -700,7 +701,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           ) : (
             <div className="search-empty">
               <h3>
-                <AnimatedCopy>No matches found</AnimatedCopy>
+                <AnimatedCopy>No Matches Found</AnimatedCopy>
               </h3>
               <p>
                 <AnimatedCopy>
@@ -708,7 +709,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 </AnimatedCopy>
               </p>
               <button className="fcl-link" onClick={() => setQuery("")}>
-                Clear search
+                Clear Search
               </button>
             </div>
           )}

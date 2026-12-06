@@ -69,7 +69,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <AnimatedCopy>View location</AnimatedCopy>
+                    <AnimatedCopy>View Location</AnimatedCopy>
                   </a>
                 </dd>
               </div>
@@ -121,7 +121,7 @@ export default function Contact() {
           <Suspense
             fallback={
               <div className="contact-form-loading" role="status">
-                <h2>Project enquiry</h2>
+                <h2>Project Enquiry</h2>
                 <p>Loading enquiry form…</p>
               </div>
             }

@@ -8,9 +8,9 @@ export default function NotFound() {
       </p>
       <h1>
         <AnimatedCopy>
-          Let’s get you
+          Let’s Get You
           <br />
-          back on course
+          Back on Course
         </AnimatedCopy>
       </h1>
       <p>
@@ -20,10 +20,10 @@ export default function NotFound() {
       </p>
       <div className="review-actions">
         <Link className="fcl-button" href="/">
-          Back to home
+          Back to Home
         </Link>
         <Link className="fcl-link" href="/solutions">
-          Explore solutions
+          Explore Solutions
         </Link>
       </div>
     </main>

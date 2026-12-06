@@ -9,6 +9,7 @@ import { LeadershipProfile } from "@/components/site/leadership-profile";
 import { director, managingDirector } from "@/lib/leadership";
 import { companyPurpose, companyResources } from "@/lib/company-data";
 import { brochure } from "@/lib/company-profile";
+import { titleCase } from "@/lib/title-case";
 
 export const metadata = sitePageMetadata(
   "/about",
@@ -48,7 +49,7 @@ export default function About() {
         {companyPurpose.map(([title, text]) => (
           <div className="about-data-row" key={title}>
             <h2>
-              <AnimatedCopy>{title}</AnimatedCopy>
+              <AnimatedCopy>{titleCase(title)}</AnimatedCopy>
             </h2>
             <p>
               <AnimatedCopy>{text}</AnimatedCopy>
@@ -58,7 +59,7 @@ export default function About() {
       </section>
       <section className="about-data-row">
         <h2>
-          <AnimatedCopy>Resources and capabilities</AnimatedCopy>
+          <AnimatedCopy>Resources and Capabilities</AnimatedCopy>
         </h2>
         <ul className="resource-facts">
           {companyResources.map((fact) => (
@@ -76,7 +77,7 @@ export default function About() {
           {profileReasons.map((reason) => (
             <div key={reason.title}>
               <h3>
-                <AnimatedCopy>{reason.title}</AnimatedCopy>
+                <AnimatedCopy>{titleCase(reason.title)}</AnimatedCopy>
               </h3>
               <ProfileProse paragraphs={[reason.text]} />
             </div>
@@ -85,7 +86,7 @@ export default function About() {
       </section>
       <section className="about-data-row profile-statement">
         <h2>
-          <AnimatedCopy>Profile statement</AnimatedCopy>
+          <AnimatedCopy>Profile Statement</AnimatedCopy>
         </h2>
         <figure>
           <blockquote>

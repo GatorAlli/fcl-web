@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { RelatedLinks } from "@/components/site/related-links";
 import { projectSector, projectSolutions } from "@/lib/related-links";
+import { titleCase } from "@/lib/title-case";
 export function generateStaticParams() {
   return referenceProjects.map((p) => ({ slug: p.slug }));
 }
@@ -56,7 +57,7 @@ export default async function Project({
             ]}
           />
           <h1>
-            <AnimatedCopy>{project.title}</AnimatedCopy>
+            <AnimatedCopy>{titleCase(project.title)}</AnimatedCopy>
           </h1>
           <p className="project-reference-description">
             <AnimatedCopy>{project.description}</AnimatedCopy>
@@ -98,7 +99,7 @@ export default async function Project({
           </dl>
           <div className="project-source-links">
             <Link href="/services" className="fcl-link">
-              Engineering services
+              Engineering Services
             </Link>
             <a
               className="fcl-link"
@@ -106,7 +107,7 @@ export default async function Project({
               target="_blank"
               rel="noopener noreferrer"
             >
-              View original reference
+              View Original Reference
             </a>
           </div>
         </div>
@@ -161,12 +162,12 @@ export default async function Project({
       </div>
       <div className="fcl-container project-next">
         <Link href="/projects" className="fcl-link">
-          All projects
+          All Projects
         </Link>
         <Link href={`/projects/${next.slug}`}>
           <span className="fcl-label">Next reference</span>
           <h2>
-            <AnimatedCopy>{next.title}</AnimatedCopy>
+            <AnimatedCopy>{titleCase(next.title)}</AnimatedCopy>
           </h2>
         </Link>
       </div>

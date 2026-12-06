@@ -14,6 +14,7 @@ import {
   sitePageMetadata,
   siteName,
 } from "@/lib/site-metadata";
+import { titleCase } from "@/lib/title-case";
 
 export const metadata = sitePageMetadata("/", siteName, homeDescription);
 
@@ -32,7 +33,7 @@ export default function Home() {
               <DisplayText text="Technology partners" />
             </h2>
             <Link href="/partners" className="section-action">
-              Meet our partners
+              Meet Our Partners
             </Link>
           </div>
           <PartnerStrip />
@@ -47,7 +48,7 @@ export default function Home() {
           headingId="selected-work-title"
           id="projects"
           className="selected-work"
-          action={{ href: "/projects", label: "All projects" }}
+          action={{ href: "/projects", label: "All Projects" }}
         >
           <p>
             <AnimatedCopy>
@@ -66,7 +67,7 @@ export default function Home() {
               <DisplayText text="Our clients" />
             </h2>
             <Link href="/clients" className="section-action">
-              Meet our clients
+              Meet Our Clients
             </Link>
           </div>
           <ClientStrip />
@@ -77,7 +78,7 @@ export default function Home() {
             title="Engineering services"
             headingId="delivery-heading"
             className="delivery-section"
-            action={{ href: "/services", label: "Our services" }}
+            action={{ href: "/services", label: "Our Services" }}
           >
             <Photo
               name="engineering-design"
@@ -90,7 +91,7 @@ export default function Home() {
                 {serviceStages.map((step) => (
                   <li key={step.title}>
                     <AnimatedCopy>
-                      <h3>{step.title}</h3>
+                      <h3>{titleCase(step.title)}</h3>
                       <p>{step.text}</p>
                     </AnimatedCopy>
                   </li>

@@ -112,7 +112,7 @@ export function EnquiryForm() {
       <section className="enquiry-review" aria-labelledby="review-title">
         <span className="fcl-label">YOUR ENQUIRY</span>
         <h2 id="review-title" tabIndex={-1} ref={reviewHeading}>
-          <AnimatedCopy>Ready to review</AnimatedCopy>
+          <AnimatedCopy>Ready to Review</AnimatedCopy>
         </h2>
         <p>
           <AnimatedCopy>
@@ -177,13 +177,13 @@ export function EnquiryForm() {
             href={copyIntoDraft ? draft : draftWithBody}
             data-analytics-event="enquiry_draft_click"
           >
-            Open email draft
+            Open Email Draft
           </a>
           <button className="fcl-link" onClick={() => setReview(false)}>
-            Edit details
+            Edit Details
           </button>
           <button className="fcl-link" onClick={copy}>
-            {copied ? "Enquiry copied" : "Copy enquiry"}
+            {copied ? "Enquiry Copied" : "Copy Enquiry"}
           </button>
         </div>
         <p role="status" className="fcl-muted">
@@ -207,7 +207,7 @@ export function EnquiryForm() {
     >
       <div className="form-heading">
         <h2 id="enquiry-heading">
-          <AnimatedCopy>Project enquiry</AnimatedCopy>
+          <AnimatedCopy>Project Enquiry</AnimatedCopy>
         </h2>
         <p>
           <AnimatedCopy>
@@ -287,7 +287,7 @@ export function EnquiryForm() {
         </span>
       </div>
       <button className="fcl-button" type="submit">
-        Review enquiry
+        Review Enquiry
       </button>
     </form>
   );

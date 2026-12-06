@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { PageCanvas } from "./page-canvas";
 import { PageIntro } from "./page-parts";
 import styles from "./policy-page.module.css";
+import { titleCase } from "@/lib/title-case";
 
 const policies = [
   { href: "/privacy/", title: "Privacy Policy" },
@@ -65,13 +66,13 @@ export function PolicyPage({
               id={section.id}
               aria-labelledby={`${section.id}-heading`}
             >
-              <h2 id={`${section.id}-heading`}>{section.title}</h2>
+              <h2 id={`${section.id}-heading`}>{titleCase(section.title)}</h2>
               {section.body}
             </section>
           ))}
         </article>
         <aside className={styles.summary} aria-labelledby="policy-summary">
-          <h2 id="policy-summary">The short version</h2>
+          <h2 id="policy-summary">The Short Version</h2>
           <ul>
             {summary.map((point) => (
               <li key={point}>{point}</li>

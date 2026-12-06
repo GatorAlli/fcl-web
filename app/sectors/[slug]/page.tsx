@@ -74,7 +74,7 @@ export default async function SectorPage({
       <section className="fcl-container fcl-section">
         <div className="fcl-section-top">
           <h2>
-            <AnimatedCopy>Relevant solutions</AnimatedCopy>
+            <AnimatedCopy>Relevant Solutions</AnimatedCopy>
           </h2>
         </div>
         <SolutionLinks

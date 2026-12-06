@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AnimatedCopy } from "./animated-copy";
+import { titleCase } from "@/lib/title-case";
 
 export function RelatedLinks({
   title,
@@ -15,7 +16,7 @@ export function RelatedLinks({
     <section className={`detail-explanation ${className}`.trim()}>
       <div>
         <h2>
-          <AnimatedCopy>{title}</AnimatedCopy>
+          <AnimatedCopy>{titleCase(title)}</AnimatedCopy>
         </h2>
       </div>
       <ul className="capability-list">

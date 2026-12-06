@@ -6,6 +6,7 @@ import imageManifest from "@/public/assets/brochure/manifest.json";
 import { projectPhotography } from "@/lib/project-photography";
 import { asset, photoAlt, type Solution } from "@/lib/company-profile";
 import { DisplayText } from "./display-text";
+import { titleCase } from "@/lib/title-case";
 export function EditorialSection({
   title,
   headingId,
@@ -67,7 +68,10 @@ export function Photo({
   const contextual = asset(name).includes("/photography/");
   if (!contextual && !original && !official) return null;
   const props = {
-    className: "fcl-photo " + (contextual ? "context-photo " : "documentary-photo ") + className,
+    className:
+      "fcl-photo " +
+      (contextual ? "context-photo " : "documentary-photo ") +
+      className,
     style: contextual || official ? undefined : { maxWidth: original?.width },
     "data-source-page": official ? undefined : original?.pdfPage,
   };
@@ -185,7 +189,7 @@ export function SolutionLinks({ items }: { items: Solution[] }) {
               <AnimatedCopy>{s.partner}</AnimatedCopy>
             </small>
             <h3>
-              <AnimatedCopy>{s.short}</AnimatedCopy>
+              <AnimatedCopy>{titleCase(s.short)}</AnimatedCopy>
             </h3>
             <p>
               <AnimatedCopy>{s.description}</AnimatedCopy>

@@ -2,6 +2,7 @@ import { AnimatedCopy } from "@/components/site/animated-copy";
 import Link from "next/link";
 import { solutions, solutionGroups } from "@/lib/company-profile";
 import { Photo, EditorialSection } from "./page-parts";
+import { titleCase } from "@/lib/title-case";
 
 export function HomeExpertise() {
   return (
@@ -10,7 +11,7 @@ export function HomeExpertise() {
       headingId="expertise-heading"
       id="solutions"
       className="expertise-section"
-      action={{ href: "/solutions", label: "All solutions" }}
+      action={{ href: "/solutions", label: "All Solutions" }}
     >
       <figure className="expertise-image">
         <Photo
@@ -23,7 +24,7 @@ export function HomeExpertise() {
         {solutionGroups.map(([key, label]) => (
           <section key={key}>
             <h3>
-              <AnimatedCopy>{label}</AnimatedCopy>
+              <AnimatedCopy>{titleCase(label)}</AnimatedCopy>
             </h3>
             <ul>
               {solutions

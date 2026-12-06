@@ -6,6 +6,7 @@ import Link from "next/link";
 import { sectors } from "@/lib/company-profile";
 import { Photo, EditorialSection } from "./page-parts";
 import { BrandSelect } from "./brand-select";
+import { titleCase } from "@/lib/title-case";
 
 const sectorOptions = sectors.map((item) => ({
   value: item.slug,
@@ -23,7 +24,11 @@ export function HomeSectors() {
       action={{ href: "/sectors", label: "All sectors" }}
     >
       <div className="market-feature">
-        <Photo href={`/sectors/${sector.slug}`} name={sector.image} alt={sector.title} />
+        <Photo
+          href={`/sectors/${sector.slug}`}
+          name={sector.image}
+          alt={sector.title}
+        />
         <div className="market-feature-copy">
           <BrandSelect
             id="home-sector-select"
@@ -39,13 +44,13 @@ export function HomeSectors() {
             aria-atomic="true"
           >
             <h3>
-              <AnimatedCopy>{sector.title}</AnimatedCopy>
+              <AnimatedCopy>{titleCase(sector.title)}</AnimatedCopy>
             </h3>
             <p>
               <AnimatedCopy>{sector.text}</AnimatedCopy>
             </p>
             <Link href={`/sectors/${sector.slug}`} className="section-action">
-              Explore this sector
+              Explore This Sector
             </Link>
           </div>
         </div>

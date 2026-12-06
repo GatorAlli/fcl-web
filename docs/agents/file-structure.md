@@ -151,6 +151,7 @@ fcl-web/
 │   ├── structured-data.ts              # JSON-LD builders (organization, breadcrumbs, service)
 │   ├── solution-photography.ts         # solution image metadata/mapping
 │   ├── technology-context.ts           # technology/solution descriptive content
+│   ├── title-case.ts                   # titleCase() helper: Title Case for headings (keeps acronyms/brand spellings)
 │   └── utils.ts                        # shared utilities (re-exports `cn` from the `cn` package)
 │
 ├── public/

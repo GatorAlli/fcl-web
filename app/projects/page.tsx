@@ -15,7 +15,7 @@ export default function Projects() {
     <main id="main" className="project-index-page">
       <header className="fcl-container project-index-intro">
         <h1>
-          <DisplayText text="Reference projects" />
+          <DisplayText text="Reference of Major Projects" />
         </h1>
         <div className="project-index-description">
           <p>
@@ -25,7 +25,7 @@ export default function Projects() {
             </AnimatedCopy>
           </p>
           <Link href="/clients" className="section-action">
-            Our clients
+            Our Clients
           </Link>
         </div>
       </header>

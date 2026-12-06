@@ -46,7 +46,7 @@ export function ProductGallery({ slug }: { slug: string }) {
             rel="noopener noreferrer"
             className="fcl-link"
           >
-            Learn more
+            Learn More
           </a>
         </figcaption>
       </figure>

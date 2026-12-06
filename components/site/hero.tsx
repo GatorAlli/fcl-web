@@ -80,7 +80,7 @@ export function Hero() {
           Building management, automation, energy controls and safety systems.
         </p>
         <Link className="fcl-button" href="/solutions">
-          Explore solutions
+          Explore Solutions
         </Link>
       </div>
       <div className="hero-controls" aria-label="Slideshow controls">
