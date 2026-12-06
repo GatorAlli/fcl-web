@@ -7,6 +7,16 @@ const nextConfig: NextConfig = {
   output: cpanelExport ? "export" : undefined,
   trailingSlash: cpanelExport,
   images: { qualities: [75, 90], unoptimized: cpanelExport },
+  // Static export cannot redirect; the cPanel host needs its own rule.
+  redirects: cpanelExport
+    ? undefined
+    : async () => [
+        {
+          source: "/sectors/lodging",
+          destination: "/sectors/hospitality",
+          permanent: true,
+        },
+      ],
   experimental: {
     agentFeedback: true,
     agentUpgrade: "security",

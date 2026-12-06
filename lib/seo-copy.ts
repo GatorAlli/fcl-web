@@ -162,7 +162,7 @@ export const sectorCopy: Record<string, PageCopy> = {
     description:
       "Data centre building management and monitoring in Bangladesh, with HVAC control, sensors, fire protection and security. Discuss your site with us.",
   },
-  lodging: {
+  hospitality: {
     title: "Hotel Building Automation",
     description:
       "Hotel building automation in Bangladesh: home automation, lighting control, BMS and HVAC controls for guest comfort. Talk to our engineers about yours.",

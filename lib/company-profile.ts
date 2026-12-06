@@ -275,7 +275,7 @@ export const solutions: Solution[] = [
 export const sectors = [
   {
     slug: "commercial",
-    title: "Commercial buildings",
+    title: "Commercial Buildings",
     image: "sector-commercial",
     intro: "Building systems that work as one.",
     text: profileSectorIntro,
@@ -289,7 +289,7 @@ export const sectors = [
   },
   {
     slug: "district-cooling",
-    title: "District cooling",
+    title: "District Cooling",
     image: "sector-district-cooling",
     intro: "Control at the scale of your network.",
     text: profileSectorIntro,
@@ -330,7 +330,7 @@ export const sectors = [
   },
   {
     slug: "life-sciences",
-    title: "Life sciences & biotechnology",
+    title: "Life Sciences & Biotechnologies",
     image: "sector-life-sciences",
     intro: "Control for demanding environments.",
     text: profileSectorIntro,
@@ -357,7 +357,7 @@ export const sectors = [
   },
   {
     slug: "data-centers",
-    title: "Data centers",
+    title: "Data Centers",
     image: "sector-data-centers",
     intro: "Visibility for critical infrastructure.",
     text: profileSectorIntro,
@@ -370,8 +370,8 @@ export const sectors = [
     ],
   },
   {
-    slug: "lodging",
-    title: "Lodging",
+    slug: "hospitality",
+    title: "Hospitality",
     image: "sector-lodging",
     intro: "Make every stay more considered.",
     text: profileSectorIntro,
