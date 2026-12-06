@@ -84,7 +84,9 @@ export function ProjectShowcase({
                   />
                 </div>
                 <div className="project-photo-caption">
-                  <Heading>{project.title}</Heading>
+                  <Heading>
+                    <span className="project-photo-title">{project.title}</span>
+                  </Heading>
                   <p>{project.description}</p>
                 </div>
               </Link>
