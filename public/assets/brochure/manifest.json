@@ -1875,5 +1875,12 @@
     "width": 1002,
     "height": 626,
     "processing": "Supplied Fike page header: headline and caption copy removed (flame texture filled), red/navy shapes recoloured to site greens #239b54/#0f4025, cropped to 16:10. Fike logo and products unchanged."
+  },
+  {
+    "file": "fire-detection-fike-wide.webp",
+    "pdfPage": 12,
+    "width": 1917,
+    "height": 851,
+    "processing": "Supplied wide Fike artwork for the /solutions/fire-detection hero; white letterbox bands and a 3px left edge line cropped off."
   }
 ]

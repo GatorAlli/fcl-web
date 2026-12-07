@@ -385,6 +385,21 @@ figcaption {
 }
 .menu-capability-groups a {
   font-size: 1.1em;
+  width: fit-content;
+  transform-origin: left center;
+}
+.studio-menu .menu-capability-groups a {
+  transition:
+    color 180ms ease,
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.menu-capability-groups a:is(:hover, :focus-visible) {
+  transform: scale(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-menu .menu-capability-groups a {
+    transition: color 180ms ease;
+  }
 }
 .menu-capability-groups a,
 .menu-company-links a,
@@ -3132,4 +3147,8 @@ main :is(h1, h2, .fcl-intro-lead, .opening-statement):not(.sr-only) {
   .project-photo-caption p {
     transition: none;
   }
+}
+/* Wide brochure heroes (e.g. heroImage overrides) fill the column instead of capping at their pixel width. */
+.solution-hero-media .documentary-photo {
+  max-width: none !important;
 }

@@ -443,7 +443,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                                 href={`/solutions/${item.slug}`}
                                 onClick={close}
                               >
-                                {titleCase(item.short)}
+                                {titleCase(item.title)}
                               </Link>
                             </AnimatedCopy>
                           </li>

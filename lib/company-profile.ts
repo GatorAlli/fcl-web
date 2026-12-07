@@ -159,6 +159,8 @@ export type Solution = {
   image: string;
   /** Optional override for the /solutions index card only. */
   cardImage?: string;
+  /** Optional wide override for the solution page hero image. */
+  heroImage?: string;
   intro: string;
   description: string;
 };
@@ -166,7 +168,7 @@ export type Solution = {
 export const solutions: Solution[] = [
   {
     slug: "building-management",
-    title: "Integrated Building Management",
+    title: "Integrated Building Management System",
     short: "Building management",
     group: "Building & industrial systems",
     partner: "Honeywell, Trend, Trane",
@@ -209,6 +211,7 @@ export const solutions: Solution[] = [
     page: 12,
     image: "fire-detection",
     cardImage: "fire-detection-fike",
+    heroImage: "fire-detection-fike-wide",
   },
   {
     slug: "security",

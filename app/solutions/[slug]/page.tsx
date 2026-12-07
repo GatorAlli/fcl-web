@@ -86,7 +86,7 @@ export default async function SolutionPage({
         </h1>
         <div className="solution-hero-media">
           <Photo
-            name={solution.image}
+            name={solution.heroImage ?? solution.image}
             alt={`${solution.short} — learn more from ${primary.name}`}
             href={primary.href}
             priority
