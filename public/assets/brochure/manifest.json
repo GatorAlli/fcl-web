@@ -1868,5 +1868,12 @@
     "width": 1714,
     "height": 918,
     "processing": "AI restoration of the source SCADA illustration for hero use; original scada.webp retained for technical reference."
+  },
+  {
+    "file": "fire-detection-fike.webp",
+    "pdfPage": 12,
+    "width": 1002,
+    "height": 626,
+    "processing": "Supplied Fike page header: headline and caption copy removed (flame texture filled), red/navy shapes recoloured to site greens #239b54/#0f4025, cropped to 16:10. Fike logo and products unchanged."
   }
 ]

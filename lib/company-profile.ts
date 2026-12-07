@@ -157,6 +157,8 @@ export type Solution = {
   partner: string;
   page: number;
   image: string;
+  /** Optional override for the /solutions index card only. */
+  cardImage?: string;
   intro: string;
   description: string;
 };
@@ -206,6 +208,7 @@ export const solutions: Solution[] = [
     partner: "Fike",
     page: 12,
     image: "fire-detection",
+    cardImage: "fire-detection-fike",
   },
   {
     slug: "security",

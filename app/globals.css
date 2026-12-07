@@ -374,16 +374,17 @@ figcaption {
   border: 1px solid var(--rule);
 }
 .menu-capability-groups {
-  @apply grid grid-cols-[minmax(0,_0.9fr)_minmax(0,_1.1fr)] gap-[24px_64px];
-}
-.menu-capability-groups h3 {
-  font-size: 23px;
-  @apply mb-[12px];
-}
-.menu-capability-groups ul {
+  columns: 2;
+  column-gap: 64px;
   list-style: none;
   padding: 0;
   margin: 0;
+}
+.menu-capability-groups li {
+  break-inside: avoid;
+}
+.menu-capability-groups a {
+  font-size: 1.1em;
 }
 .menu-capability-groups a,
 .menu-company-links a,
@@ -1116,7 +1117,9 @@ button.fcl-link {
   .module-heading .section-action {
     @apply mt-[16px];
   }
-  .menu-capability-groups,
+  .menu-capability-groups {
+    columns: 1;
+  }
   .project-menu-directory,
   .project-menu-sectors,
   .fcl-page-intro.has-image,
@@ -1917,21 +1920,23 @@ textarea,
   text-decoration: none;
 }
 /* Masked words reveal once on entry. They never move surrounding content. */
-.solution-group {
-  @apply py-[48px];
-}
-.solution-group > h2 {
-  font-size: clamp(32px, 3.2vw, 48px);
-  @apply mb-[32px];
-}
 .solution-editorial-grid {
-  @apply grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[40px_48px];
+  @apply grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[48px] pt-[16px] pb-[48px];
 }
 .solution-editorial {
   @apply block text-ink;
 }
 .solution-editorial .fcl-photo {
-  @apply mb-[24px];
+  @apply mb-[24px] overflow-hidden rounded-[8px];
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.solution-editorial:is(:hover, :focus-visible) .fcl-photo {
+  transform: scale(0.95);
+}
+@media (prefers-reduced-motion: reduce) {
+  .solution-editorial .fcl-photo {
+    transition: none;
+  }
 }
 .solution-editorial .fcl-label {
   @apply mb-[12px] block;

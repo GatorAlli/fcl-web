@@ -432,31 +432,24 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                       </Link>
                     </nav>
                   </div>
-                  <div className="menu-capability-groups">
-                    {solutionGroups.map(([key, label]) => (
-                      <section key={key}>
-                        <h3>
-                          <AnimatedCopy>{titleCase(label)}</AnimatedCopy>
-                        </h3>
-                        <ul>
-                          {solutions
-                            .filter((item) => item.group === key)
-                            .map((item) => (
-                              <li key={item.slug}>
-                                <AnimatedCopy>
-                                  <Link
-                                    href={`/solutions/${item.slug}`}
-                                    onClick={close}
-                                  >
-                                    {titleCase(item.short)}
-                                  </Link>
-                                </AnimatedCopy>
-                              </li>
-                            ))}
-                        </ul>
-                      </section>
-                    ))}
-                  </div>
+                  <ul className="menu-capability-groups">
+                    {solutionGroups.flatMap(([key]) =>
+                      solutions
+                        .filter((item) => item.group === key)
+                        .map((item) => (
+                          <li key={item.slug}>
+                            <AnimatedCopy>
+                              <Link
+                                href={`/solutions/${item.slug}`}
+                                onClick={close}
+                              >
+                                {titleCase(item.short)}
+                              </Link>
+                            </AnimatedCopy>
+                          </li>
+                        )),
+                    )}
+                  </ul>
                 </>
               )}
               {menu === "all" && <ProjectDirectory close={close} />}
