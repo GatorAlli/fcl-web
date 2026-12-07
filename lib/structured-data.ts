@@ -24,7 +24,10 @@ export const siteJsonLd = {
         postalCode: businessDetails.postalCode,
         addressCountry: businessDetails.countryCode,
       },
-      contactPoint: businessDetails.otherPhones.map((telephone) => ({
+      contactPoint: [
+        businessDetails.secondaryPhone,
+        ...businessDetails.otherPhones,
+      ].map((telephone) => ({
         "@type": "ContactPoint",
         contactType: "customer service",
         telephone,

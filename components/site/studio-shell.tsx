@@ -588,7 +588,14 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             <span className="footer-data-label">Contact number</span>
             <a
               className="footer-primary-phone"
-              href="tel:+8801713080002"
+              href={`tel:${businessDetails.phone}`}
+              data-analytics-event="contact_phone_click"
+            >
+              +880 1711688680
+            </a>
+            <a
+              className="footer-primary-phone"
+              href={`tel:${businessDetails.secondaryPhone}`}
               data-analytics-event="contact_phone_click"
             >
               +880 1713080002

@@ -45,7 +45,15 @@ export default function Contact() {
             </a>
             <a
               className="contact-phone"
-              href="tel:+8801713080002"
+              href={`tel:${businessDetails.phone}`}
+              data-analytics-event="contact_phone_click"
+            >
+              <AnimatedCopy>+880 1711688680</AnimatedCopy>
+            </a>
+            <br />
+            <a
+              className="contact-phone"
+              href={`tel:${businessDetails.secondaryPhone}`}
               data-analytics-event="contact_phone_click"
             >
               <AnimatedCopy>+880 1713080002</AnimatedCopy>
