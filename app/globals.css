@@ -347,6 +347,12 @@ figcaption {
   margin: auto;
   padding: 28px var(--fcl-gutter);
 }
+/* The links' own padding supplies the rest of the bottom spacing. */
+@media (min-width: 1025px) {
+  .studio-menu-inner {
+    padding-bottom: 8px;
+  }
+}
 .studio-menu a,
 .reference-menu a {
   @apply text-surface;
@@ -383,6 +389,17 @@ figcaption {
 .menu-capability-groups li {
   break-inside: avoid;
   border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+/* No rule under the bottom row: 11 links fill 3 rows in 4 columns, 4 in 3. */
+@media (min-width: 1301px) {
+  .menu-capability-groups li:nth-child(3n) {
+    border-bottom: 0;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1300px) {
+  .menu-capability-groups li:nth-child(4n) {
+    border-bottom: 0;
+  }
 }
 .menu-capability-groups a {
   font-size: 1.1em;
