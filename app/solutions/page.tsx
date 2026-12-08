@@ -1,10 +1,10 @@
-import { AnimatedCopy } from "@/components/site/animated-copy";
+import Image from "next/image";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { sitePageMetadata } from "@/lib/site-metadata";
 import { pageCopy } from "@/lib/seo-copy";
 import Link from "next/link";
-import { solutions } from "@/lib/company-profile";
-import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
+import { asset, solutions } from "@/lib/company-profile";
+import { Breadcrumbs, PageIntro } from "@/components/site/page-parts";
 import { titleCase } from "@/lib/title-case";
 export const metadata = sitePageMetadata(
   "/solutions",
@@ -25,28 +25,26 @@ export default function Solutions() {
     <PageCanvas id="main">
       <Breadcrumbs items={[{ label: "Solutions" }]} />
       <PageIntro label="OUR EXPERTISE" title="Solutions & systems." />
-      <div className="fcl-container solution-index">
-        <div className="solution-editorial-grid">
+      <div className="fcl-container">
+        <ul className="solution-slice-grid">
           {orderedSolutions.map((s) => (
-            <Link
-              href={`/solutions/${s.slug}`}
-              className="solution-editorial"
-              key={s.slug}
-            >
-              <Photo
-                name={s.cardImage ?? s.image}
-                alt={`${s.partner} systems pictured in the Felix Company Profile`}
-              />
-              <span className="fcl-label">{s.partner}</span>
-              <h3>
-                <AnimatedCopy>{titleCase(s.title)}</AnimatedCopy>
-              </h3>
-              <p>
-                <AnimatedCopy>{s.intro}</AnimatedCopy>
-              </p>
-            </Link>
+            <li key={s.slug}>
+              <Link href={`/solutions/${s.slug}`} className="solution-slice">
+                <Image
+                  src={asset(s.cardImage ?? s.image)}
+                  alt=""
+                  fill
+                  sizes="(max-width: 700px) 50vw, 17vw"
+                  unoptimized
+                />
+                <span className="solution-slice-shade" aria-hidden="true" />
+                <span className="solution-slice-title">
+                  {titleCase(s.title)}
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </PageCanvas>
   );

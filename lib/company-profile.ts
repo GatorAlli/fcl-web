@@ -208,7 +208,7 @@ export const solutions: Solution[] = [
     partner: "Fike",
     page: 12,
     image: "fire-detection",
-    cardImage: "fire-detection-fike",
+    cardImage: "fire-detection-inspection",
   },
   {
     slug: "security",

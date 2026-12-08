@@ -165,7 +165,7 @@ fcl-web/
 │       ├── logos/                      # 76 files — client logos (`client-NN.{svg,png,jpg,webp}`) and partner logos (`partner-<name>.{svg,png,webp}`)
 │       ├── photography/                # 37 files — sector/solution/technology photography, plus `solution-media.json` + `sources.json` metadata
 │       ├── projects/                   # 16 files — one showcase photo per project, plus `sources.json` metadata
-│       └── brochure/                   # 156 files extracted from the company brochure: `client-01..64.webp` (client logo crops), `profile-page-01..20.webp` (full brochure pages), one-off sector/partner/project/product crops (e.g. `sector-healthcare.webp`, `partner-siemens.webp`, `project-beacon.webp`, `bms-dashboard.webp`, `fire-detection-fike.webp` — edited Fike page header for the /solutions card), plus `manifest.json`
+│       └── brochure/                   # 157 files, mostly extracted from the company brochure: `client-01..64.webp` (client logo crops), `profile-page-01..20.webp` (full brochure pages), one-off sector/partner/project/product crops (e.g. `sector-healthcare.webp`, `partner-siemens.webp`, `project-beacon.webp`, `bms-dashboard.webp`, `fire-detection-inspection.webp` — owner-supplied photo for the /solutions card), plus `manifest.json`
 │
 ├── references/                         # research/handoff material — not imported by app code, dev reference only
 │   ├── Company Profile_Felix.pdf       # source company profile PDF
