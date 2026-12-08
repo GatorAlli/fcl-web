@@ -20,26 +20,21 @@ export function HomeExpertise() {
           alt="Contemporary residential interior"
         />
       </figure>
-      <div className="expertise-index">
-        {solutionGroups.map(([key, label]) => (
-          <section key={key}>
-            <h3>
-              <AnimatedCopy>{titleCase(label)}</AnimatedCopy>
-            </h3>
-            <ul>
-              {solutions
-                .filter((s) => s.group === key)
-                .map((s) => (
-                  <li key={s.slug}>
-                    <AnimatedCopy>
-                      <Link href={`/solutions/${s.slug}`}>{s.short}</Link>
-                    </AnimatedCopy>
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+      <ul className="expertise-index">
+        {solutionGroups.flatMap(([key]) =>
+          solutions
+            .filter((s) => s.group === key)
+            .map((s) => (
+              <li key={s.slug}>
+                <AnimatedCopy>
+                  <Link href={`/solutions/${s.slug}`}>
+                    {titleCase(s.short)}
+                  </Link>
+                </AnimatedCopy>
+              </li>
+            )),
+        )}
+      </ul>
     </EditorialSection>
   );
 }
