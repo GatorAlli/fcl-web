@@ -110,10 +110,12 @@ fcl-web/
 │       ├── company-data-sheet.tsx      # company data-sheet display block
 │       ├── company-logo.tsx            # Felix Controls logo component
 │       ├── company.tsx                 # company profile section component
+│       ├── contact-form.tsx            # guided multi-step contact form: state, step navigation, focus, submission
+│       ├── contact-form-confirmation.tsx # post-submit confirmation (received, or email draft ready)
+│       ├── contact-form-fields.tsx     # form primitives: radio choice cards, text inputs, textarea, field errors
 │       ├── count-up-number.tsx         # animated number counter
 │       ├── direction-icon.tsx          # directional icon helper
 │       ├── display-text.tsx            # large display typography component
-│       ├── enquiry-form.tsx            # contact/enquiry form (local validation, no backend)
 │       ├── hero.tsx                     # page hero section
 │       ├── home-expertise.tsx          # home page "expertise/solutions" section
 │       ├── home-sectors.tsx            # home page sectors section
@@ -139,6 +141,8 @@ fcl-web/
 │   ├── brochure-products.ts            # solution → company-profile product images
 │   ├── business-details.ts             # address, phones, hours and Facebook link (page + JSON-LD)
 │   ├── company-data.ts                 # structured company data (offices, contacts, etc.)
+│   ├── contact-flow.ts                 # contact form questions, per-reason paths, validation, submission payload
+│   ├── contact-submission.ts           # POST to NEXT_PUBLIC_CONTACT_ENDPOINT, or email-draft fallback
 │   ├── company-logos.json              # client/partner logo metadata
 │   ├── company-profile.ts              # company profile content model
 │   ├── leadership.ts                   # Managing Director + Director profile data and the Director's message

@@ -19,8 +19,6 @@ export default function Careers() {
         label="CAREERS AT FELIX"
         title="Careers at Felix."
         text="Work across building systems, industrial automation and engineering services."
-        image="engineering-team"
-        imageHref="/services"
         tone="charcoal"
       />
       <section

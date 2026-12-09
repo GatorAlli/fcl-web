@@ -34,6 +34,7 @@
   --animate-projects-in: fade-in 200ms ease-out both;
   --animate-projects-out: fade-out 200ms ease-out both;
   --animate-partner-pass: partner-pass 42s linear infinite;
+  --animate-step-in: step-in 240ms ease-out both;
 
   @keyframes menu-enter {
     from {
@@ -57,6 +58,16 @@
     }
     to {
       opacity: 0;
+    }
+  }
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
   @keyframes partner-pass {

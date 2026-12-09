@@ -14,8 +14,15 @@
 ## Architecture notes
 
 - **No backend yet.** All content is authored directly in `lib/*.ts`/`.json` modules and consumed
-  by `app/**/page.tsx` at build/render time. The `enquiry-form.tsx` component validates locally
-  and drafts an email — it does not call an API.
+  by `app/**/page.tsx` at build/render time. The site deploys as a static export, so there is no
+  server of its own.
+- **Contact form.** `components/site/contact-form.tsx` is a guided multi-step form. The questions,
+  the path each first answer opens and the validation live in `lib/contact-flow.ts`; to add or
+  change a question, edit that file. `lib/contact-submission.ts` decides how a finished request
+  leaves the browser: when `NEXT_PUBLIC_CONTACT_ENDPOINT` is set at build time it POSTs JSON there
+  (a 2xx response means "received"); when it is unset the form opens an email draft and says
+  nothing was delivered. The endpoint must allow cross-origin `POST` with `Content-Type:
+application/json` and should drop repeats of the same `submissionId`.
 - **Styling is Tailwind v4, CSS-first, utilities only.** There is no `tailwind.config.*`; theme
   tokens (colors, the black-canvas/white-nav brand palette, fonts, animations) are defined via
   `@theme` in `app/globals.css`, which otherwise holds only the Tailwind import and element

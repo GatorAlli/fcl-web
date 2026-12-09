@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { sitePageMetadata } from "@/lib/site-metadata";
 import { pageCopy } from "@/lib/seo-copy";
 import { DisplayText } from "@/components/site/display-text";
-import { EnquiryForm } from "@/components/site/enquiry-form";
+import { ContactForm } from "@/components/site/contact-form";
 import { businessDetails } from "@/lib/business-details";
 export const metadata = sitePageMetadata(
   "/contact",
@@ -142,14 +142,14 @@ export default function Contact() {
           <Suspense
             fallback={
               <div role="status">
-                <h2 className={formHeading}>Project Enquiry</h2>
+                <h2 className={formHeading}>How can we help?</h2>
                 <p className="m-0 max-w-[52ch] text-[16px] leading-6">
-                  Loading enquiry form…
+                  Loading the contact form…
                 </p>
               </div>
             }
           >
-            <EnquiryForm />
+            <ContactForm />
           </Suspense>
         </div>
       </div>

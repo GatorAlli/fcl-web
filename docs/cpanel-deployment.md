@@ -27,6 +27,10 @@ Namecheap’s Git deployment process hit memory and thread limits building Next.
 
 If the release is still building or the download fails, cPanel stops before writing to `public_html`. Check the GitHub Actions run for the checked-out commit, then retry **Deploy HEAD Commit** after that run succeeds. cPanel deployment logs are under `~/.cpanel/logs/`. [cPanel deployment troubleshooting](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-advanced-configuration-and-troubleshooting/#deployment)
 
+## Contact form endpoint
+
+The contact form posts to the URL in the `CONTACT_ENDPOINT` repository variable, which the build passes in as `NEXT_PUBLIC_CONTACT_ENDPOINT`. Add it under **GitHub → Settings → Secrets and variables → Actions → Variables**. The value is public in the built JavaScript, so use a form-service or backend URL that is safe to expose and does not embed a secret. Variables are read at build time: after changing it, push a new commit so the site is rebuilt. If the variable is empty, the form opens an email draft instead and tells the visitor nothing was delivered.
+
 ## Redirects
 
 The deploy script writes `public_html/.htaccess` on every deployment, so add redirect rules to `scripts/deploy-cpanel.sh`. Changes made to that file in cPanel, including through its **Redirects** screen, are overwritten.
