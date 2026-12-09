@@ -42,10 +42,6 @@ export function Hero() {
       document.removeEventListener("visibilitychange", update);
     };
   }, [paused]);
-  function show(direction: number) {
-    setPaused(true);
-    setCurrent((value) => (value + direction + slides.length) % slides.length);
-  }
   return (
     <section
       className="relative h-[min(800px,calc(100svh_-_72px))] min-h-[620px] overflow-hidden bg-paper text-surface after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:bg-[color-mix(in_srgb,var(--color-paper)_58%,transparent)] after:content-[''] max-narrow:h-[calc(100svh_-_72px)]"
@@ -96,39 +92,6 @@ export function Hero() {
         <Link className={cn(buttonVariants(), "mt-2")} href="/solutions">
           Explore Solutions
         </Link>
-      </div>
-      <div
-        className="absolute right-gutter bottom-6 z-[4] flex gap-3 print:hidden"
-        aria-label="Slideshow controls"
-      >
-        {[-1, 1].map((direction) => (
-          <button
-            type="button"
-            key={direction}
-            aria-label={direction === -1 ? "Previous image" : "Next image"}
-            onClick={() => show(direction)}
-            className="h-12 w-12 rounded-full border border-surface bg-transparent p-3 text-surface hover:bg-brand"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              className="h-6 w-6"
-            >
-              <path
-                d={
-                  direction === -1
-                    ? "M19 12H5m6-6-6 6 6 6"
-                    : "M5 12h14m-6-6 6 6-6 6"
-                }
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        ))}
       </div>
     </section>
   );
