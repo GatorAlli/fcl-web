@@ -4,7 +4,9 @@ import { AnimatedCopy } from "@/components/site/animated-copy";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { solutions } from "@/lib/company-profile";
+import { cn } from "@/lib/utils";
 import { BrandSelect } from "./brand-select";
+import { buttonVariants, dataLabel, textLink } from "./styles";
 
 const enquiryOptions = [
   { value: "", label: "General enquiry" },
@@ -15,6 +17,14 @@ const enquiryOptions = [
 ];
 const minimumMessageLength = 20;
 const maximumDraftUrlLength = 2000;
+
+// Contact-form surface styling, shared by every input, textarea and select trigger.
+const fieldText =
+  "font-contact-ui text-[16px] leading-6 font-normal text-ink placeholder:text-muted placeholder:opacity-100 aria-[invalid=true]:border-accent focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-link focus-visible:outline-offset-[3px]";
+const fieldBox =
+  "w-full min-w-0 rounded-[2px] border border-quiet-rule bg-paper px-[15px] py-[11px]";
+const contactButton = "px-6 py-[11px] font-contact-ui text-[16px] leading-6";
+const reviewLink = cn(textLink, "font-normal hover:text-ink");
 
 type Values = {
   name: string;
@@ -109,9 +119,14 @@ export function EnquiryForm() {
   }
   if (review)
     return (
-      <section className="enquiry-review" aria-labelledby="review-title">
-        <span className="fcl-label">YOUR ENQUIRY</span>
-        <h2 id="review-title" tabIndex={-1} ref={reviewHeading}>
+      <section aria-labelledby="review-title">
+        <span className={dataLabel}>YOUR ENQUIRY</span>
+        <h2
+          id="review-title"
+          tabIndex={-1}
+          ref={reviewHeading}
+          className="mb-5 font-impact text-[clamp(36px,3.5vw,50px)] leading-[1.05] font-normal tracking-[-0.035em] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-desktop:text-[44px] max-phone:text-[36px]"
+        >
           <AnimatedCopy>Ready to Review</AnimatedCopy>
         </h2>
         <p>
@@ -123,70 +138,70 @@ export function EnquiryForm() {
           </AnimatedCopy>
         </p>
         <dl>
-          <div>
-            <dt>
+          <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
+            <dt className="font-data text-[14px] leading-6 font-normal">
               <AnimatedCopy>Name</AnimatedCopy>
             </dt>
-            <dd>
+            <dd className="[overflow-wrap:anywhere]">
               <AnimatedCopy>{values.name}</AnimatedCopy>
             </dd>
           </div>
-          <div>
-            <dt>
+          <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
+            <dt className="font-data text-[14px] leading-6 font-normal">
               <AnimatedCopy>Email</AnimatedCopy>
             </dt>
-            <dd>
+            <dd className="[overflow-wrap:anywhere]">
               <AnimatedCopy>{values.email}</AnimatedCopy>
             </dd>
           </div>
           {values.company && (
-            <div>
-              <dt>
+            <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
+              <dt className="font-data text-[14px] leading-6 font-normal">
                 <AnimatedCopy>Company</AnimatedCopy>
               </dt>
-              <dd>
+              <dd className="[overflow-wrap:anywhere]">
                 <AnimatedCopy>{values.company}</AnimatedCopy>
               </dd>
             </div>
           )}
           {values.phone && (
-            <div>
-              <dt>
+            <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
+              <dt className="font-data text-[14px] leading-6 font-normal">
                 <AnimatedCopy>Phone</AnimatedCopy>
               </dt>
-              <dd>
+              <dd className="[overflow-wrap:anywhere]">
                 <AnimatedCopy>{values.phone}</AnimatedCopy>
               </dd>
             </div>
           )}
-          <div>
-            <dt>
+          <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
+            <dt className="font-data text-[14px] leading-6 font-normal">
               <AnimatedCopy>Interest</AnimatedCopy>
             </dt>
-            <dd>
+            <dd className="[overflow-wrap:anywhere]">
               <AnimatedCopy>{solution}</AnimatedCopy>
             </dd>
           </div>
         </dl>
-        <p className="review-message">
+        <p className="mt-4 whitespace-pre-wrap">
           <AnimatedCopy>{values.message}</AnimatedCopy>
         </p>
-        <div className="review-actions">
+        <div className="mt-6 flex flex-wrap gap-4">
           <a
-            className="fcl-button"
+            className={cn(buttonVariants(), contactButton)}
             href={copyIntoDraft ? draft : draftWithBody}
             data-analytics-event="enquiry_draft_click"
           >
             Open Email Draft
           </a>
-          <button className="fcl-link" onClick={() => setReview(false)}>
+          <button className={reviewLink} onClick={() => setReview(false)}>
             Edit Details
           </button>
-          <button className="fcl-link" onClick={copy}>
+          <button className={reviewLink} onClick={copy}>
             {copied ? "Enquiry Copied" : "Copy Enquiry"}
           </button>
         </div>
-        <p role="status" className="fcl-muted">
+        <p role="status" className="text-muted">
           <AnimatedCopy>
             {copyError
               ? "Copy is unavailable. Select the details above and copy them manually."
@@ -200,23 +215,25 @@ export function EnquiryForm() {
   return (
     <form
       ref={form}
-      className="enquiry-form"
       aria-labelledby="enquiry-heading"
       onSubmit={validate}
       noValidate
     >
-      <div className="form-heading">
-        <h2 id="enquiry-heading">
+      <div className="mb-8 max-phone:mb-6">
+        <h2
+          id="enquiry-heading"
+          className="mb-5 font-impact text-[clamp(36px,3.5vw,50px)] leading-[1.05] font-normal tracking-[-0.035em] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-desktop:text-[44px] max-phone:text-[36px]"
+        >
           <AnimatedCopy>Project Enquiry</AnimatedCopy>
         </h2>
-        <p>
+        <p className="m-0 max-w-[52ch] text-[16px] leading-6">
           <AnimatedCopy>
             Fields marked * are required. We’ll prepare an email draft for you
             to review and send.
           </AnimatedCopy>
         </p>
       </div>
-      <div className="form-grid">
+      <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-6 max-phone:grid-cols-[minmax(0,1fr)]">
         {(
           [
             ["name", "Your name *", "text", "name"],
@@ -225,8 +242,11 @@ export function EnquiryForm() {
             ["phone", "Phone number", "tel", "tel"],
           ] as const
         ).map(([key, label, type, auto]) => (
-          <div className="form-field" key={key}>
-            <label htmlFor={`enquiry-${key}`}>
+          <div className="mb-6" key={key}>
+            <label
+              htmlFor={`enquiry-${key}`}
+              className="mb-2 block text-[16px] leading-6"
+            >
               <AnimatedCopy>{label}</AnimatedCopy>
             </label>
             <input
@@ -239,33 +259,53 @@ export function EnquiryForm() {
               onChange={(e) => change(key, e.target.value)}
               aria-invalid={Boolean(errors[key])}
               aria-describedby={errors[key] ? `${key}-error` : undefined}
+              className={cn(
+                fieldBox,
+                fieldText,
+                "h-12 min-h-12 px-[15px] py-[11px]",
+              )}
             />
-            <span id={`${key}-error`} className="field-error">
+            <span
+              id={`${key}-error`}
+              className="mt-1.5 block text-[14px] leading-[22px] text-accent empty:hidden"
+            >
               {errors[key] ?? ""}
             </span>
           </div>
         ))}
       </div>
-      <div className="form-field">
+      <div className="mb-6">
         <BrandSelect
           id="enquiry-solution"
           name="solution"
           label="What would you like to discuss?"
+          labelClassName="mb-2 block text-[16px] leading-6"
           items={enquiryOptions}
           value={values.solution}
           onValueChange={(value) => change("solution", value)}
-          popupClassName="enquiry-select-popup"
+          triggerClassName={cn(
+            fieldText,
+            "min-h-12 py-[11px] pr-12 pl-[15px] font-normal",
+          )}
+          popupClassName="font-contact-ui [color-scheme:dark]"
+          itemClassName="text-[16px] leading-6"
           invalid={Boolean(errors.solution)}
           describedBy={errors.solution ? "solution-error" : undefined}
         />
         {errors.solution && (
-          <span id="solution-error" className="field-error">
+          <span
+            id="solution-error"
+            className="mt-1.5 block text-[14px] leading-[22px] text-accent empty:hidden"
+          >
             {errors.solution}
           </span>
         )}
       </div>
-      <div className="form-field">
-        <label htmlFor="enquiry-message">
+      <div className="mb-6">
+        <label
+          htmlFor="enquiry-message"
+          className="mb-2 block text-[16px] leading-6"
+        >
           <AnimatedCopy>Your project or requirements *</AnimatedCopy>
         </label>
         <textarea
@@ -278,15 +318,26 @@ export function EnquiryForm() {
           onChange={(e) => change("message", e.target.value)}
           aria-invalid={Boolean(errors.message)}
           aria-describedby="message-help message-error"
+          className={cn(
+            fieldBox,
+            fieldText,
+            "h-36 min-h-[120px] resize-y py-[11px]",
+          )}
         />
-        <span id="message-help" className="field-help">
+        <span
+          id="message-help"
+          className="mt-2 block text-[14px] leading-[22px] text-muted"
+        >
           Tell us about the location, type of space and systems you need.
         </span>
-        <span id="message-error" className="field-error">
+        <span
+          id="message-error"
+          className="mt-1.5 block text-[14px] leading-[22px] text-accent empty:hidden"
+        >
           {errors.message ?? ""}
         </span>
       </div>
-      <button className="fcl-button" type="submit">
+      <button className={cn(buttonVariants(), contactButton)} type="submit">
         Review Enquiry
       </button>
     </form>

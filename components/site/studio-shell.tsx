@@ -18,15 +18,27 @@ import { DirectionIcon } from "./direction-icon";
 import { businessDetails } from "@/lib/business-details";
 import { brandPages } from "@/lib/partners";
 import { titleCase } from "@/lib/title-case";
+import { cn } from "@/lib/utils";
+import { container } from "./styles";
+
+/* The header re-points the old --ink, --accent-ink, --green-wash, --link-ink and --rule
+   tokens to light-theme values. Those are written out literally below (ink #0c0c0c,
+   accent and link = brand, wash #edf4ee, rule #dedfda). The menus reset them to the
+   dark tokens, so their classes use the theme tokens directly. */
+const headerIcon =
+  "h-12 w-12 place-items-center border-0 bg-transparent p-3 text-[#0c0c0c] hover:bg-[#edf4ee] hover:text-brand";
+const primaryLink =
+  "group inline-flex min-h-12 items-center gap-2.5 border-0 bg-transparent px-4 py-3 font-reading text-[16px] leading-[1.4] font-normal text-[#0c0c0c] hover:text-brand focus-visible:text-brand active:text-brand aria-[current=page]:text-brand aria-expanded:text-brand";
+const navContact =
+  "inline-flex min-h-12 items-center gap-2.5 border-0 bg-brand px-[22px] py-3 font-reading text-[16px] leading-[1.4] font-bold text-surface hover:bg-brand-deep hover:text-surface focus-visible:text-surface active:text-surface";
+const menuLink =
+  "text-surface hover:bg-transparent hover:text-link transition-[color] duration-[180ms] ease-[ease]";
+const menuHeading =
+  "flex min-h-14 items-center justify-center bg-brand px-5 py-3 font-display text-[26px] leading-[1.3] font-bold text-surface";
 
 export function ActionChevron() {
   return (
-    <svg
-      className="action-chevron"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="m9 6 6 6-6 6"
         stroke="currentColor"
@@ -37,10 +49,34 @@ export function ActionChevron() {
     </svg>
   );
 }
-function NavLabel({ children }: { children: React.ReactNode }) {
-  return <span className="nav-label">{children}</span>;
+function NavLabel({
+  children,
+  active = false,
+  className,
+}: {
+  children: React.ReactNode;
+  active?: boolean;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "relative after:absolute after:inset-x-0 after:bottom-[-6px] after:h-px after:origin-center after:[transform:scaleX(0)] after:bg-current after:transition-[transform] after:duration-[180ms] after:ease-[ease] after:content-[''] group-hover:after:[transform:scaleX(1)] group-focus-visible:after:[transform:scaleX(1)] group-aria-expanded:after:[transform:scaleX(1)] group-aria-[current=page]:after:[transform:scaleX(1)]",
+        active && "after:[transform:scaleX(1)]",
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
 }
-function ProjectDirectory({ close }: { close: () => void }) {
+function ProjectDirectory({
+  close,
+  reference = false,
+}: {
+  close: () => void;
+  reference?: boolean;
+}) {
   function navigate(event: React.MouseEvent<HTMLAnchorElement>) {
     const target = new URL(event.currentTarget.href);
     if (
@@ -56,28 +92,33 @@ function ProjectDirectory({ close }: { close: () => void }) {
     }
     close();
   }
+  // The reference menu's headings hover to the deep brand. The first heading stays
+  // brand while the index page lists every category.
+  const heading = cn(
+    menuHeading,
+    reference
+      ? "hover:bg-brand-deep hover:text-surface [body:has(.project-index-page_[data-project-category=all])_&]:first:bg-brand"
+      : "transition-[color] duration-[180ms] ease-[ease] hover:bg-transparent hover:text-link",
+  );
   return (
     <nav
-      className="project-menu-directory"
+      className="m-auto grid max-w-[1100px] grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[20px_48px] max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6"
       aria-label="Explore project references"
     >
-      <Link
-        href="/projects"
-        className="project-menu-heading"
-        onClick={navigate}
-      >
+      <Link href="/projects" className={heading} onClick={navigate}>
         All Projects
       </Link>
-      <Link href="/clients" className="project-menu-heading" onClick={navigate}>
+      <Link href="/clients" className={heading} onClick={navigate}>
         Clients
       </Link>
-      <div className="project-menu-sectors">
+      <div className="col-span-full grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-x-12 gap-y-0 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-0">
         {projectCategories.slice(1).map(([value, label]) => {
           return (
             <Link
               href={`/projects?category=${value}`}
               key={value}
               onClick={navigate}
+              className="flex min-h-12 items-center gap-4 border-b border-[rgb(255_255_255/0.12)] px-4 py-2.5 text-[20px] text-surface transition-[color] duration-[180ms] ease-[ease] last:border-b-0 hover:bg-transparent hover:text-link desktop:nth-last-[-n+2]:border-b-0"
             >
               <span>{label}</span>
             </Link>
@@ -239,18 +280,22 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
   const matches = searchItems.filter((i) =>
     `${i.title} ${i.text}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
+  const menuOpen = Boolean(menu) && menu !== "projects";
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a
+        className="fixed top-[-80px] left-[20px] z-[1000] bg-surface px-5 py-3 text-brand hover:text-surface focus:top-[12px]"
+        href="#main"
+      >
         Skip to content
       </a>
       <header
-        className={"studio-header " + (menu ? "is-expanded" : "")}
+        className="fixed inset-x-0 top-0 z-[100] border-b border-[#dedfda] bg-surface scheme-light print:hidden"
         ref={header}
       >
-        <div className="studio-nav">
+        <div className="grid h-[72px] grid-cols-[minmax(74px,_1fr)_auto_minmax(74px,_1fr)] items-center justify-between gap-[20px] px-gutter max-desktop:grid-cols-[minmax(74px,_1fr)_auto] max-desktop:gap-[12px]">
           <Link
-            className="studio-brand brand"
+            className="flex h-16 w-[74px] shrink-0 items-center text-brand"
             href="/"
             aria-label="Felix Controls Limited, home"
             onClick={close}
@@ -261,72 +306,78 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               height={250}
               alt="Felix Controls Limited"
               unoptimized
+              className="h-[60px] w-[64px] object-contain"
             />
           </Link>
-          <div className="studio-nav-right">
-            <nav className="studio-primary" aria-label="Main navigation">
+          <div className="contents">
+            <nav
+              className="col-start-2 flex items-center gap-2 justify-self-center max-desktop:hidden"
+              aria-label="Main navigation"
+            >
               <Link
                 href="/"
                 onClick={close}
                 aria-current={pathname === "/" ? "page" : undefined}
+                className={primaryLink}
               >
                 <NavLabel>Home</NavLabel>
               </Link>
               {[
                 ["solutions", "Solutions & Services"],
                 ["projects", "Reference Projects"],
-              ].map(([key, label]) => (
-                <button
-                  key={key}
-                  aria-expanded={menu === key}
-                  aria-controls={
-                    key === "projects" ? "reference-menu" : "studio-menu"
-                  }
-                  onMouseEnter={() => openMenuOnHover(key)}
-                  onMouseLeave={scheduleMenuClose}
-                  onClick={(e) => {
-                    menuButton.current = e.currentTarget;
-                    if (hoverCapable) {
-                      close();
-                      navigateTo(
-                        key === "projects" ? "/projects" : "/solutions",
-                      );
-                      return;
+              ].map(([key, label]) => {
+                const isCurrent =
+                  pathname.startsWith(`/${key}`) ||
+                  (key === "solutions" && pathname === "/services") ||
+                  (key === "projects" && pathname === "/clients");
+                return (
+                  <button
+                    key={key}
+                    aria-expanded={menu === key}
+                    aria-controls={
+                      key === "projects" ? "reference-menu" : "studio-menu"
                     }
-                    if (key === "projects") openProjects();
-                    else setMenu(menu === key ? null : key);
-                  }}
-                  className={
-                    pathname.startsWith(`/${key}`) ||
-                    (key === "solutions" && pathname === "/services") ||
-                    (key === "projects" && pathname === "/clients")
-                      ? "current"
-                      : ""
-                  }
-                >
-                  <NavLabel>{label}</NavLabel>
-                  <DirectionIcon className="nav-dropdown-arrow" />
-                </button>
-              ))}
+                    onMouseEnter={() => openMenuOnHover(key)}
+                    onMouseLeave={scheduleMenuClose}
+                    onClick={(e) => {
+                      menuButton.current = e.currentTarget;
+                      if (hoverCapable) {
+                        close();
+                        navigateTo(
+                          key === "projects" ? "/projects" : "/solutions",
+                        );
+                        return;
+                      }
+                      if (key === "projects") openProjects();
+                      else setMenu(menu === key ? null : key);
+                    }}
+                    className={cn(primaryLink, isCurrent && "text-brand")}
+                  >
+                    <NavLabel active={isCurrent}>{label}</NavLabel>
+                    <DirectionIcon className="transition-[transform] duration-[180ms] ease-[ease-out] group-hover:[transform:rotate(90deg)] group-focus-visible:[transform:rotate(90deg)] group-aria-expanded:[transform:rotate(90deg)]" />
+                  </button>
+                );
+              })}
               <Link
                 href="/about"
                 onClick={close}
                 aria-current={pathname === "/about" ? "page" : undefined}
+                className={primaryLink}
               >
                 <NavLabel>About</NavLabel>
               </Link>
               <a
                 href="/contact"
-                className="nav-contact"
+                className={navContact}
                 onClick={close}
                 aria-current={pathname === "/contact" ? "page" : undefined}
               >
-                <NavLabel>Contact</NavLabel>
+                <NavLabel className="after:hidden">Contact</NavLabel>
               </a>
             </nav>
-            <div className="studio-tools">
+            <div className="col-start-3 flex items-center gap-2 justify-self-end max-desktop:col-start-2">
               <button
-                className="studio-icon"
+                className={cn("grid", headerIcon)}
                 ref={searchButton}
                 aria-label="Search website"
                 onClick={() => {
@@ -334,7 +385,11 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                   setSearchOpen(true);
                 }}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="h-[22px] w-[22px]"
+                >
                   <circle
                     cx="10.5"
                     cy="10.5"
@@ -351,7 +406,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 </svg>
               </button>
               <button
-                className="studio-menu-toggle"
+                className={cn("hidden max-desktop:grid", headerIcon)}
                 aria-label={menu ? "Close menu" : "Open menu"}
                 aria-expanded={Boolean(menu)}
                 aria-controls={
@@ -362,9 +417,9 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                   setMenu(menu ? null : "all");
                 }}
               >
-                <span className={menu ? "open" : ""}>
-                  <i />
-                  <i />
+                <span className="block w-[24px]">
+                  <i className="my-1.5 block h-px bg-[#0c0c0c]" />
+                  <i className="my-1.5 block h-px bg-[#0c0c0c]" />
                 </span>
               </button>
             </div>
@@ -372,22 +427,30 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         </div>
         <div
           id="studio-menu"
-          className="studio-menu"
+          className={cn(
+            "max-h-[calc(100svh_-_72px)] overflow-y-auto bg-paper text-ink scheme-dark",
+            menuOpen && "max-desktop:animate-menu-enter",
+          )}
           hidden={!menu || menu === "projects"}
           onMouseEnter={cancelMenuClose}
           onMouseLeave={scheduleMenuClose}
         >
-          <div className="studio-menu-inner">
-            <div className="studio-menu-content">
+          <div className="m-auto px-gutter py-7 desktop:pb-2">
+            <div className="grid gap-7">
               {menu === "all" && (
-                <nav
-                  className="mobile-primary-links"
-                  aria-label="Main navigation"
-                >
-                  <Link href="/" onClick={close}>
+                <nav className="grid gap-2" aria-label="Main navigation">
+                  <Link
+                    href="/"
+                    onClick={close}
+                    className={cn("block py-[10px]", menuLink)}
+                  >
                     Home
                   </Link>
-                  <Link href="/solutions" onClick={close}>
+                  <Link
+                    href="/solutions"
+                    onClick={close}
+                    className={cn("block py-[10px]", menuLink)}
+                  >
                     Solutions & Services
                   </Link>
                   <Link
@@ -396,52 +459,89 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                       event.preventDefault();
                       openProjects();
                     }}
+                    className={cn("block py-[10px]", menuLink)}
                   >
                     Reference Projects
                   </Link>
-                  <Link href="/about" onClick={close}>
+                  <Link
+                    href="/about"
+                    onClick={close}
+                    className={cn("block py-[10px]", menuLink)}
+                  >
                     About
                   </Link>
-                  <a href="/contact" className="mobile-contact" onClick={close}>
+                  <a
+                    href="/contact"
+                    onClick={close}
+                    className={cn("block bg-brand px-4 py-[10px]", menuLink)}
+                  >
                     Contact
                   </a>
                 </nav>
               )}
               {(menu === "solutions" || menu === "all") && (
                 <>
-                  <div className="menu-overview">
+                  <div className="flex items-start justify-between gap-8 max-desktop:block">
                     {menu === "solutions" && (
-                      <h2>
+                      <h2 className="m-0 text-[32px] text-ink">
                         <AnimatedCopy>Solutions & Services</AnimatedCopy>
                       </h2>
                     )}
                     <nav
-                      className="menu-overview-links"
+                      className="flex flex-wrap gap-3"
                       aria-label="Explore solutions and sectors"
                     >
                       {menu === "solutions" && (
-                        <Link href="/solutions" onClick={close}>
+                        <Link
+                          href="/solutions"
+                          onClick={close}
+                          className={cn(
+                            "border border-rule px-[18px] py-[10px]",
+                            menuLink,
+                          )}
+                        >
                           All Solutions
                         </Link>
                       )}
-                      <Link href="/services" onClick={close}>
+                      <Link
+                        href="/services"
+                        onClick={close}
+                        className={cn(
+                          "border border-rule px-[18px] py-[10px]",
+                          menuLink,
+                        )}
+                      >
                         Engineering Services
                       </Link>
-                      <Link href="/sectors" onClick={close}>
+                      <Link
+                        href="/sectors"
+                        onClick={close}
+                        className={cn(
+                          "border border-rule px-[18px] py-[10px]",
+                          menuLink,
+                        )}
+                      >
                         Sectors
                       </Link>
                     </nav>
                   </div>
-                  <ul className="menu-capability-groups">
+                  <ul className="m-0 list-none columns-4 gap-x-10 p-0 max-wide:columns-3 max-desktop:columns-1">
                     {solutionGroups.flatMap(([key]) =>
                       solutions
                         .filter((item) => item.group === key)
                         .map((item) => (
-                          <li key={item.slug}>
+                          <li
+                            key={item.slug}
+                            className="break-inside-avoid border-b border-[rgb(255_255_255/0.12)] desktop:max-wide:nth-[4n]:border-b-0 wide:nth-[3n]:border-b-0"
+                          >
                             <AnimatedCopy>
                               <Link
                                 href={`/solutions/${item.slug}`}
                                 onClick={close}
+                                className={cn(
+                                  "block py-[10px] text-[1.1em]",
+                                  menuLink,
+                                )}
                               >
                                 {titleCase(item.short)}
                               </Link>
@@ -454,14 +554,19 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               )}
               {menu === "all" && <ProjectDirectory close={close} />}
               {(menu === "company" || menu === "all") && (
-                <div className="menu-company-links">
+                <div>
                   {[
                     ["/partners", "Our Partners"],
                     ["/clients", "Our Clients"],
                     ["/careers", "Careers"],
                     ["/resources", "Resources"],
                   ].map(([href, label]) => (
-                    <Link key={href} href={href} onClick={close}>
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={close}
+                      className={cn("block py-[10px]", menuLink)}
+                    >
                       {label}
                     </Link>
                   ))}
@@ -470,6 +575,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                     download
                     onClick={close}
                     data-analytics-event="brochure_download_click"
+                    className={cn("block py-[10px]", menuLink)}
                   >
                     Company Profile <span>PDF </span>
                   </a>
@@ -480,21 +586,27 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         </div>
         <div
           id="reference-menu"
-          className={`reference-menu ${menu === "projects" ? "is-open" : ""}`}
+          className={cn(
+            "max-h-[calc(100svh_-_72px)] overflow-y-auto bg-paper text-ink scheme-dark aria-hidden:hidden",
+            menu === "projects" && "max-desktop:animate-menu-enter",
+          )}
           aria-hidden={menu !== "projects"}
           inert={menu !== "projects"}
           onMouseEnter={cancelMenuClose}
           onMouseLeave={scheduleMenuClose}
         >
-          <div className="reference-menu-clip">
-            <div className="reference-menu-content" ref={referenceContent}>
-              <ProjectDirectory close={close} />
+          <div>
+            <div
+              className="m-auto px-gutter py-7 desktop:pb-2"
+              ref={referenceContent}
+            >
+              <ProjectDirectory close={close} reference />
             </div>
           </div>
         </div>
       </header>
       <div
-        className={`studio-page ${pathname === "/contact" ? "contact-route" : ""}`}
+        className="bg-paper pt-[72px] text-ink print:pt-0"
         style={
           {
             "--reference-menu-height":
@@ -504,29 +616,35 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
       >
         {children}
       </div>
-      <footer className="global-footer">
+      <footer className="bg-paper text-surface print:hidden">
         {pathname === "/" && (
           <section
-            className="home-contact-feature"
+            className="bg-paper py-10 text-ink max-desktop:py-8"
             aria-labelledby="home-contact-heading"
           >
-            <div className="fcl-container">
-              <div className="contact-feature-heading">
+            <div className={container}>
+              <div className="flex items-center justify-between gap-12 max-desktop:block">
                 <div>
-                  <h2 id="home-contact-heading">
+                  <h2
+                    id="home-contact-heading"
+                    className="max-w-[18ch] text-[clamp(42px,5.5vw,88px)]"
+                  >
                     <AnimatedCopy>Talk to Our Engineers</AnimatedCopy>
                   </h2>
-                  <p>
+                  <p className="mb-0 max-w-[65ch]">
                     <AnimatedCopy>
                       Planning a new building, upgrading a system or looking for
                       technical support? Tell us what you need.
                     </AnimatedCopy>
                   </p>
                 </div>
-                <Link href="/contact" className="contact-feature-action">
-                  <span className="min-[1025px]:whitespace-nowrap">
+                <Link
+                  href="/contact"
+                  className="flex shrink-0 items-center gap-6 border border-surface bg-transparent px-6 py-[18px] font-bold text-surface hover:bg-brand-deep hover:text-surface max-desktop:mt-6 max-desktop:w-[fit-content]"
+                >
+                  <span className="desktop:whitespace-nowrap">
                     Discuss
-                    <br className="min-[1025px]:hidden" /> Your Project
+                    <br className="desktop:hidden" /> Your Project
                   </span>
                   <DirectionIcon />
                 </Link>
@@ -534,31 +652,61 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             </div>
           </section>
         )}
-        <div className="fcl-container footer-directory">
-          <div>
-            <h2 className="footer-heading">Felix Controls Limited</h2>
-            <Link href="/about">About Felix</Link>
-            <Link href="/partners">Partners</Link>
-            <Link href="/clients">Clients</Link>
-            <Link href="/careers">Careers</Link>
+        <div
+          className={cn(
+            container,
+            "grid grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-8 border-t border-rule py-12 font-reading text-[16px] leading-[1.6] max-desktop:grid-cols-[repeat(2,_minmax(0,_1fr))] max-desktop:gap-[32px_24px] max-tiny:grid-cols-[minmax(0,_1fr)] max-tiny:gap-6",
+          )}
+        >
+          <div className="flex flex-col items-start gap-[10px]">
+            <h2 className="m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal">
+              Felix Controls Limited
+            </h2>
+            <Link href="/about" className="text-surface hover:text-link">
+              About Felix
+            </Link>
+            <Link href="/partners" className="text-surface hover:text-link">
+              Partners
+            </Link>
+            <Link href="/clients" className="text-surface hover:text-link">
+              Clients
+            </Link>
+            <Link href="/careers" className="text-surface hover:text-link">
+              Careers
+            </Link>
           </div>
-          <div>
-            <h2 className="footer-heading">Navigation</h2>
-            <Link href="/solutions">Solutions</Link>
-            <Link href="/sectors">Sectors</Link>
-            <Link href="/services">Services</Link>
-            <Link href="/projects">Reference Projects</Link>
-            <Link href="/resources">Browse Company Profile</Link>
+          <div className="flex flex-col items-start gap-[10px]">
+            <h2 className="m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal">
+              Navigation
+            </h2>
+            <Link href="/solutions" className="text-surface hover:text-link">
+              Solutions
+            </Link>
+            <Link href="/sectors" className="text-surface hover:text-link">
+              Sectors
+            </Link>
+            <Link href="/services" className="text-surface hover:text-link">
+              Services
+            </Link>
+            <Link href="/projects" className="text-surface hover:text-link">
+              Reference Projects
+            </Link>
+            <Link href="/resources" className="text-surface hover:text-link">
+              Browse Company Profile
+            </Link>
             <a
               href={brochure}
               download
               data-analytics-event="brochure_download_click"
+              className="text-surface hover:text-link"
             >
               Download Company Profile
             </a>
           </div>
-          <div>
-            <h2 className="footer-heading">Sectors</h2>
+          <div className="flex flex-col items-start gap-[10px]">
+            <h2 className="m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal">
+              Sectors
+            </h2>
             {sectors
               .filter((item) =>
                 [
@@ -570,37 +718,46 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 ].includes(item.slug),
               )
               .map((item) => (
-                <Link key={item.slug} href={`/sectors/${item.slug}`}>
+                <Link
+                  key={item.slug}
+                  href={`/sectors/${item.slug}`}
+                  className="text-surface hover:text-link"
+                >
                   {titleCase(item.title)}
                 </Link>
               ))}
-            <Link href="/sectors">All Sectors</Link>
+            <Link href="/sectors" className="text-surface hover:text-link">
+              All Sectors
+            </Link>
           </div>
-          <div className="footer-business-details">
-            <h2 className="footer-heading">Contact</h2>
-            <span className="footer-data-label">Email</span>
+          <div className="flex flex-col items-start gap-[10px]">
+            <h2 className="m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal">
+              Contact
+            </h2>
+            <span className="mt-2 text-muted">Email</span>
             <a
               href="mailto:info@felixbd.com"
               data-analytics-event="contact_email_click"
+              className="text-surface hover:text-link"
             >
               info@felixbd.com
             </a>
-            <span className="footer-data-label">Contact number</span>
+            <span className="mt-2 text-muted">Contact number</span>
             <a
-              className="footer-primary-phone"
               href={`tel:${businessDetails.phone}`}
               data-analytics-event="contact_phone_click"
+              className="text-surface hover:text-link"
             >
               +880 1711688680
             </a>
             <a
-              className="footer-primary-phone"
               href={`tel:${businessDetails.secondaryPhone}`}
               data-analytics-event="contact_phone_click"
+              className="text-surface hover:text-link"
             >
               +880 1713080002
             </a>
-            <span className="footer-data-label">Address</span>
+            <span className="mt-2 text-muted">Address</span>
             <address>
               <AnimatedCopy>
                 113/B, Tejgaon Industrial Area
@@ -608,13 +765,14 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 Dhaka 1208, Bangladesh
               </AnimatedCopy>
             </address>
-            <span className="footer-data-label">Office hours</span>
+            <span className="mt-2 text-muted">Office hours</span>
             <span>{businessDetails.hoursText}</span>
-            <span className="footer-data-label">Follow us</span>
+            <span className="mt-2 text-muted">Follow us</span>
             <a
               href={businessDetails.facebook}
               target="_blank"
               rel="noopener noreferrer"
+              className="text-surface hover:text-link"
             >
               Facebook
             </a>
@@ -623,7 +781,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         <FooterPrivacyLinks />
       </footer>
       <dialog
-        className="studio-search"
+        className="m-auto max-h-[calc(100svh_-_48px)] w-[min(760px,_calc(100vw_-_40px))] border border-quiet-rule bg-panel p-7 text-ink backdrop:bg-[color-mix(in_srgb,_#f6f6f3_65%,transparent)] max-narrow:p-5"
         ref={dialog}
         aria-labelledby="site-search-title"
         onKeyDown={(event) => {
@@ -649,12 +807,12 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           }
         }}
       >
-        <div className="search-top">
-          <h2 id="site-search-title">
+        <div className="flex items-center justify-between gap-6">
+          <h2 id="site-search-title" className="m-0 text-[32px]">
             <AnimatedCopy>Search Felix</AnimatedCopy>
           </h2>
           <button
-            className="studio-icon"
+            className="grid h-12 w-12 place-items-center border-0 bg-transparent p-3 text-ink hover:bg-brand-wash"
             aria-label="Close search"
             onClick={() => setSearchOpen(false)}
           >
@@ -664,7 +822,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         <label className="sr-only" htmlFor="site-search">
           Search solutions, sectors and projects
         </label>
-        <div className="search-field">
+        <div className="mt-6 mb-4 flex items-center border border-quiet-rule bg-panel text-ink focus-within:border-link">
           <input
             id="site-search"
             value={query}
@@ -672,26 +830,35 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             placeholder="Search solutions, sectors, projects…"
             type="search"
             autoComplete="off"
+            className="min-h-12 w-full min-w-0 rounded-[2px] border-0 bg-panel px-4 py-3.5 text-ink outline-none placeholder:text-muted placeholder:opacity-100 focus-visible:outline-none"
           />
-          {query && <button onClick={() => setQuery("")}>Clear</button>}
+          {query && (
+            <button
+              onClick={() => setQuery("")}
+              className="border-0 bg-transparent px-4 py-3 text-link"
+            >
+              Clear
+            </button>
+          )}
         </div>
-        <p className="fcl-muted" role="status">
+        <p className="text-muted" role="status">
           <AnimatedCopy>
             {query
               ? `${matches.length} results`
               : "Explore our solutions, sectors and reference projects."}
           </AnimatedCopy>
         </p>
-        <div className="search-results">
+        <div>
           {matches.length ? (
             matches.map((i) => (
               <Link
                 href={i.href}
                 key={i.href}
                 onClick={() => setSearchOpen(false)}
+                className="block border-t border-rule py-4 text-ink hover:text-surface"
               >
                 <span>
-                  <small>
+                  <small className="block font-data text-[calc(1em/1.2)]">
                     <AnimatedCopy>{i.type}</AnimatedCopy>
                   </small>
                   {i.title}
@@ -699,7 +866,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               </Link>
             ))
           ) : (
-            <div className="search-empty">
+            <div>
               <h3>
                 <AnimatedCopy>No Matches Found</AnimatedCopy>
               </h3>
@@ -708,7 +875,10 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                   Try “lighting”, “HVAC” or a project name.
                 </AnimatedCopy>
               </p>
-              <button className="fcl-link" onClick={() => setQuery("")}>
+              <button
+                className="inline-flex min-h-11 items-center border-0 bg-transparent py-2 text-link"
+                onClick={() => setQuery("")}
+              >
                 Clear Search
               </button>
             </div>

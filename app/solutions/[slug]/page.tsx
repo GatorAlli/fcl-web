@@ -23,6 +23,8 @@ import {
   solutionSectors,
 } from "@/lib/related-links";
 import { titleCase } from "@/lib/title-case";
+import { container, profileArticle, textLink } from "@/components/site/styles";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return solutions.map((solution) => ({ slug: solution.slug }));
@@ -45,7 +47,7 @@ export default async function SolutionPage({
   const primary = manufacturers[copy.brands[0]];
   const context = technologyContext[slug];
   return (
-    <PageCanvas id="main" className="solution-article profile-article">
+    <PageCanvas id="main" className={profileArticle}>
       <JsonLd
         data={serviceJsonLd({
           path: `/solutions/${slug}`,
@@ -60,15 +62,16 @@ export default async function SolutionPage({
           { name: solution.short, path: `/solutions/${slug}` },
         ])}
       />
-      <header className="solution-detail-intro fcl-container">
-        <div className="solution-meta-row">
+      <header className={cn(container, "max-w-[1480px] py-10")}>
+        <div className="mb-5 flex items-start justify-between gap-8 max-desktop:flex-wrap max-desktop:gap-4">
           <Breadcrumbs
             items={[
               { label: "Solutions", href: "/solutions" },
               { label: solution.short },
             ]}
+            className="m-0"
           />
-          <div className="solution-technology manufacturer-names">
+          <div className="m-0 flex flex-wrap items-center gap-4 font-data text-[15px] leading-[1.6] font-normal text-link">
             {copy.brands.map((id) => (
               <a
                 key={id}
@@ -81,26 +84,31 @@ export default async function SolutionPage({
             ))}
           </div>
         </div>
-        <h1>
+        <h1 className="mb-10 max-w-[1200px]">
           <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
         </h1>
-        <div className="solution-hero-media">
+        <div className="block">
           <Photo
             name={solution.image}
             alt={`${solution.short} — learn more from ${primary.name}`}
             href={primary.href}
             priority
+            className="aspect-[21/9] bg-transparent max-desktop:aspect-[16/10]"
           />
         </div>
       </header>
       <section
-        className="fcl-container profile-content-section solution-overview-layout"
+        className={cn(
+          container,
+          "grid max-w-[1480px] grid-cols-[minmax(0,_1.1fr)_minmax(0,_0.9fr)] items-start gap-[clamp(32px,4vw,64px)] py-8 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6 max-phone:py-6",
+        )}
         aria-label={copy.title}
       >
-        <div className="solution-overview-copy">
+        <div className="min-w-0">
           <ProfileProse
             paragraphs={[solutionCopy[slug].lead, ...copy.paragraphs]}
             bullets={copy.bullets}
+            className="!text-[clamp(18px,1.6vw,20px)] !leading-[1.65]"
           />
           <ManufacturerLinks
             brands={
@@ -110,14 +118,14 @@ export default async function SolutionPage({
             }
           />
           {brandPages.some((page) => page.solution === slug) && (
-            <div className="manufacturer-links">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               {brandPages
                 .filter((page) => page.solution === slug)
                 .map((page) => (
                   <Link
                     key={page.slug}
                     href={`/partners/${page.slug}`}
-                    className="fcl-link"
+                    className={textLink}
                   >
                     {page.title}
                   </Link>
@@ -139,12 +147,13 @@ export default async function SolutionPage({
                 ? "An access-controlled office entrance, shown as an illustrative application"
                 : context.caption
             }
-            className="solution-overview-photo"
+            className="aspect-auto h-auto min-h-0 w-full max-w-[680px] overflow-visible bg-transparent"
+            imgClassName="h-auto object-contain"
           />
         )}
       </section>
-      <ProductGallery slug={slug} />
-      <div className="fcl-container fcl-section">
+      <ProductGallery slug={slug} className="max-w-[1480px]" />
+      <div className={cn(container, "max-w-[1480px] py-16 max-desktop:py-10")}>
         <RelatedLinks
           title="Relevant sectors"
           items={solutionSectors(slug).map((item) => ({

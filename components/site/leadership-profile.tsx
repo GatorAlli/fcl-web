@@ -3,6 +3,13 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import type { LeadershipMember } from "@/lib/leadership";
+import { buttonVariants } from "@/components/site/styles";
+import { cn } from "@/lib/utils";
+
+const readButton = cn(
+  buttonVariants({ variant: "primary" }),
+  "mt-6 py-3.5 font-reading text-[16px] leading-[1.5]",
+);
 
 export function LeadershipProfile({
   member,
@@ -18,7 +25,7 @@ export function LeadershipProfile({
   const messageRef = useRef<HTMLDivElement>(null);
   const hasToggled = useRef(false);
 
-  // The "Read More" button unmounts while the message is open, so hand focus
+  // The "Read More" button is inert while the message is open, so hand focus
   // to the message on open and back to "Read More" on close.
   useEffect(() => {
     if (!hasToggled.current) {
@@ -34,7 +41,7 @@ export function LeadershipProfile({
 
   return (
     <article
-      className={`flex flex-col items-center gap-8 border-b border-[var(--rule)] pt-10 lg:items-start lg:gap-14 ${
+      className={`flex flex-col items-center gap-8 border-b border-rule pt-10 lg:items-start lg:gap-14 ${
         more ? "pb-6" : "pb-10"
       } ${photoSide === "right" ? "lg:flex-row-reverse" : "lg:flex-row"}`}
     >
@@ -54,8 +61,8 @@ export function LeadershipProfile({
       </div>
 
       <div className="min-w-0 flex-1 text-left">
-        <h3 className="mb-1 text-2xl font-bold">{member.name}</h3>
-        <p className="mt-2 mb-5 text-[11px] font-bold tracking-widest text-[#22c55e] uppercase">
+        <h3 className="mb-6 font-bold">{member.name}</h3>
+        <p className="text-[11px] font-bold tracking-widest text-[#22c55e] uppercase">
           {member.role}
         </p>
 
@@ -69,27 +76,40 @@ export function LeadershipProfile({
 
         {more && (
           <>
-            {!open && (
-              <button
-                ref={readMoreRef}
-                type="button"
-                className="fcl-button mt-6"
-                aria-expanded={false}
-                aria-controls={panelId}
-                onClick={() => setOpen(true)}
-              >
-                Read More
-              </button>
-            )}
+            {/* Collapses in step with the panel opening, so nothing jumps */}
+            <div
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                open
+                  ? "grid-rows-[0fr] opacity-0"
+                  : "grid-rows-[1fr] opacity-100",
+              )}
+              aria-hidden={open}
+              inert={open}
+            >
+              <div className="-mx-2 -mb-2 overflow-hidden px-2 pb-2">
+                <button
+                  ref={readMoreRef}
+                  type="button"
+                  className={readButton}
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  onClick={() => setOpen(true)}
+                >
+                  Read More
+                </button>
+              </div>
+            </div>
 
             {/* Expands inline; grid-rows trick animates height without measuring */}
             <div
               id={panelId}
-              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 open
-                  ? "grid-rows-[1fr] opacity-100"
-                  : "grid-rows-[0fr] opacity-0"
-              }`}
+                  ? "grid-rows-[1fr] opacity-100 delay-100"
+                  : "grid-rows-[0fr] opacity-0",
+              )}
               aria-hidden={!open}
               inert={!open}
             >
@@ -119,7 +139,7 @@ export function LeadershipProfile({
                   )}
                   <button
                     type="button"
-                    className="fcl-button mt-6"
+                    className={readButton}
                     aria-expanded
                     aria-controls={panelId}
                     onClick={() => setOpen(false)}

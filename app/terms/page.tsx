@@ -75,13 +75,7 @@ const sections: PolicySection[] = [
       <>
         <p>
           Contact Felix Controls Limited at{" "}
-          <a
-            href="mailto:info@felixbd.com"
-            className="underline underline-offset-4"
-          >
-            info@felixbd.com
-          </a>
-          .
+          <a href="mailto:info@felixbd.com">info@felixbd.com</a>.
         </p>
       </>
     ),

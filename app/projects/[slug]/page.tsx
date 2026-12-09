@@ -13,6 +13,8 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { RelatedLinks } from "@/components/site/related-links";
 import { projectSector, projectSolutions } from "@/lib/related-links";
 import { titleCase } from "@/lib/title-case";
+import { container, dataLabel, textLink } from "@/components/site/styles";
+import { cn } from "@/lib/utils";
 export function generateStaticParams() {
   return referenceProjects.map((p) => ({ slug: p.slug }));
 }
@@ -48,30 +50,32 @@ export default async function Project({
           { name: project.title, path: `/projects/${slug}` },
         ])}
       />
-      <article className="project-reference-article fcl-container">
-        <div className="project-reference-copy">
+      <article
+        className={cn(
+          container,
+          "grid grid-cols-[minmax(0,_1.2fr)_minmax(0,_0.8fr)] gap-12 py-12 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6",
+        )}
+      >
+        <div>
           <Breadcrumbs
             items={[
               { label: "Projects", href: "/projects" },
               { label: project.title },
             ]}
           />
-          <h1>
+          <h1 className="text-[clamp(36px,4vw,64px)]">
             <AnimatedCopy>{titleCase(project.title)}</AnimatedCopy>
           </h1>
-          <p className="project-reference-description">
+          <p>
             <AnimatedCopy>{project.description}</AnimatedCopy>
           </p>
-          <dl>
+          <dl className="grid grid-cols-[100px_minmax(0,_1fr)] gap-4 font-data">
             <dt>
               <AnimatedCopy>Sector</AnimatedCopy>
             </dt>
             <dd>
               {sector ? (
-                <Link
-                  href={`/sectors/${sector.slug}`}
-                  className="text-link underline"
-                >
+                <Link href={`/sectors/${sector.slug}`} className="text-link">
                   {sector.title}
                 </Link>
               ) : (
@@ -88,7 +92,7 @@ export default async function Project({
                     <Link
                       key={system.slug}
                       href={`/solutions/${system.slug}`}
-                      className="block text-link underline"
+                      className="block text-link"
                     >
                       {system.title}
                     </Link>
@@ -97,12 +101,12 @@ export default async function Project({
               </>
             )}
           </dl>
-          <div className="project-source-links">
-            <Link href="/services" className="fcl-link">
+          <div className="mt-6 flex flex-wrap gap-6">
+            <Link href="/services" className={textLink}>
               Engineering Services
             </Link>
             <a
-              className="fcl-link"
+              className={textLink}
               href={`${brochure}#page=19`}
               target="_blank"
               rel="noopener noreferrer"
@@ -111,7 +115,7 @@ export default async function Project({
             </a>
           </div>
         </div>
-        <div className="project-reference-media">
+        <div>
           <figure>
             <Photo name={project.image} alt={project.title} priority />
             <figcaption>
@@ -151,7 +155,7 @@ export default async function Project({
           </figure>
         </div>
       </article>
-      <div className="fcl-container">
+      <div className={container}>
         <RelatedLinks
           title="Related projects"
           items={related.map((item) => ({
@@ -160,13 +164,18 @@ export default async function Project({
           }))}
         />
       </div>
-      <div className="fcl-container project-next">
-        <Link href="/projects" className="fcl-link">
+      <div
+        className={cn(
+          container,
+          "flex justify-between gap-12 border-t border-rule pt-8 pb-16 max-desktop:block",
+        )}
+      >
+        <Link href="/projects" className={textLink}>
           All Projects
         </Link>
         <Link href={`/projects/${next.slug}`}>
-          <span className="fcl-label">Next reference</span>
-          <h2>
+          <span className={dataLabel}>Next reference</span>
+          <h2 className="max-w-[24ch] text-[30px]">
             <AnimatedCopy>{titleCase(next.title)}</AnimatedCopy>
           </h2>
         </Link>

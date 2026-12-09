@@ -12,7 +12,15 @@ import {
   type ReactNode,
 } from "react";
 import { SiteAnalytics, stopSiteAnalytics } from "./site-analytics";
-import styles from "./analytics-consent.module.css";
+import { cn } from "@/lib/utils";
+import { container } from "./styles";
+
+const policyLink =
+  "inline-flex min-h-11 items-center whitespace-nowrap text-muted hover:text-surface hover:underline underline-offset-[3px]";
+const settingsButton = cn(policyLink, "border-0 bg-transparent p-0");
+const separator = "h-[1em] w-px bg-rule";
+const actionButton =
+  "min-h-11 rounded-[2px] border border-rule bg-transparent px-3.5 py-2.5 font-display text-[14px] leading-[1.4] font-bold text-ink hover:border-link hover:bg-brand-deep focus-visible:border-link focus-visible:bg-brand-deep max-[721px]:px-2";
 
 type ConsentChoice = "accepted" | "rejected";
 
@@ -92,21 +100,30 @@ export function FooterPrivacyLinks() {
   const preferences = useContext(preferencesContext);
 
   return (
-    <div className={`fcl-container ${styles.footerLinks}`}>
-      <nav className={styles.policies} aria-label="Website policies">
-        <Link href="/privacy/">Privacy Policy</Link>
-        <span className={styles.separator} aria-hidden="true" />
-        <Link href="/terms/">Terms of Service</Link>
+    <div
+      className={cn(
+        container,
+        "flex flex-wrap items-center justify-center gap-x-3 border-t border-rule bg-paper py-1 font-reading text-[14px] leading-[1.6] font-normal",
+      )}
+    >
+      <nav className="flex items-center gap-3" aria-label="Website policies">
+        <Link className={policyLink} href="/privacy/">
+          Privacy Policy
+        </Link>
+        <span className={separator} aria-hidden="true" />
+        <Link className={policyLink} href="/terms/">
+          Terms of Service
+        </Link>
       </nav>
       {preferences && (
         <>
           <span
-            className={`${styles.separator} ${styles.settingsSeparator}`}
+            className={cn(separator, "max-[561px]:hidden")}
             aria-hidden="true"
           />
           <button
             type="button"
-            className={styles.settings}
+            className={settingsButton}
             aria-controls="analytics-consent"
             aria-expanded={preferences.visible}
             onClick={(event) => preferences.open(event.currentTarget)}
@@ -156,7 +173,9 @@ export function AnalyticsConsentProvider({
       <aside
         id="analytics-consent"
         aria-labelledby="analytics-consent-title"
-        className={styles.notice}
+        className={cn(
+          "fixed inset-x-gutter bottom-[max(16px,env(safe-area-inset-bottom))] z-20 mx-auto grid max-h-[calc(100dvh_-_32px)] max-w-[72rem] grid-cols-[minmax(0,_1fr)_auto] items-center gap-[clamp(16px,3vw,40px)] overflow-y-auto border border-t-[3px] border-rule border-t-link bg-paper p-[clamp(16px,2.5vw,28px)] text-ink shadow-[0_8px_28px_rgb(0_0_0/22%)] max-[721px]:grid-cols-[minmax(0,_1fr)]",
+        )}
         hidden={!visible}
         onKeyDown={(event) => {
           if (event.key === "Escape" && preferencesOpen && choice !== null) {
@@ -165,20 +184,39 @@ export function AnalyticsConsentProvider({
         }}
       >
         <div>
-          <h2 id="analytics-consent-title" ref={title} tabIndex={-1}>
+          <h2
+            id="analytics-consent-title"
+            ref={title}
+            tabIndex={-1}
+            className="mb-[6px] font-display text-[20px] leading-[1.3] font-bold tracking-normal"
+          >
             {preferencesOpen ? "Cookie Settings" : "Optional Analytics"}
           </h2>
-          <p>
+          <p className="m-0 font-reading text-[14px] leading-[1.6] font-normal text-muted">
             Help us understand visits and improve site performance by allowing
             Google Analytics and Cloudflare Web Analytics. See our{" "}
-            <Link href="/privacy/">Privacy Policy</Link>.
+            <Link
+              className="text-ink underline underline-offset-[3px]"
+              href="/privacy/"
+            >
+              Privacy Policy
+            </Link>
+            .
           </p>
         </div>
-        <div className={styles.actions}>
-          <button type="button" onClick={() => choose("accepted")}>
+        <div className="grid grid-cols-[repeat(2,_1fr)] gap-2">
+          <button
+            type="button"
+            className={actionButton}
+            onClick={() => choose("accepted")}
+          >
             Accept analytics
           </button>
-          <button type="button" onClick={() => choose("rejected")}>
+          <button
+            type="button"
+            className={actionButton}
+            onClick={() => choose("rejected")}
+          >
             Reject analytics
           </button>
         </div>

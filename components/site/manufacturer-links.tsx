@@ -1,8 +1,9 @@
 import { manufacturers } from "@/lib/official-sites";
+import { sectionAction } from "@/components/site/styles";
 
 export function ManufacturerLinks({ brands }: { brands: string[] }) {
   return (
-    <div className="manufacturer-links">
+    <div className="mt-6 flex flex-wrap items-center gap-4">
       {brands.map((id) => {
         const brand = manufacturers[id];
         return (
@@ -11,7 +12,7 @@ export function ManufacturerLinks({ brands }: { brands: string[] }) {
             href={brand.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="section-action"
+            className={sectionAction}
             aria-label={
               brands.length > 1 ? undefined : `Learn more about ${brand.name}`
             }

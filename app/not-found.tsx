@@ -1,9 +1,15 @@
 import { AnimatedCopy } from "@/components/site/animated-copy";
+import {
+  buttonVariants,
+  container,
+  dataLabel,
+  textLink,
+} from "@/components/site/styles";
 import Link from "next/link";
 export default function NotFound() {
   return (
-    <main id="main" className="fcl-container fcl-empty">
-      <p className="fcl-label">
+    <main id="main" className={container}>
+      <p className={dataLabel}>
         <AnimatedCopy>PAGE NOT FOUND</AnimatedCopy>
       </p>
       <h1>
@@ -18,11 +24,11 @@ export default function NotFound() {
           This page may have moved, or the address may be incomplete.
         </AnimatedCopy>
       </p>
-      <div className="review-actions">
-        <Link className="fcl-button" href="/">
+      <div className="mt-6 flex flex-wrap gap-4">
+        <Link className={buttonVariants()} href="/">
           Back to Home
         </Link>
-        <Link className="fcl-link" href="/solutions">
+        <Link className={textLink} href="/solutions">
           Explore Solutions
         </Link>
       </div>

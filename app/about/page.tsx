@@ -10,6 +10,12 @@ import { director, managingDirector } from "@/lib/leadership";
 import { companyPurpose, companyResources } from "@/lib/company-data";
 import { brochure } from "@/lib/company-profile";
 import { titleCase } from "@/lib/title-case";
+import {
+  buttonVariants,
+  container,
+  profileArticle,
+} from "@/components/site/styles";
+import { cn } from "@/lib/utils";
 
 export const metadata = sitePageMetadata(
   "/about",
@@ -17,11 +23,21 @@ export const metadata = sitePageMetadata(
   pageCopy.about.description,
 );
 
+const dataRow =
+  "grid grid-cols-[minmax(180px,_0.6fr)_minmax(0,_2fr)] items-start gap-12 border-t border-rule py-10 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6 max-narrow:py-8";
+const dataTitle =
+  "m-0 max-w-[12ch] font-display font-bold tracking-[-0.025em] text-ink !text-[clamp(24px,2.2vw,34px)] !leading-[1.2]";
+const dataText = "m-0 text-[18px] leading-[1.75] text-ink";
+
 export default function About() {
   return (
     <PageCanvas
       id="main"
-      className="fcl-container about-data-page profile-article"
+      className={cn(
+        container,
+        profileArticle,
+        "bg-paper pt-16 pb-8 text-ink max-desktop:pt-10",
+      )}
     >
       {/* Leadership: photo left (Managing Director), photo right (Director) */}
       <section aria-label="Leadership">
@@ -31,15 +47,18 @@ export default function About() {
 
       {/* Who we are: centred heading, full-width copy */}
       <section className="pt-10 pb-6" aria-labelledby="who-we-are">
-        <header className="about-opening !mb-0 !min-h-0 !pb-0 text-center">
-          <p className="section-label">
+        <header className="!mb-0 !min-h-0 !pb-0 text-center">
+          <p className="mb-5 font-data text-[16px] leading-[1.5] tracking-[0.12em] text-accent uppercase">
             <AnimatedCopy>Who we are</AnimatedCopy>
           </p>
-          <h1 id="who-we-are" className="!mb-0 !pb-0">
+          <h1
+            id="who-we-are"
+            className="m-0 !mb-0 !pb-0 font-display !text-[clamp(30px,3.2vw,48px)] !leading-[1.12] tracking-[-0.04em] text-ink max-phone:!text-[clamp(26px,7.4vw,30px)]"
+          >
             <DisplayText text="About Felix Controls" />
           </h1>
         </header>
-        <div className="profile-content-section mx-auto !mt-4 max-w-5xl !pt-0 [&_.profile-copy]:!max-w-none [&_p]:!max-w-none">
+        <div className="mx-auto !mt-4 max-w-7xl py-8 !pt-0 max-phone:py-6 [&_p]:!max-w-none [&>div]:!max-w-none">
           <ProfileProse paragraphs={profileAbout} />
         </div>
       </section>
@@ -47,64 +66,73 @@ export default function About() {
       {/* --- REMAINDER OF ORIGINAL PAGE CONTENT (100% UNTOUCHED) --- */}
       <section aria-label="Mission, vision and objective">
         {companyPurpose.map(([title, text]) => (
-          <div className="about-data-row" key={title}>
-            <h2>
+          <div className={dataRow} key={title}>
+            <h2 className={dataTitle}>
               <AnimatedCopy>{titleCase(title)}</AnimatedCopy>
             </h2>
-            <p>
+            <p className={dataText}>
               <AnimatedCopy>{text}</AnimatedCopy>
             </p>
           </div>
         ))}
       </section>
-      <section className="about-data-row">
-        <h2>
+      <section className={dataRow}>
+        <h2 className={dataTitle}>
           <AnimatedCopy>Resources and Capabilities</AnimatedCopy>
         </h2>
-        <ul className="resource-facts">
+        <ul className="m-0 list-none p-0">
           {companyResources.map((fact) => (
-            <li key={fact}>
+            <li
+              key={fact}
+              className="border-b border-rule py-4 text-[20px] text-ink first:pt-0 last:border-b-0"
+            >
               <AnimatedCopy>{fact}</AnimatedCopy>
             </li>
           ))}
         </ul>
       </section>
-      <section className="about-data-row">
-        <h2>
+      <section className={dataRow}>
+        <h2 className={dataTitle}>
           <AnimatedCopy>Reasons to Choose Felix</AnimatedCopy>
         </h2>
-        <div className="prose about-team-statement">
+        <div className="grid gap-6">
           {profileReasons.map((reason) => (
             <div key={reason.title}>
-              <h3>
+              <h3 className="m-0 text-link">
                 <AnimatedCopy>{titleCase(reason.title)}</AnimatedCopy>
               </h3>
-              <ProfileProse paragraphs={[reason.text]} />
+              <ProfileProse
+                paragraphs={[reason.text]}
+                className="max-w-none [&_p]:m-0 [&_p]:max-w-none [&_p]:text-[18px] [&_p]:leading-[1.75]"
+              />
             </div>
           ))}
         </div>
       </section>
-      <section className="about-data-row profile-statement">
-        <h2>
+      <section className={dataRow}>
+        <h2 className={dataTitle}>
           <AnimatedCopy>Profile Statement</AnimatedCopy>
         </h2>
         <figure>
-          <blockquote>
+          <blockquote className="mb-5 font-display text-[clamp(28px,3vw,42px)] leading-[1.2] font-bold tracking-[-0.025em] text-link">
             <AnimatedCopy>
               “One of the leading system integrators in Bangladesh”
             </AnimatedCopy>
           </blockquote>
         </figure>
       </section>
-      <section className="about-data-row profile-download-row">
-        <h2>
+      <section className={cn(dataRow, "items-center py-8")}>
+        <h2 className={dataTitle}>
           <AnimatedCopy>Download</AnimatedCopy>
         </h2>
         <div>
           <a
             href={brochure}
             download
-            className="fcl-button"
+            className={cn(
+              buttonVariants({ variant: "primary" }),
+              "py-3.5 font-reading text-[16px] leading-[1.5]",
+            )}
             data-analytics-event="brochure_download_click"
           >
             Company Profile 2025 (PDF)

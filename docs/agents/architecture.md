@@ -16,9 +16,11 @@
 - **No backend yet.** All content is authored directly in `lib/*.ts`/`.json` modules and consumed
   by `app/**/page.tsx` at build/render time. The `enquiry-form.tsx` component validates locally
   and drafts an email — it does not call an API.
-- **Styling is Tailwind v4, CSS-first.** There is no `tailwind.config.*`; theme tokens (colors,
-  the black-canvas/white-nav brand palette, etc.) are defined via `@theme inline` in
-  `app/globals.css`. See [`DESIGN.md`](../../DESIGN.md) for the full spec (colors, type, spacing,
+- **Styling is Tailwind v4, CSS-first, utilities only.** There is no `tailwind.config.*`; theme
+  tokens (colors, the black-canvas/white-nav brand palette, fonts, animations) are defined via
+  `@theme` in `app/globals.css`, which otherwise holds only the Tailwind import and element
+  defaults in `@layer base` (see the Tailwind-first rule in `AGENTS.md`). All component styling
+  lives in `className` utilities; there are no component classes or CSS modules. See [`DESIGN.md`](../../DESIGN.md) for the full spec (colors, type, spacing,
   motion).
 - **Path alias:** `@/*` resolves to the repo root (`tsconfig.json`), e.g. `@/lib/company-data`.
 - **Routing:** every content section (`solutions`, `sectors`, `projects`) follows the same

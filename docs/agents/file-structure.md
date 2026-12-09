@@ -40,6 +40,7 @@ fcl-web/
 │   └── workflows/cpanel-build.yml    # build and release each main revision for cPanel
 │
 ├── .claude/                         # Claude Code-specific config (see CLAUDE.md)
+│   ├── launch.json                  # dev-server preview config for the Claude desktop app
 │   ├── settings.json                # project settings: PostToolUse format-on-save hook
 │   ├── hooks/
 │   │   └── format.mjs               # PostToolUse hook: Prettier-formats the edited/written file
@@ -63,7 +64,7 @@ fcl-web/
 ├── app/                              # Next.js App Router routes
 │   ├── layout.tsx                    # root layout: fonts, <StudioShell>, metadata
 │   ├── page.tsx                       # home page
-│   ├── globals.css                    # Tailwind v4 entry + brand theme tokens + base styles
+│   ├── globals.css                    # Tailwind v4 import + @theme tokens + element defaults only
 │   ├── not-found.tsx                  # 404 page
 │   ├── favicon.ico                    # browser-tab icon: company logo on white (16/32/48px)
 │   ├── apple-icon.png                 # 180px home-screen / touch icon: company logo on white
@@ -103,7 +104,6 @@ fcl-web/
 │   │   └── button.tsx                  # shadcn/ui Button primitive
 │   └── site/                           # site-specific composed components
 │       ├── analytics-consent.tsx       # analytics consent notice, saved choice, footer policy links
-│       ├── analytics-consent.module.css # styles for the consent notice and footer links
 │       ├── animated-copy.tsx           # animated text/copy reveal
 │       ├── brand-select.tsx            # brand/manufacturer selector UI
 │       ├── company-data-sheet.tsx      # company data-sheet display block
@@ -123,7 +123,6 @@ fcl-web/
 │       ├── page-parts.tsx              # shared page section building blocks
 │       ├── partner-strip.tsx           # partner logo strip
 │       ├── policy-page.tsx             # Privacy/Terms layout: page tabs, contents, text, summary card
-│       ├── policy-page.module.css      # styles for the policy page layout
 │       ├── product-gallery.tsx         # product image gallery
 │       ├── profile-prose.tsx           # long-form company profile prose renderer
 │       ├── project-gallery.tsx         # project image gallery
@@ -132,6 +131,7 @@ fcl-web/
 │       ├── route-loading.tsx           # route-transition loading indicator
 │       ├── site-analytics.tsx          # consented GA4 + Cloudflare loading and click events
 │       ├── studio-shell.tsx            # app shell (header/footer/nav wrapper)
+│       ├── styles.ts                   # shared Tailwind class strings (container, buttonVariants, links, profile type)
 │       └── text-entrances.tsx          # text entrance animation wrapper
 │
 ├── lib/
