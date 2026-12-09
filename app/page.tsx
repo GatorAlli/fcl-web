@@ -103,7 +103,8 @@ export default function Home() {
               name="engineering-design"
               href="/services"
               alt="Engineering drawings and project plans"
-              className="aspect-[4/3]"
+              className="aspect-[4/3] desktop:aspect-auto"
+              imgClassName="desktop:absolute desktop:inset-0 desktop:h-full desktop:object-cover"
             />
             <div>
               <ol className="grid gap-7">
