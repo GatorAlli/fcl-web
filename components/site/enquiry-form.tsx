@@ -3,7 +3,7 @@ import { AnimatedCopy } from "@/components/site/animated-copy";
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { solutions } from "@/lib/company-profile";
+import { sectors, solutions } from "@/lib/company-profile";
 import { cn } from "@/lib/utils";
 import { BrandSelect } from "./brand-select";
 import { buttonVariants, dataLabel, textLink } from "./styles";
@@ -15,6 +15,38 @@ const enquiryOptions = [
     label: solution.title,
   })),
 ];
+/** Optional questionnaire: each answer helps the team scope the enquiry before replying. */
+const notSpecified = { value: "", label: "Not specified" };
+const facilityOptions = [
+  notSpecified,
+  ...sectors.map((sector) => ({ value: sector.title, label: sector.title })),
+  { value: "Other", label: "Other" },
+];
+const stageOptions = [
+  notSpecified,
+  ...[
+    "New construction",
+    "Upgrade or retrofit",
+    "Maintenance and support",
+    "Product supply only",
+    "Not sure yet",
+  ].map((label) => ({ value: label, label })),
+];
+const timelineOptions = [
+  notSpecified,
+  ...[
+    "Within a month",
+    "1 to 3 months",
+    "3 to 6 months",
+    "More than 6 months",
+    "Just exploring",
+  ].map((label) => ({ value: label, label })),
+];
+const questionnaire = [
+  ["facility", "Type of facility", facilityOptions],
+  ["stage", "Project stage", stageOptions],
+  ["timeline", "Timeline", timelineOptions],
+] as const;
 const minimumMessageLength = 20;
 const maximumDraftUrlLength = 2000;
 
@@ -32,6 +64,10 @@ type Values = {
   company: string;
   phone: string;
   solution: string;
+  facility: string;
+  stage: string;
+  timeline: string;
+  location: string;
   message: string;
 };
 export function EnquiryForm() {
@@ -47,6 +83,10 @@ export function EnquiryForm() {
     solution: solutions.some((s) => s.slug === params.get("solution"))
       ? params.get("solution")!
       : "",
+    facility: "",
+    stage: "",
+    timeline: "",
+    location: "",
     message: "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>(
@@ -78,6 +118,7 @@ export function EnquiryForm() {
       email: values.email.trim(),
       company: values.company.trim(),
       phone: values.phone.trim(),
+      location: values.location.trim(),
       message: values.message.trim(),
     };
     const next: Partial<Record<keyof Values, string>> = {};
@@ -103,7 +144,20 @@ export function EnquiryForm() {
   const solution =
     solutions.find((s) => s.slug === values.solution)?.title ??
     "General enquiry";
-  const body = `Name: ${values.name}\nEmail: ${values.email}\nCompany: ${values.company || "Not provided"}\nPhone: ${values.phone || "Not provided"}\nInterest: ${solution}\n\n${values.message}`;
+  const details = [
+    ["Name", values.name],
+    ["Email", values.email],
+    ["Company", values.company],
+    ["Phone", values.phone],
+    ["Interest", solution],
+    ["Facility", values.facility],
+    ["Stage", values.stage],
+    ["Timeline", values.timeline],
+    ["Location", values.location],
+  ] as const;
+  const body = `${details
+    .map(([label, value]) => `${label}: ${value || "Not provided"}`)
+    .join("\n")}\n\n${values.message}`;
   const draft = `mailto:info@felixbd.com?subject=${encodeURIComponent(`Project enquiry: ${solution}`)}`;
   const draftWithBody = `${draft}&body=${encodeURIComponent(body)}`;
   const copyIntoDraft = draftWithBody.length > maximumDraftUrlLength;
@@ -138,50 +192,21 @@ export function EnquiryForm() {
           </AnimatedCopy>
         </p>
         <dl>
-          <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
-            <dt className="font-data text-[14px] leading-6 font-normal">
-              <AnimatedCopy>Name</AnimatedCopy>
-            </dt>
-            <dd className="[overflow-wrap:anywhere]">
-              <AnimatedCopy>{values.name}</AnimatedCopy>
-            </dd>
-          </div>
-          <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
-            <dt className="font-data text-[14px] leading-6 font-normal">
-              <AnimatedCopy>Email</AnimatedCopy>
-            </dt>
-            <dd className="[overflow-wrap:anywhere]">
-              <AnimatedCopy>{values.email}</AnimatedCopy>
-            </dd>
-          </div>
-          {values.company && (
-            <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
-              <dt className="font-data text-[14px] leading-6 font-normal">
-                <AnimatedCopy>Company</AnimatedCopy>
-              </dt>
-              <dd className="[overflow-wrap:anywhere]">
-                <AnimatedCopy>{values.company}</AnimatedCopy>
-              </dd>
-            </div>
-          )}
-          {values.phone && (
-            <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
-              <dt className="font-data text-[14px] leading-6 font-normal">
-                <AnimatedCopy>Phone</AnimatedCopy>
-              </dt>
-              <dd className="[overflow-wrap:anywhere]">
-                <AnimatedCopy>{values.phone}</AnimatedCopy>
-              </dd>
-            </div>
-          )}
-          <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4">
-            <dt className="font-data text-[14px] leading-6 font-normal">
-              <AnimatedCopy>Interest</AnimatedCopy>
-            </dt>
-            <dd className="[overflow-wrap:anywhere]">
-              <AnimatedCopy>{solution}</AnimatedCopy>
-            </dd>
-          </div>
+          {details
+            .filter(([, value]) => value)
+            .map(([label, value]) => (
+              <div
+                key={label}
+                className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 pb-4"
+              >
+                <dt className="font-data text-[14px] leading-6 font-normal">
+                  <AnimatedCopy>{label}</AnimatedCopy>
+                </dt>
+                <dd className="[overflow-wrap:anywhere]">
+                  <AnimatedCopy>{value}</AnimatedCopy>
+                </dd>
+              </div>
+            ))}
         </dl>
         <p className="mt-4 whitespace-pre-wrap">
           <AnimatedCopy>{values.message}</AnimatedCopy>
@@ -301,6 +326,53 @@ export function EnquiryForm() {
           </span>
         )}
       </div>
+      <fieldset className="m-0 mb-2 border-0 p-0">
+        <legend className="mb-1 p-0 text-[16px] leading-6 font-bold">
+          <AnimatedCopy>About your project</AnimatedCopy>
+        </legend>
+        <p className="m-0 mb-5 text-[14px] leading-[22px] text-muted">
+          Optional. These help us send the right engineer.
+        </p>
+        <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-6 max-phone:grid-cols-[minmax(0,1fr)]">
+          {questionnaire.map(([key, label, options]) => (
+            <div className="mb-6" key={key}>
+              <BrandSelect
+                id={`enquiry-${key}`}
+                name={key}
+                label={label}
+                labelClassName="mb-2 block text-[16px] leading-6"
+                items={options}
+                value={values[key]}
+                onValueChange={(value) => change(key, value)}
+                triggerClassName={cn(
+                  fieldText,
+                  "min-h-12 py-[11px] pr-12 pl-[15px] font-normal",
+                )}
+                popupClassName="font-contact-ui [color-scheme:dark]"
+                itemClassName="text-[16px] leading-6"
+              />
+            </div>
+          ))}
+          <div className="mb-6">
+            <label
+              htmlFor="enquiry-location"
+              className="mb-2 block text-[16px] leading-6"
+            >
+              <AnimatedCopy>Project location</AnimatedCopy>
+            </label>
+            <input
+              id="enquiry-location"
+              name="location"
+              type="text"
+              autoComplete="address-level2"
+              placeholder="e.g. Gulshan, Dhaka"
+              value={values.location}
+              onChange={(e) => change("location", e.target.value)}
+              className={cn(fieldBox, fieldText, "h-12 min-h-12")}
+            />
+          </div>
+        </div>
+      </fieldset>
       <div className="mb-6">
         <label
           htmlFor="enquiry-message"

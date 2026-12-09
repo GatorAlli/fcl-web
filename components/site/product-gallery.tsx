@@ -3,9 +3,9 @@ import { profileSolutions } from "@/lib/profile-content";
 import { manufacturers } from "@/lib/official-sites";
 import { solutionPhotography } from "@/lib/solution-photography";
 import media from "@/public/assets/photography/solution-media.json";
-import { container, textLink } from "@/components/site/styles";
-import { cn } from "@/lib/utils";
+import { textLink } from "@/components/site/styles";
 
+/** The solution's manufacturer photograph at its native proportions, linked to the brand. */
 export function ProductGallery({
   slug,
   className,
@@ -19,11 +19,11 @@ export function ProductGallery({
   const dimensions = media.find((item) => item.name === photo.file)!;
   return (
     <section
-      className={cn(container, "py-8 max-phone:py-6", className)}
+      className={className}
       aria-label={`${primary.name} technology photography`}
     >
       <figure
-        className="mx-auto aspect-auto h-auto min-h-0 w-full overflow-visible bg-transparent"
+        className="m-0 mx-auto w-full"
         style={{
           maxWidth: Math.min(
             dimensions.deliveredWidth,
@@ -44,10 +44,10 @@ export function ProductGallery({
             width={dimensions.deliveredWidth}
             height={dimensions.deliveredHeight}
             unoptimized
-            className="block h-auto w-full bg-transparent object-contain"
+            className="block h-auto w-full object-contain"
           />
         </a>
-        <figcaption className="mt-0 flex flex-wrap items-baseline justify-between gap-4 pt-4 text-[16px] leading-[1.5]">
+        <figcaption className="flex flex-wrap items-baseline justify-between gap-4 pt-4 text-[16px] leading-[1.5]">
           <span>{primary.name}</span>
           <a
             href={primary.href}

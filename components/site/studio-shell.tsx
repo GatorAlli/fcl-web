@@ -33,8 +33,17 @@ const navContact =
   "inline-flex min-h-12 items-center gap-2.5 border-0 bg-brand px-[22px] py-3 font-reading text-[16px] leading-[1.4] font-bold text-surface hover:bg-brand-deep hover:text-surface focus-visible:text-surface active:text-surface";
 const menuLink =
   "text-surface hover:bg-transparent hover:text-link transition-[color] duration-[180ms] ease-[ease]";
-const menuHeading =
-  "flex min-h-14 items-center justify-center bg-brand px-5 py-3 font-display text-[26px] leading-[1.3] font-bold text-surface";
+const footerHeading =
+  "m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal max-phone:mb-2 max-phone:text-[16px]";
+const footerColumn = "flex flex-col items-start gap-[10px] max-phone:gap-1.5";
+const footerContactItem = "flex flex-col items-start gap-1 max-phone:gap-0.5";
+const footerLabel = "text-[14px] text-muted max-phone:text-[13px]";
+const menuEyebrow =
+  "m-0 mb-2 border-b border-rule pb-3 text-[14px] font-bold text-muted";
+const mobileRow =
+  "flex min-h-14 w-full items-center justify-between gap-4 border-b border-rule py-3 text-[20px] text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
+const mobileSubLink =
+  "block py-2 text-[17px] text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
 
 export function ActionChevron() {
   return (
@@ -48,6 +57,25 @@ export function ActionChevron() {
       />
     </svg>
   );
+}
+/** On the projects index, switch category in place instead of reloading the route. */
+function projectLinkClick(
+  event: React.MouseEvent<HTMLAnchorElement>,
+  close: () => void,
+) {
+  const target = new URL(event.currentTarget.href);
+  if (
+    window.location.pathname.replace(/\/$/, "") === "/projects" &&
+    target.pathname.replace(/\/$/, "") === "/projects" &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  ) {
+    event.preventDefault();
+    window.history.replaceState(null, "", target.pathname + target.search);
+  }
+  close();
 }
 function NavLabel({
   children,
@@ -70,61 +98,224 @@ function NavLabel({
     </span>
   );
 }
-function ProjectDirectory({
-  close,
-  reference = false,
-}: {
-  close: () => void;
-  reference?: boolean;
-}) {
-  function navigate(event: React.MouseEvent<HTMLAnchorElement>) {
-    const target = new URL(event.currentTarget.href);
-    if (
-      window.location.pathname.replace(/\/$/, "") === "/projects" &&
-      target.pathname.replace(/\/$/, "") === "/projects" &&
-      !event.metaKey &&
-      !event.ctrlKey &&
-      !event.shiftKey &&
-      !event.altKey
-    ) {
-      event.preventDefault();
-      window.history.replaceState(null, "", target.pathname + target.search);
-    }
-    close();
-  }
-  // The reference menu's headings hover to the deep brand. The first heading stays
-  // brand while the index page lists every category.
-  const heading = cn(
-    menuHeading,
-    reference
-      ? "hover:bg-brand-deep hover:text-surface [body:has(.project-index-page_[data-project-category=all])_&]:first:bg-brand"
-      : "transition-[color] duration-[180ms] ease-[ease] hover:bg-transparent hover:text-link",
-  );
+function ProjectDirectory({ close }: { close: () => void }) {
+  const navigate = (event: React.MouseEvent<HTMLAnchorElement>) =>
+    projectLinkClick(event, close);
   return (
     <nav
-      className="m-auto grid max-w-[1100px] grid-cols-[repeat(2,_minmax(0,_1fr))] gap-[20px_48px] max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6"
+      className="mx-auto grid w-full max-w-[1320px] grid-cols-[minmax(0,_3fr)_minmax(200px,_0.9fr)] gap-x-10 pb-5"
       aria-label="Explore project references"
     >
-      <Link href="/projects" className={heading} onClick={navigate}>
-        All Projects
-      </Link>
-      <Link href="/clients" className={heading} onClick={navigate}>
-        Clients
-      </Link>
-      <div className="col-span-full grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-x-12 gap-y-0 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-0">
-        {projectCategories.slice(1).map(([value, label]) => {
-          return (
+      <div>
+        <p className={menuEyebrow}>Projects by category</p>
+        <div className="grid grid-cols-3 gap-x-10">
+          {projectCategories.slice(1).map(([value, label]) => (
             <Link
               href={`/projects?category=${value}`}
               key={value}
               onClick={navigate}
-              className="flex min-h-12 items-center gap-4 border-b border-[rgb(255_255_255/0.12)] px-4 py-2.5 text-[20px] text-surface transition-[color] duration-[180ms] ease-[ease] last:border-b-0 hover:bg-transparent hover:text-link desktop:nth-last-[-n+2]:border-b-0"
+              className={cn("block py-2 text-[17px]", menuLink)}
             >
-              <span>{label}</span>
+              {label}
             </Link>
-          );
-        })}
+          ))}
+        </div>
       </div>
+      <div className="border-l border-rule pl-8">
+        <p className={menuEyebrow}>Explore</p>
+        {[
+          ["/projects", "All Projects"],
+          ["/clients", "Our Clients"],
+        ].map(([href, label]) => (
+          <Link
+            key={href}
+            href={href}
+            onClick={navigate}
+            className={cn("block py-2 text-[17px] font-bold", menuLink)}
+          >
+            {label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
+function MobileSection({
+  title,
+  active,
+  children,
+}: {
+  title: string;
+  active: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="group/section" open={active || undefined}>
+      <summary
+        className={cn(
+          mobileRow,
+          "cursor-pointer list-none [&::-webkit-details-marker]:hidden",
+          active && "text-link",
+        )}
+      >
+        {title}
+        <span className="h-5 w-5 shrink-0 rotate-90 transition-[transform] duration-[180ms] group-open/section:-rotate-90">
+          <ActionChevron />
+        </span>
+      </summary>
+      <div className="grid gap-5 border-b border-rule pt-3 pb-5">
+        {children}
+      </div>
+    </details>
+  );
+}
+function MobileMenu({
+  close,
+  pathname,
+}: {
+  close: () => void;
+  pathname: string;
+}) {
+  const current = (href: string) => (pathname === href ? "page" : undefined);
+  const navigate = (event: React.MouseEvent<HTMLAnchorElement>) =>
+    projectLinkClick(event, close);
+  return (
+    <nav className="grid" aria-label="Main navigation">
+      <Link
+        href="/"
+        onClick={close}
+        aria-current={current("/")}
+        className={mobileRow}
+      >
+        Home
+      </Link>
+      <MobileSection
+        title="Solutions & Services"
+        active={
+          pathname.startsWith("/solutions") ||
+          pathname.startsWith("/sectors") ||
+          pathname === "/services"
+        }
+      >
+        {solutionGroups.map(([key, label]) => (
+          <div key={key}>
+            <p className="m-0 mb-1 text-[14px] font-bold text-muted">{label}</p>
+            {solutions
+              .filter((item) => item.group === key)
+              .map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/solutions/${item.slug}`}
+                  onClick={close}
+                  aria-current={current(`/solutions/${item.slug}`)}
+                  className={mobileSubLink}
+                >
+                  {titleCase(item.short)}
+                </Link>
+              ))}
+          </div>
+        ))}
+        <div className="flex flex-wrap gap-2">
+          {[
+            ["/solutions", "All Solutions"],
+            ["/services", "Engineering Services"],
+            ["/sectors", "Sectors"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={close}
+              aria-current={current(href)}
+              className="border border-rule px-4 py-2 text-[15px] text-surface hover:border-link hover:text-link aria-[current=page]:border-link aria-[current=page]:text-link"
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+      </MobileSection>
+      <MobileSection
+        title="Reference Projects"
+        active={pathname.startsWith("/projects")}
+      >
+        <div>
+          {projectCategories.slice(1).map(([value, label]) => (
+            <Link
+              key={value}
+              href={`/projects?category=${value}`}
+              onClick={navigate}
+              className={mobileSubLink}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {[
+            ["/projects", "All Projects"],
+            ["/clients", "Our Clients"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={navigate}
+              aria-current={current(href)}
+              className="border border-rule px-4 py-2 text-[15px] text-surface hover:border-link hover:text-link aria-[current=page]:border-link aria-[current=page]:text-link"
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+      </MobileSection>
+      <Link
+        href="/about"
+        onClick={close}
+        aria-current={current("/about")}
+        className={mobileRow}
+      >
+        About
+      </Link>
+      <MobileSection
+        title="Company"
+        active={["/partners", "/clients", "/careers", "/resources"].some(
+          (href) => pathname.startsWith(href),
+        )}
+      >
+        <div>
+          {[
+            ["/partners", "Our Partners"],
+            ["/clients", "Our Clients"],
+            ["/careers", "Careers"],
+            ["/resources", "Resources"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={close}
+              aria-current={current(href)}
+              className={mobileSubLink}
+            >
+              {label}
+            </Link>
+          ))}
+          <a
+            href={brochure}
+            download
+            onClick={close}
+            data-analytics-event="brochure_download_click"
+            className={mobileSubLink}
+          >
+            Download Company Profile (PDF)
+          </a>
+        </div>
+      </MobileSection>
+      <Link
+        href="/contact"
+        onClick={close}
+        aria-current={current("/contact")}
+        className="mt-6 flex min-h-13 items-center justify-center bg-brand px-5 py-3.5 text-[18px] font-bold text-surface hover:bg-brand-deep hover:text-surface"
+      >
+        Contact Us
+      </Link>
     </nav>
   );
 }
@@ -418,8 +609,18 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 }}
               >
                 <span className="block w-[24px]">
-                  <i className="my-1.5 block h-px bg-[#0c0c0c]" />
-                  <i className="my-1.5 block h-px bg-[#0c0c0c]" />
+                  <i
+                    className={cn(
+                      "my-1.5 block h-px bg-[#0c0c0c] transition-[transform] duration-[180ms]",
+                      menu && "translate-y-[3.5px] rotate-45",
+                    )}
+                  />
+                  <i
+                    className={cn(
+                      "my-1.5 block h-px bg-[#0c0c0c] transition-[transform] duration-[180ms]",
+                      menu && "-translate-y-[3.5px] -rotate-45",
+                    )}
+                  />
                 </span>
               </button>
             </div>
@@ -436,152 +637,62 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           onMouseLeave={scheduleMenuClose}
         >
           <div className="m-auto px-gutter py-7 desktop:pb-2">
-            <div className="grid gap-7">
-              {menu === "all" && (
-                <nav className="grid gap-2" aria-label="Main navigation">
-                  <Link
-                    href="/"
-                    onClick={close}
-                    className={cn("block py-[10px]", menuLink)}
-                  >
-                    Home
-                  </Link>
-                  <Link
-                    href="/solutions"
-                    onClick={close}
-                    className={cn("block py-[10px]", menuLink)}
-                  >
-                    Solutions & Services
-                  </Link>
-                  <Link
-                    href="/projects"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      openProjects();
-                    }}
-                    className={cn("block py-[10px]", menuLink)}
-                  >
-                    Reference Projects
-                  </Link>
-                  <Link
-                    href="/about"
-                    onClick={close}
-                    className={cn("block py-[10px]", menuLink)}
-                  >
-                    About
-                  </Link>
-                  <a
-                    href="/contact"
-                    onClick={close}
-                    className={cn("block bg-brand px-4 py-[10px]", menuLink)}
-                  >
-                    Contact
-                  </a>
-                </nav>
-              )}
-              {(menu === "solutions" || menu === "all") && (
-                <>
-                  <div className="flex items-start justify-between gap-8 max-desktop:block">
-                    {menu === "solutions" && (
-                      <h2 className="m-0 text-[32px] text-ink">
-                        <AnimatedCopy>Solutions & Services</AnimatedCopy>
-                      </h2>
-                    )}
-                    <nav
-                      className="flex flex-wrap gap-3"
-                      aria-label="Explore solutions and sectors"
-                    >
-                      {menu === "solutions" && (
-                        <Link
-                          href="/solutions"
-                          onClick={close}
-                          className={cn(
-                            "border border-rule px-[18px] py-[10px]",
-                            menuLink,
-                          )}
-                        >
-                          All Solutions
-                        </Link>
-                      )}
-                      <Link
-                        href="/services"
-                        onClick={close}
-                        className={cn(
-                          "border border-rule px-[18px] py-[10px]",
-                          menuLink,
-                        )}
-                      >
-                        Engineering Services
-                      </Link>
-                      <Link
-                        href="/sectors"
-                        onClick={close}
-                        className={cn(
-                          "border border-rule px-[18px] py-[10px]",
-                          menuLink,
-                        )}
-                      >
-                        Sectors
-                      </Link>
-                    </nav>
-                  </div>
-                  <ul className="m-0 list-none columns-4 gap-x-10 p-0 max-wide:columns-3 max-desktop:columns-1">
-                    {solutionGroups.flatMap(([key]) =>
-                      solutions
+            {menu === "all" && <MobileMenu close={close} pathname={pathname} />}
+            {menu === "solutions" && (
+              <nav
+                className="mx-auto grid w-full max-w-[1320px] grid-cols-[repeat(4,_minmax(0,_1fr))_minmax(200px,_0.9fr)] gap-x-10 pb-5"
+                aria-label="Explore solutions and services"
+              >
+                {solutionGroups.map(([key, label]) => (
+                  <div key={key}>
+                    <p className={menuEyebrow}>{label}</p>
+                    <ul className="m-0 list-none p-0">
+                      {solutions
                         .filter((item) => item.group === key)
                         .map((item) => (
-                          <li
-                            key={item.slug}
-                            className="break-inside-avoid border-b border-[rgb(255_255_255/0.12)] desktop:max-wide:nth-[4n]:border-b-0 wide:nth-[3n]:border-b-0"
-                          >
-                            <AnimatedCopy>
-                              <Link
-                                href={`/solutions/${item.slug}`}
-                                onClick={close}
-                                className={cn(
-                                  "block py-[10px] text-[1.1em]",
-                                  menuLink,
-                                )}
-                              >
-                                {titleCase(item.short)}
-                              </Link>
-                            </AnimatedCopy>
+                          <li key={item.slug}>
+                            <Link
+                              href={`/solutions/${item.slug}`}
+                              onClick={close}
+                              aria-current={
+                                pathname === `/solutions/${item.slug}`
+                                  ? "page"
+                                  : undefined
+                              }
+                              className={cn(
+                                "block py-2 text-[17px] aria-[current=page]:text-link",
+                                menuLink,
+                              )}
+                            >
+                              {titleCase(item.short)}
+                            </Link>
                           </li>
-                        )),
-                    )}
-                  </ul>
-                </>
-              )}
-              {menu === "all" && <ProjectDirectory close={close} />}
-              {(menu === "company" || menu === "all") && (
-                <div>
+                        ))}
+                    </ul>
+                  </div>
+                ))}
+                <div className="border-l border-rule pl-8">
+                  <p className={menuEyebrow}>Explore</p>
                   {[
-                    ["/partners", "Our Partners"],
-                    ["/clients", "Our Clients"],
-                    ["/careers", "Careers"],
-                    ["/resources", "Resources"],
+                    ["/solutions", "All Solutions"],
+                    ["/services", "Engineering Services"],
+                    ["/sectors", "Sectors"],
                   ].map(([href, label]) => (
                     <Link
                       key={href}
                       href={href}
                       onClick={close}
-                      className={cn("block py-[10px]", menuLink)}
+                      className={cn(
+                        "block py-2 text-[17px] font-bold",
+                        menuLink,
+                      )}
                     >
                       {label}
                     </Link>
                   ))}
-                  <a
-                    href={brochure}
-                    download
-                    onClick={close}
-                    data-analytics-event="brochure_download_click"
-                    className={cn("block py-[10px]", menuLink)}
-                  >
-                    Company Profile <span>PDF </span>
-                  </a>
                 </div>
-              )}
-            </div>
+              </nav>
+            )}
           </div>
         </div>
         <div
@@ -600,7 +711,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               className="m-auto px-gutter py-7 desktop:pb-2"
               ref={referenceContent}
             >
-              <ProjectDirectory close={close} reference />
+              <ProjectDirectory close={close} />
             </div>
           </div>
         </div>
@@ -655,13 +766,11 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         <div
           className={cn(
             container,
-            "grid grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-8 border-t border-rule py-12 font-reading text-[16px] leading-[1.6] max-desktop:grid-cols-[repeat(2,_minmax(0,_1fr))] max-desktop:gap-[32px_24px] max-tiny:grid-cols-[minmax(0,_1fr)] max-tiny:gap-6",
+            "grid grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-8 border-t border-rule py-12 font-reading text-[16px] leading-[1.6] max-desktop:grid-cols-[repeat(2,_minmax(0,_1fr))] max-desktop:gap-[32px_24px] max-phone:gap-x-4 max-phone:gap-y-7 max-phone:py-8 max-phone:text-[15px]",
           )}
         >
-          <div className="flex flex-col items-start gap-[10px]">
-            <h2 className="m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal">
-              Felix Controls Limited
-            </h2>
+          <div className={footerColumn}>
+            <h2 className={footerHeading}>Felix Controls Limited</h2>
             <Link href="/about" className="text-surface hover:text-link">
               About Felix
             </Link>
@@ -675,10 +784,8 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               Careers
             </Link>
           </div>
-          <div className="flex flex-col items-start gap-[10px]">
-            <h2 className="m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal">
-              Navigation
-            </h2>
+          <div className={footerColumn}>
+            <h2 className={footerHeading}>Navigation</h2>
             <Link href="/solutions" className="text-surface hover:text-link">
               Solutions
             </Link>
@@ -703,10 +810,8 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               Download Company Profile
             </a>
           </div>
-          <div className="flex flex-col items-start gap-[10px]">
-            <h2 className="m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal">
-              Sectors
-            </h2>
+          <div className={cn(footerColumn, "max-phone:hidden")}>
+            <h2 className={footerHeading}>Sectors</h2>
             {sectors
               .filter((item) =>
                 [
@@ -730,52 +835,62 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               All Sectors
             </Link>
           </div>
-          <div className="flex flex-col items-start gap-[10px]">
-            <h2 className="m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal">
-              Contact
-            </h2>
-            <span className="mt-2 text-muted">Email</span>
-            <a
-              href="mailto:info@felixbd.com"
-              data-analytics-event="contact_email_click"
-              className="text-surface hover:text-link"
-            >
-              info@felixbd.com
-            </a>
-            <span className="mt-2 text-muted">Contact number</span>
-            <a
-              href={`tel:${businessDetails.phone}`}
-              data-analytics-event="contact_phone_click"
-              className="text-surface hover:text-link"
-            >
-              +880 1711688680
-            </a>
-            <a
-              href={`tel:${businessDetails.secondaryPhone}`}
-              data-analytics-event="contact_phone_click"
-              className="text-surface hover:text-link"
-            >
-              +880 1713080002
-            </a>
-            <span className="mt-2 text-muted">Address</span>
-            <address>
-              <AnimatedCopy>
-                113/B, Tejgaon Industrial Area
-                <br />
-                Dhaka 1208, Bangladesh
-              </AnimatedCopy>
-            </address>
-            <span className="mt-2 text-muted">Office hours</span>
-            <span>{businessDetails.hoursText}</span>
-            <span className="mt-2 text-muted">Follow us</span>
-            <a
-              href={businessDetails.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-surface hover:text-link"
-            >
-              Facebook
-            </a>
+          <div className="max-phone:col-span-full">
+            <h2 className={footerHeading}>Contact</h2>
+            <div className="grid gap-4 max-desktop:grid-cols-[repeat(2,_minmax(0,_1fr))] max-desktop:gap-x-4 max-tiny:gap-y-3">
+              <div className={footerContactItem}>
+                <span className={footerLabel}>Email</span>
+                <a
+                  href="mailto:info@felixbd.com"
+                  data-analytics-event="contact_email_click"
+                  className="text-surface hover:text-link"
+                >
+                  info@felixbd.com
+                </a>
+              </div>
+              <div className={footerContactItem}>
+                <span className={footerLabel}>Contact number</span>
+                <a
+                  href={`tel:${businessDetails.phone}`}
+                  data-analytics-event="contact_phone_click"
+                  className="text-surface hover:text-link"
+                >
+                  +880 1711688680
+                </a>
+                <a
+                  href={`tel:${businessDetails.secondaryPhone}`}
+                  data-analytics-event="contact_phone_click"
+                  className="text-surface hover:text-link"
+                >
+                  +880 1713080002
+                </a>
+              </div>
+              <div className={footerContactItem}>
+                <span className={footerLabel}>Address</span>
+                <address className="not-italic">
+                  <AnimatedCopy>
+                    113/B, Tejgaon Industrial Area
+                    <br />
+                    Dhaka 1208, Bangladesh
+                  </AnimatedCopy>
+                </address>
+              </div>
+              <div className={footerContactItem}>
+                <span className={footerLabel}>Office hours</span>
+                <span>{businessDetails.hoursText}</span>
+              </div>
+              <div className={footerContactItem}>
+                <span className={footerLabel}>Follow us</span>
+                <a
+                  href={businessDetails.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-surface hover:text-link"
+                >
+                  Facebook
+                </a>
+              </div>
+            </div>
           </div>
         </div>
         <FooterPrivacyLinks />

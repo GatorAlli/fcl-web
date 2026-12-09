@@ -106,6 +106,7 @@ fcl-web/
 │       ├── analytics-consent.tsx       # analytics consent notice, saved choice, footer policy links
 │       ├── animated-copy.tsx           # animated text/copy reveal
 │       ├── brand-select.tsx            # brand/manufacturer selector UI
+│       ├── brochure-products.tsx       # solution product range from the company profile
 │       ├── company-data-sheet.tsx      # company data-sheet display block
 │       ├── company-logo.tsx            # Felix Controls logo component
 │       ├── company.tsx                 # company profile section component
@@ -123,7 +124,7 @@ fcl-web/
 │       ├── page-parts.tsx              # shared page section building blocks
 │       ├── partner-strip.tsx           # partner logo strip
 │       ├── policy-page.tsx             # Privacy/Terms layout: page tabs, contents, text, summary card
-│       ├── product-gallery.tsx         # product image gallery
+│       ├── product-gallery.tsx         # manufacturer photograph for a solution page
 │       ├── profile-prose.tsx           # long-form company profile prose renderer
 │       ├── project-gallery.tsx         # project image gallery
 │       ├── project-showcase.tsx        # featured project showcase block
@@ -135,6 +136,7 @@ fcl-web/
 │       └── text-entrances.tsx          # text entrance animation wrapper
 │
 ├── lib/
+│   ├── brochure-products.ts            # solution → company-profile product images
 │   ├── business-details.ts             # address, phones, hours and Facebook link (page + JSON-LD)
 │   ├── company-data.ts                 # structured company data (offices, contacts, etc.)
 │   ├── company-logos.json              # client/partner logo metadata

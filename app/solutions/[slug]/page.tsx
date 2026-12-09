@@ -4,10 +4,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { brandPages } from "@/lib/partners";
 import { notFound } from "next/navigation";
-import { solutions } from "@/lib/company-profile";
+import { photoAlt, solutionGroups, solutions } from "@/lib/company-profile";
 import { profileSolutions } from "@/lib/profile-content";
 import { manufacturers } from "@/lib/official-sites";
 import { Breadcrumbs, Photo } from "@/components/site/page-parts";
+import { BrochureProducts } from "@/components/site/brochure-products";
 import { ProductGallery } from "@/components/site/product-gallery";
 import { ProfileProse } from "@/components/site/profile-prose";
 import { ManufacturerLinks } from "@/components/site/manufacturer-links";
@@ -46,6 +47,16 @@ export default async function SolutionPage({
   const copy = profileSolutions[slug];
   const primary = manufacturers[copy.brands[0]];
   const context = technologyContext[slug];
+  const contextImage =
+    slug === "security"
+      ? "solution-entry"
+      : slug === "building-management"
+        ? "solution-bms"
+        : context?.image;
+  const group = solutionGroups.find(([key]) => key === solution.group)?.[1];
+  const brands =
+    slug === "building-management" ? [...copy.brands, "trane"] : copy.brands;
+  const partnerPages = brandPages.filter((page) => page.solution === slug);
   return (
     <PageCanvas id="main" className={profileArticle}>
       <JsonLd
@@ -62,8 +73,10 @@ export default async function SolutionPage({
           { name: solution.short, path: `/solutions/${slug}` },
         ])}
       />
-      <header className={cn(container, "max-w-[1480px] py-10")}>
-        <div className="mb-5 flex items-start justify-between gap-8 max-desktop:flex-wrap max-desktop:gap-4">
+      <header
+        className={cn(container, "max-w-[1480px] pt-8 pb-12 max-phone:pb-8")}
+      >
+        <div className="mb-6 flex items-start justify-between gap-8 max-desktop:flex-wrap max-desktop:gap-4">
           <Breadcrumbs
             items={[
               { label: "Solutions", href: "/solutions" },
@@ -71,94 +84,99 @@ export default async function SolutionPage({
             ]}
             className="m-0"
           />
-          <div className="m-0 flex flex-wrap items-center gap-4 font-data text-[15px] leading-[1.6] font-normal text-link">
+          <div className="flex flex-wrap items-center gap-4 font-data text-[15px] leading-[1.6] text-link">
             {copy.brands.map((id) => (
               <a
                 key={id}
                 href={manufacturers[id].href}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center hover:text-surface"
               >
                 {manufacturers[id].name}
               </a>
             ))}
           </div>
         </div>
-        <h1 className="mb-10 max-w-[1200px]">
-          <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
-        </h1>
-        <div className="block">
+        <div className="grid grid-cols-[minmax(0,_1fr)_minmax(0,_1fr)] items-center gap-[clamp(32px,5vw,80px)] max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-8">
+          <div className="min-w-0">
+            {group && <p className="m-0 mb-4 text-link">{group}</p>}
+            <h1 className="mb-6">
+              <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
+            </h1>
+            <p className="m-0 max-w-[52ch] text-[clamp(18px,1.6vw,21px)] leading-[1.6] text-muted">
+              <AnimatedCopy>{solutionCopy[slug].lead}</AnimatedCopy>
+            </p>
+          </div>
           <Photo
             name={solution.image}
             alt={`${solution.short} — learn more from ${primary.name}`}
             href={primary.href}
             priority
-            className="aspect-[21/9] bg-transparent max-desktop:aspect-[16/10]"
+            className="aspect-[3/2] bg-transparent"
           />
         </div>
       </header>
       <section
         className={cn(
           container,
-          "grid max-w-[1480px] grid-cols-[minmax(0,_1.1fr)_minmax(0,_0.9fr)] items-start gap-[clamp(32px,4vw,64px)] py-8 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6 max-phone:py-6",
+          "grid max-w-[1480px] grid-cols-[minmax(0,_1.1fr)_minmax(0,_0.9fr)] items-start gap-[clamp(32px,4vw,64px)] py-12 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-8 max-phone:py-8",
         )}
         aria-label={copy.title}
       >
         <div className="min-w-0">
           <ProfileProse
-            paragraphs={[solutionCopy[slug].lead, ...copy.paragraphs]}
+            paragraphs={copy.paragraphs}
             bullets={copy.bullets}
-            className="!text-[clamp(18px,1.6vw,20px)] !leading-[1.65]"
+            className="!text-[clamp(17px,1.4vw,19px)] !leading-[1.7]"
           />
-          <ManufacturerLinks
-            brands={
-              slug === "building-management"
-                ? [...copy.brands, "trane"]
-                : copy.brands
-            }
-          />
-          {brandPages.some((page) => page.solution === slug) && (
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              {brandPages
-                .filter((page) => page.solution === slug)
-                .map((page) => (
-                  <Link
-                    key={page.slug}
-                    href={`/partners/${page.slug}`}
-                    className={textLink}
-                  >
-                    {page.title}
-                  </Link>
-                ))}
+          <ManufacturerLinks brands={brands} />
+          {partnerPages.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-6">
+              {partnerPages.map((page) => (
+                <Link
+                  key={page.slug}
+                  href={`/partners/${page.slug}`}
+                  className={textLink}
+                >
+                  {page.title}
+                </Link>
+              ))}
             </div>
           )}
         </div>
-        {context && (
-          <Photo
-            name={
-              slug === "security"
-                ? "solution-entry"
-                : slug === "building-management"
-                  ? "solution-bms"
-                  : context.image
-            }
-            alt={
-              slug === "security"
-                ? "An access-controlled office entrance, shown as an illustrative application"
-                : context.caption
-            }
-            className="aspect-auto h-auto min-h-0 w-full max-w-[680px] overflow-visible bg-transparent"
-            imgClassName="h-auto object-contain"
-          />
+        {context && contextImage && (
+          <figure className="m-0 min-w-0">
+            <Photo
+              name={contextImage}
+              alt={
+                slug === "security"
+                  ? "An access-controlled office entrance, shown as an illustrative application"
+                  : context.caption
+              }
+              className="aspect-auto h-auto min-h-0 w-full overflow-visible bg-transparent"
+              imgClassName="h-auto object-contain"
+            />
+            <figcaption className="pt-3 text-[15px] leading-[1.5] text-muted">
+              {photoAlt(contextImage) ?? context.caption}
+            </figcaption>
+          </figure>
         )}
       </section>
-      <ProductGallery slug={slug} className="max-w-[1480px]" />
-      <div className={cn(container, "max-w-[1480px] py-16 max-desktop:py-10")}>
+      <BrochureProducts
+        slug={slug}
+        className={cn(container, "max-w-[1480px] py-12 max-phone:py-8")}
+      />
+      <ProductGallery
+        slug={slug}
+        className={cn(container, "max-w-[1480px] py-12 max-phone:py-8")}
+      />
+      <div className={cn(container, "max-w-[1480px] pb-16 max-desktop:pb-10")}>
         <RelatedLinks
           title="Relevant sectors"
           items={solutionSectors(slug).map((item) => ({
             href: `/sectors/${item.slug}`,
-            label: item.title,
+            label: titleCase(item.title),
           }))}
         />
         <RelatedLinks
