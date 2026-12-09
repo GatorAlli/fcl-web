@@ -159,6 +159,8 @@ fcl-web/
 │   │   └── felix-company-profile.pdf   # downloadable company profile PDF
 │   └── assets/
 │       ├── director-mostafa-kamal-ahmed.webp # director portrait (About page)
+│       ├── managing-director-jubaer-hossain.webp # original 269×346 Managing Director portrait from his CV
+│       ├── managing-director-jubaer-hossain-restored.webp # 768×768 Managing Director portrait framed for the About page
 │       ├── felix-social-preview.jpg    # 1200×630 Open Graph / Twitter share image
 │       ├── *.ttf / *.txt               # self-hosted fonts (Archivo Black, Manrope, Poppins, Anybody) + OFL/license text
 │       ├── hero/                       # 3 hero background images

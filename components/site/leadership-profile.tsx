@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useId, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 import type { LeadershipMember } from "@/lib/leadership";
 import { buttonVariants } from "@/components/site/styles";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,80 @@ const readButton = cn(
   buttonVariants({ variant: "primary" }),
   "mt-6 py-3.5 font-reading text-[16px] leading-[1.5]",
 );
+
+// Timing for the character-by-character reveal. The stagger budget (last char's
+// delay) plus its 200ms fade equals the panel's 600ms slide, so text and button
+// finish together. Per-character steps shrink for long messages to keep that.
+const REVEAL_MS = 400;
+const HIDE_MS = 400;
+const MAX_STEP_MS = 25;
+const REVEAL_START_MS = 0;
+
+// Each character fades via the panel's data-open state (no per-char re-render);
+// --in / --out carry its staggered delay for opening and closing.
+const charClass = cn(
+  "opacity-0 transition-opacity delay-(--out) duration-200 motion-reduce:transition-none",
+  "group-data-open/panel:opacity-100 group-data-open/panel:delay-(--in) group-data-open/panel:duration-200",
+);
+
+type Timing = { inStep: number; outStep: number };
+
+/** Words as char arrays, each tagged with the running index of its first char. */
+function splitWords(text: string, start: number) {
+  const words: { chars: string[]; offset: number }[] = [];
+  let offset = start;
+  for (const word of text.split(" ")) {
+    const chars = Array.from(word);
+    words.push({ chars, offset });
+    offset += chars.length + 1;
+  }
+  return words;
+}
+
+/** Splits text into words (kept whole so wrapping is unchanged) of fading chars. */
+function Chars({
+  text,
+  start,
+  timing,
+}: {
+  text: string;
+  start: number;
+  timing: Timing;
+}) {
+  const words = useMemo(() => splitWords(text, start), [text, start]);
+
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>
+        {words.map(({ chars, offset }, w) => (
+          <Fragment key={w}>
+            {w > 0 && " "}
+            <span className="inline-block whitespace-nowrap">
+              {chars.map((char, c) => {
+                const i = offset + c;
+                return (
+                  <span
+                    key={c}
+                    className={charClass}
+                    style={
+                      {
+                        "--in": `${REVEAL_START_MS + Math.round(i * timing.inStep)}ms`,
+                        "--out": `${Math.round(i * timing.outStep)}ms`,
+                      } as CSSProperties
+                    }
+                  >
+                    {char}
+                  </span>
+                );
+              })}
+            </span>
+          </Fragment>
+        ))}
+      </span>
+    </>
+  );
+}
 
 export function LeadershipProfile({
   member,
@@ -21,23 +96,27 @@ export function LeadershipProfile({
   const { more } = member;
   const [open, setOpen] = useState(false);
   const panelId = useId();
-  const readMoreRef = useRef<HTMLButtonElement>(null);
-  const messageRef = useRef<HTMLDivElement>(null);
-  const hasToggled = useRef(false);
 
-  // The "Read More" button is inert while the message is open, so hand focus
-  // to the message on open and back to "Read More" on close.
-  useEffect(() => {
-    if (!hasToggled.current) {
-      hasToggled.current = true;
-      return;
-    }
-    if (open) {
-      messageRef.current?.focus({ preventScroll: true });
-    } else {
-      readMoreRef.current?.focus();
-    }
-  }, [open]);
+  // One running character index across every line, so the reveal flows
+  // paragraph to paragraph (and into the sign-off) as a single wave.
+  const { lines, timing } = useMemo(() => {
+    const texts = [...(more?.paragraphs ?? []), ...(more?.signOff ?? [])];
+    let total = 0;
+    const lines = texts.map((text) => {
+      const start = total;
+      total += text.length + 1;
+      return { text, start };
+    });
+    const count = Math.max(total, 1);
+    return {
+      lines,
+      timing: {
+        inStep: Math.min(MAX_STEP_MS, REVEAL_MS / count),
+        outStep: Math.min(MAX_STEP_MS, HIDE_MS / count),
+      },
+    };
+  }, [more]);
+  const paragraphCount = more?.paragraphs.length ?? 0;
 
   return (
     <article
@@ -52,11 +131,12 @@ export function LeadershipProfile({
           alt={member.name}
           fill
           sizes="(min-width: 1024px) 224px, 160px"
-          className={
+          className={cn(
             member.photoFit === "cover"
               ? "object-cover object-[50%_30%]"
-              : "object-contain p-[12%]"
-          }
+              : "object-contain p-[12%]",
+            member.zoomPhoto && "scale-110",
+          )}
         />
       </div>
 
@@ -76,79 +156,61 @@ export function LeadershipProfile({
 
         {more && (
           <>
-            {/* Collapses in step with the panel opening, so nothing jumps */}
-            <div
-              className={cn(
-                "grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                open
-                  ? "grid-rows-[0fr] opacity-0"
-                  : "grid-rows-[1fr] opacity-100",
-              )}
-              aria-hidden={open}
-              inert={open}
-            >
-              <div className="-mx-2 -mb-2 overflow-hidden px-2 pb-2">
-                <button
-                  ref={readMoreRef}
-                  type="button"
-                  className={readButton}
-                  aria-expanded={open}
-                  aria-controls={panelId}
-                  onClick={() => setOpen(true)}
-                >
-                  Read More
-                </button>
-              </div>
-            </div>
-
-            {/* Expands inline; grid-rows trick animates height without measuring */}
+            {/* Grid-rows trick animates height without measuring. The button sits
+                below the panel, so it slides down as the panel grows and back up
+                as it shrinks, in step with the text fading. */}
             <div
               id={panelId}
+              data-open={open ? "" : undefined}
+              role="region"
+              aria-label={member.moreLabel ?? "More"}
               className={cn(
-                "grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                open
-                  ? "grid-rows-[1fr] opacity-100 delay-100"
-                  : "grid-rows-[0fr] opacity-0",
+                "group/panel grid transition-[grid-template-rows] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
               )}
-              aria-hidden={!open}
               inert={!open}
             >
               <div className="overflow-hidden">
-                <div
-                  ref={messageRef}
-                  tabIndex={-1}
-                  role="region"
-                  aria-label={member.moreLabel ?? "More"}
-                  className="pt-4 outline-none"
-                >
-                  <div className="flex flex-col gap-4 text-sm leading-relaxed opacity-80 md:text-[15px]">
-                    {more.paragraphs.map((paragraph) => (
-                      <p key={paragraph} className="!mb-0 !max-w-none">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                  {more.signOff && (
-                    <p className="!mt-6 !mb-0 text-sm font-bold">
-                      {more.signOff[0]}
-                      <br />
-                      <span className="font-normal opacity-80">
-                        {more.signOff[1]}
-                      </span>
+                <div className="flex flex-col gap-4 pt-4 text-sm leading-relaxed opacity-80 md:text-[15px]">
+                  {more.paragraphs.map((paragraph, i) => (
+                    <p key={paragraph} className="!mb-0 !max-w-none">
+                      <Chars
+                        text={paragraph}
+                        start={lines[i].start}
+                        timing={timing}
+                      />
                     </p>
-                  )}
-                  <button
-                    type="button"
-                    className={readButton}
-                    aria-expanded
-                    aria-controls={panelId}
-                    onClick={() => setOpen(false)}
-                  >
-                    Read Less
-                  </button>
+                  ))}
                 </div>
+                {more.signOff && (
+                  <p className="!mt-6 !mb-0 text-sm font-bold">
+                    <Chars
+                      text={more.signOff[0]}
+                      start={lines[paragraphCount].start}
+                      timing={timing}
+                    />
+                    <br />
+                    <span className="font-normal opacity-80">
+                      <Chars
+                        text={more.signOff[1]}
+                        start={lines[paragraphCount + 1].start}
+                        timing={timing}
+                      />
+                    </span>
+                  </p>
+                )}
               </div>
             </div>
+
+            <button
+              type="button"
+              className={readButton}
+              aria-expanded={open}
+              aria-controls={panelId}
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? "Read Less" : "Read More"}
+            </button>
           </>
         )}
       </div>
