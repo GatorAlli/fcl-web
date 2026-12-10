@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { brandPages } from "@/lib/partners";
 import { notFound } from "next/navigation";
-import { photoAlt, solutionGroups, solutions } from "@/lib/company-profile";
+import { photoAlt, solutions } from "@/lib/company-profile";
 import { profileSolutions } from "@/lib/profile-content";
 import { manufacturers } from "@/lib/official-sites";
 import { Breadcrumbs, Photo } from "@/components/site/page-parts";
@@ -53,7 +53,6 @@ export default async function SolutionPage({
       : slug === "building-management"
         ? "solution-bms"
         : context?.image;
-  const group = solutionGroups.find(([key]) => key === solution.group)?.[1];
   const brands =
     slug === "building-management" ? [...copy.brands, "trane"] : copy.brands;
   const partnerPages = brandPages.filter((page) => page.solution === slug);
@@ -76,7 +75,7 @@ export default async function SolutionPage({
       <div
         className={cn(container, "max-w-[1480px] pt-8 pb-12 max-phone:pb-8")}
       >
-        <div className="mb-6 flex items-start justify-between gap-8 max-desktop:flex-wrap max-desktop:gap-4">
+        <div className="mb-4 flex items-start justify-between gap-8 max-desktop:flex-wrap max-desktop:gap-4">
           <Breadcrumbs
             items={[
               { label: "Solutions", href: "/solutions" },
@@ -104,7 +103,6 @@ export default async function SolutionPage({
         <div className="grid grid-cols-[minmax(0,_1.1fr)_minmax(0,_0.9fr)] items-start gap-[clamp(32px,4vw,64px)] max-desktop:flex max-desktop:flex-col max-desktop:items-stretch max-desktop:gap-8">
           <div className="min-w-0 max-desktop:contents">
             <header className="max-desktop:order-1">
-              {group && <p className="m-0 mb-4 text-link">{group}</p>}
               <h1 className="mb-6">
                 <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
               </h1>
