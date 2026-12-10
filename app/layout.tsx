@@ -18,7 +18,7 @@ const manrope = localFont({
     { path: "../public/assets/manrope-variable.ttf", weight: "400" },
     { path: "../public/assets/manrope-variable.ttf", weight: "700" },
   ],
-  variable: "--font-display",
+  variable: "--font-manrope",
   display: "swap",
 });
 const poppins = localFont({
@@ -26,25 +26,25 @@ const poppins = localFont({
     { path: "../public/assets/poppins-400.ttf", weight: "400" },
     { path: "../public/assets/poppins-700.ttf", weight: "700" },
   ],
-  variable: "--font-reading",
+  variable: "--font-poppins",
   display: "swap",
 });
 const archivo = localFont({
   src: "../public/assets/archivo-black.ttf",
   weight: "400",
-  variable: "--font-impact",
+  variable: "--font-archivo",
   display: "swap",
 });
 const plexMono = localFont({
   src: "../public/assets/ibm-plex-mono-400.ttf",
   weight: "400",
-  variable: "--font-data",
+  variable: "--font-plex-mono",
   display: "swap",
 });
 const publicSans = localFont({
   src: "../public/assets/public-sans-variable.ttf",
   weight: "100 900",
-  variable: "--font-contact-ui",
+  variable: "--font-public-sans",
   display: "swap",
   preload: false,
 });
@@ -68,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${manrope.variable} ${poppins.variable} ${archivo.variable} ${plexMono.variable} ${publicSans.variable}`}
     >
-      <body>
+      <body className="m-0 bg-paper font-reading text-[18px] leading-[1.65] font-normal text-ink selection:bg-brand selection:text-surface max-narrow:text-[17px]">
         <JsonLd data={siteJsonLd} />
         <AnalyticsConsentProvider>
           <StudioShell>{children}</StudioShell>

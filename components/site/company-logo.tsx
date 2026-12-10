@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import logoAssets from "@/lib/company-logos.json";
+import { cn } from "@/lib/utils";
 
 type LogoAsset = {
   file: string;
@@ -14,23 +15,33 @@ export function CompanyLogo({
   alt,
   width,
   height,
+  className,
 }: {
   name: string;
   alt: string;
   width: number;
   height: number;
+  className?: string;
 }) {
   const logo = (logoAssets as Record<string, LogoAsset>)[name];
   const [left, top, visibleWidth, visibleHeight] = logo.bounds;
-  const scale = Math.min((width * 0.94) / visibleWidth, (height * 0.88) / visibleHeight);
+  const scale = Math.min(
+    (width * 0.94) / visibleWidth,
+    (height * 0.88) / visibleHeight,
+  );
 
   return (
     <span
-      className="company-logo relative block shrink-0 overflow-hidden w-[var(--logo-width)] max-w-full"
-      style={{
-        "--logo-width": `${width}px`,
-        aspectRatio: `${width} / ${height}`,
-      } as CSSProperties}
+      className={cn(
+        "relative block w-[var(--logo-width)] max-w-full shrink-0 overflow-hidden",
+        className,
+      )}
+      style={
+        {
+          "--logo-width": `${width}px`,
+          aspectRatio: `${width} / ${height}`,
+        } as CSSProperties
+      }
     >
       <Image
         src={logo.file}
@@ -39,10 +50,10 @@ export function CompanyLogo({
         height={logo.height}
         className="absolute max-w-none!"
         style={{
-          width: `${logo.width * scale / width * 100}%`,
-          height: `${logo.height * scale / height * 100}%`,
-          left: `${((width - visibleWidth * scale) / 2 - left * scale) / width * 100}%`,
-          top: `${((height - visibleHeight * scale) / 2 - top * scale) / height * 100}%`,
+          width: `${((logo.width * scale) / width) * 100}%`,
+          height: `${((logo.height * scale) / height) * 100}%`,
+          left: `${(((width - visibleWidth * scale) / 2 - left * scale) / width) * 100}%`,
+          top: `${(((height - visibleHeight * scale) / 2 - top * scale) / height) * 100}%`,
         }}
         unoptimized
       />

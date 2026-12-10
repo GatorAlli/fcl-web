@@ -1,4 +1,5 @@
 import { PolicyPage, type PolicySection } from "@/components/site/policy-page";
+import { textLink } from "@/components/site/styles";
 import { sitePageMetadata } from "@/lib/site-metadata";
 
 const description =
@@ -58,13 +59,13 @@ const sections: PolicySection[] = [
         </p>
         <p className="flex flex-wrap gap-x-6">
           <a
-            className="fcl-link"
+            className={textLink}
             href="https://support.google.com/analytics/answer/6004245"
           >
             About Google Analytics data
           </a>
           <a
-            className="fcl-link"
+            className={textLink}
             href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/"
           >
             About Cloudflare Web Analytics data
@@ -94,15 +95,9 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          Email{" "}
-          <a
-            href="mailto:info@felixbd.com"
-            className="underline underline-offset-4"
-          >
-            info@felixbd.com
-          </a>{" "}
-          if you have a privacy question or want to make a request about your
-          personal information.
+          Email <a href="mailto:info@felixbd.com">info@felixbd.com</a> if you
+          have a privacy question or want to make a request about your personal
+          information.
         </p>
       </>
     ),

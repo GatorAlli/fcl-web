@@ -127,7 +127,6 @@ const photoAliases: Record<string, string> = {
   "valve-installation": "pipework",
   parking: "parking",
   "sector-commercial": "architecture",
-  "sector-district-cooling": "pipework",
   "sector-retail": "retail",
   "sector-healthcare": "healthcare",
   "sector-life-sciences": "laboratory",
@@ -210,7 +209,7 @@ export const solutions: Solution[] = [
     partner: "Fike",
     page: 12,
     image: "fire-detection",
-    cardImage: "fire-detection-fike",
+    cardImage: "fire-detection-inspection",
     heroImage: "fire-detection-fike-wide",
   },
   {
@@ -291,20 +290,6 @@ export const sectors = [
       "security",
       "hvac-controls",
       "parking",
-    ],
-  },
-  {
-    slug: "district-cooling",
-    title: "District Cooling",
-    image: "sector-district-cooling",
-    intro: "Control at the scale of your network.",
-    text: profileSectorIntro,
-    solutions: [
-      "building-management",
-      "scada",
-      "variable-frequency-drives",
-      "hvac-controls",
-      "manual-valves",
     ],
   },
   {

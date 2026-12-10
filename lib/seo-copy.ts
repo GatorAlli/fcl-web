@@ -132,11 +132,6 @@ export const sectorCopy: Record<string, PageCopy> = {
     description:
       "Building automation for offices and commercial towers in Bangladesh: BMS, lighting, security, HVAC control and parking. Discuss your building with us.",
   },
-  "district-cooling": {
-    title: "District Cooling Controls",
-    description:
-      "District cooling automation in Bangladesh: building management, SCADA, variable speed drives, HVAC controls and valves. Talk to our engineering team.",
-  },
   retail: {
     title: "Retail Building Automation",
     description:

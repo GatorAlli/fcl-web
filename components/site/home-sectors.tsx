@@ -70,30 +70,29 @@ export function HomeSectors() {
     <EditorialSection
       title="Sectors"
       headingId="markets-heading"
-      className="home-markets"
+      className="bg-surface py-10 text-paper max-desktop:py-10 max-phone:py-7"
+      titleClassName="font-impact font-normal text-brand text-[clamp(48px,6.7vw,108px)] tracking-[-0.045em] max-phone:text-[46px]"
+      actionClassName="text-brand"
       action={{ href: "/sectors", label: "All sectors" }}
     >
-      <div className="market-feature">
+      <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] pt-0 max-desktop:grid-cols-[minmax(0,1fr)] max-desktop:gap-6">
         <Photo
           href={`/projects?category=${sector.slug}`}
           name={sector.image}
-          className="home-sector-photo"
+          className="aspect-[16/10] self-start overflow-hidden"
+          imgClassName="h-full object-cover"
           alt={sector.title}
         />
-        <div className="market-feature-copy">
+        <div className="bg-surface p-8 max-desktop:p-6">
           <BrandSelect
             id="home-sector-select"
             label="Choose your sector"
             items={sectorOptions}
             value={selected}
             onValueChange={setSelected}
-            tone="dark"
+            triggerClassName="bg-surface text-paper"
           />
-          <div
-            className="market-feature-detail"
-            aria-live="polite"
-            aria-atomic="true"
-          >
+          <div className="mt-7" aria-live="polite" aria-atomic="true">
             <h3>
               <AnimatedCopy>{titleCase(sector.title)}</AnimatedCopy>
             </h3>
@@ -101,12 +100,12 @@ export function HomeSectors() {
               <AnimatedCopy>{sector.text}</AnimatedCopy>
             </p>
             {projects.length > 0 && (
-              <ul className="sector-project-cards">
+              <ul className="mt-8 grid grid-cols-2 gap-4 max-phone:grid-cols-[minmax(0,1fr)]">
                 {projects.map((project) => (
                   <li key={project.slug}>
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="sector-project-card"
+                      className="group relative flex aspect-[4/3] items-end overflow-hidden rounded-[14px] border border-white/15 text-white no-underline before:pointer-events-none before:absolute before:inset-0 before:z-[1] before:bg-[linear-gradient(to_top,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0.55)_38%,rgba(0,0,0,0)_75%)] before:content-['']"
                     >
                       <Image
                         src={asset(project.image)}
@@ -114,12 +113,16 @@ export function HomeSectors() {
                         fill
                         sizes="(max-width: 650px) 100vw, 400px"
                         unoptimized
+                        className="absolute inset-0 h-full w-full object-cover"
                       />
-                      <span className="sector-project-card-label">
-                        <span className="sector-project-card-title">
+                      <span className="relative z-[2] flex w-full items-end justify-between gap-3 p-4">
+                        <span className="relative inline-block pb-1 text-[18px] leading-[1.25] font-medium transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none">
                           {project.title}
                         </span>
-                        <ArrowUpRight aria-hidden="true" />
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="mb-1 h-5 w-5 shrink-0"
+                        />
                       </span>
                     </Link>
                   </li>

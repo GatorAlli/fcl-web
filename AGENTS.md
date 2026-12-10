@@ -39,6 +39,13 @@ Read the matching file **before** starting that kind of work.
 - **Keep instructions in the right place.** Never copy or duplicate shared content into
   `CLAUDE.md`. Rules that apply to every task go here; situational ones go in a file under
   `docs/agents/`, with a row in the table above.
+- **Tailwind first; `app/globals.css` stays minimal.** Style everything with Tailwind utility
+  classes in the markup (use `cn()` for conditional/merged classes, `cva` for variants, and a
+  shared component or exported class string for patterns reused across files). Do **not** add
+  selectors, component classes, CSS modules, or other stylesheets. `app/globals.css` may only
+  hold the Tailwind import, `@theme` tokens (colors, fonts, keyframes/animations) and a small
+  `@layer base` of element defaults (body, headings, links, focus, scrollbar). Anything else needs
+  the project owner's approval first, and the reason belongs in a comment beside it.
 - **Ask when unclear.** If anything about a request, these instructions, or the existing code is
   even remotely unclear, ask the project owner before acting.
 

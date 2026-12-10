@@ -18,11 +18,12 @@ function LogoStrip({
 }) {
   const [paused, setPaused] = useState(false);
   return (
-    <div className={cn("partner-strip", paused && "is-paused")}>
+    <div className="group relative overflow-hidden pt-2 pb-6">
       <div
         className={cn(
-          "partner-strip-track",
+          "flex w-max animate-partner-pass group-hover:[animation-play-state:paused] group-has-[:focus-visible]:[animation-play-state:paused] has-[:focus-visible]:animate-none motion-reduce:w-full motion-reduce:animate-none",
           slow && "[animation-duration:256s]!",
+          paused && "[animation-play-state:paused]",
         )}
         onBlur={(event) => {
           // Focusing an off-screen logo scrolls the strip; undo that on leaving.
@@ -33,7 +34,7 @@ function LogoStrip({
       >
         {[0, 1].map((copy) => (
           <div
-            className="partner-strip-group"
+            className="flex shrink-0 items-center gap-[57.6px] pr-[57.6px] motion-reduce:flex-wrap motion-reduce:gap-[21.6px] motion-reduce:p-0 motion-reduce:aria-[hidden=true]:hidden max-phone:gap-9 max-phone:pr-9"
             key={copy}
             aria-hidden={copy === 1 ? true : undefined}
           >
@@ -45,6 +46,7 @@ function LogoStrip({
                   alt={copy ? "" : name}
                   width={150}
                   height={78}
+                  className="w-[150px] shrink-0 max-phone:w-[120px]"
                 />
               );
               if (!href) return logo;
@@ -67,7 +69,7 @@ function LogoStrip({
       </div>
       <button
         type="button"
-        className="partner-motion-control sr-only"
+        className="sr-only focus-visible:absolute focus-visible:right-0 focus-visible:bottom-0 focus-visible:h-auto focus-visible:w-auto focus-visible:border focus-visible:border-brand focus-visible:bg-surface focus-visible:px-3 focus-visible:py-2 focus-visible:text-ink focus-visible:[clip-path:none] motion-reduce:hidden"
         onClick={() => setPaused((value) => !value)}
         aria-label={`${paused ? "Resume" : "Pause"} ${label} logos`}
       >

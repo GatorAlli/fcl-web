@@ -2,7 +2,8 @@
 // structured data and on the Google Business Profile.
 export const businessDetails = {
   email: "info@felixbd.com",
-  phone: "+8801713080002",
+  phone: "+8801711688680",
+  secondaryPhone: "+8801713080002",
   otherPhones: ["+8802222240072", "+8802222240073", "+8809678777874"],
   street: "113/B, Tejgaon Industrial Area",
   city: "Dhaka",

@@ -110,7 +110,7 @@ Green primary actions use white text. Secondary actions have a quiet border and 
 
 ### Forms and overlays
 
-The enquiry form validates locally and prepares an email draft for the visitor to send. It does not claim delivery. The shared Base UI selector owns accessible keyboard, popup placement and dismissal. Search supports clear and no-results states.
+The contact form is a guided, one-question-per-step flow. The first answer ("How can we help?") chooses the path, so each visitor sees only the questions that apply; the progress label and bar follow that path. Choices are native radios styled as 56px tappable cards, selected by border, fill and a dot (never colour alone), with the standard green focus outline. Moving between steps focuses the new heading, and the step-in fade (240ms) is disabled by `prefers-reduced-motion`. Contact details come last. Sending locks the form, a failure keeps every answer, and the confirmation says "received" only when the configured endpoint answered with success. With no endpoint it opens an email draft and states that nothing was delivered. The shared Base UI selector, still used by the home sector chooser, owns accessible keyboard, popup placement and dismissal. Search supports clear and no-results states.
 
 ### Iconography
 

@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { projectPhotography } from "@/lib/project-photography";
+import { cn } from "@/lib/utils";
 import {
   asset,
   projectCategories,
@@ -66,28 +67,43 @@ export function ProjectShowcase({
   }
   function cards(items: typeof referenceProjects) {
     return (
-      <ul className="project-photo-grid" data-project-count={items.length}>
+      <ul
+        className="group/list flex flex-wrap justify-center gap-[40px_32px] data-[project-count=1]:mx-auto data-[project-count=1]:max-w-[760px]"
+        data-project-count={items.length}
+      >
         {items.map((project) => (
-          <li key={project.slug}>
+          <li
+            key={project.slug}
+            className="min-w-0 [flex:0_1_calc((100%_-_64px)/3)] group-data-[project-count=1]/list:[flex-basis:100%] max-desktop:max-w-[640px] max-desktop:[flex-basis:100%] group-data-[project-count=2]/list:desktop:[flex-basis:calc((100%_-_32px)/2)] group-data-[project-count=4]/list:desktop:[flex-basis:calc((100%_-_32px)/2)] group-data-[project-count=4]/list:wide:[flex-basis:calc((100%_-_96px)/4)]"
+          >
             <AnimatedCopy>
               <Link
-                className="project-photo-card"
+                className="group/card mx-auto block w-full max-w-none text-ink hover:text-surface max-desktop:max-w-[640px]"
                 href={"/projects/" + project.slug}
               >
-                <div className="project-photo-frame">
+                <div className="aspect-[16/10] w-full max-w-none overflow-hidden">
                   <Image
                     src={asset(project.image)}
                     width={projectPhotography[project.image]?.width ?? 315}
                     height={projectPhotography[project.image]?.height ?? 154}
                     alt=""
                     unoptimized
+                    className={cn(
+                      "h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.05] group-focus-visible/card:scale-[1.05] motion-reduce:transition-none",
+                      asset(project.image).includes("mrt-line-6") &&
+                        "object-[left_center]",
+                    )}
                   />
                 </div>
-                <div className="project-photo-caption">
-                  <Heading>
-                    <span className="project-photo-title">{project.title}</span>
+                <div className="pt-[18px]">
+                  <Heading className="mb-3 text-[clamp(25px,2.4vw,36px)] leading-[1.3]">
+                    <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 [transition:background-size_300ms_cubic-bezier(0.22,1,0.36,1),color_300ms] group-hover/card:bg-[length:100%_2px] group-hover/card:text-link group-focus-visible/card:bg-[length:100%_2px] group-focus-visible/card:text-link motion-reduce:transition-none">
+                      {project.title}
+                    </span>
                   </Heading>
-                  <p>{project.description}</p>
+                  <p className="m-0 text-[16px] text-muted transition-colors duration-300 group-hover/card:text-link group-focus-visible/card:text-link motion-reduce:transition-none">
+                    {project.description}
+                  </p>
                 </div>
               </Link>
             </AnimatedCopy>
@@ -97,21 +113,26 @@ export function ProjectShowcase({
     );
   }
   return (
-    <div className="project-showcase" data-project-category={valid}>
-      <div className="project-sector-carousel">
+    <div data-project-category={valid}>
+      <div className="mb-[clamp(40px,4vw,48px)] grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-4 max-phone:gap-0">
         <button
           type="button"
-          className="project-sector-arrow"
+          className="grid h-11 w-11 flex-[0_0_44px] place-items-center p-2.5 text-link"
           aria-label="Previous project filter"
           aria-controls={id}
           onClick={() => select(centerIndex - 1)}
         >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="h-6 w-6"
+          >
             <path d="m14 5-7 7 7 7" stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </button>
         <div
-          className="project-sector-window"
+          className="@container relative block h-[104px] overflow-clip [--sector-step:20cqw] [perspective:800px] max-phone:h-[94px] max-phone:[--sector-step:75cqw]"
           role="group"
           aria-label="Project filters"
           onKeyDown={(event) => {
@@ -139,7 +160,7 @@ export function ProjectShowcase({
                 ref={(node) => {
                   buttons.current[index] = node;
                 }}
-                className="project-sector-name"
+                className="absolute top-1/2 left-1/2 h-16 min-h-16 w-[260px] [transform:translate(-50%,-50%)_translateX(calc(var(--sector-offset)*var(--sector-step)))_translateY(var(--sector-y))_scale(var(--sector-scale))_rotateY(var(--sector-angle))] p-0 text-center font-display text-[28px] leading-[1.3] font-bold whitespace-nowrap text-ink opacity-[max(0.55,var(--sector-opacity,1))] [transition:transform_420ms_cubic-bezier(0.22,1,0.36,1),opacity_300ms,color_180ms,visibility_0s_240ms] hover:opacity-100 focus-visible:opacity-100 aria-[pressed=false]:hover:text-surface aria-[pressed=true]:text-link data-[distance=3]:invisible data-[distance=3]:transition-none max-desktop:text-[21px] max-phone:w-[100cqw] max-phone:data-[distance=2]:invisible max-phone:data-[distance=2]:transition-none"
                 data-distance={distance}
                 tabIndex={index === centerIndex ? 0 : -1}
                 style={
@@ -163,12 +184,17 @@ export function ProjectShowcase({
         </div>
         <button
           type="button"
-          className="project-sector-arrow"
+          className="grid h-11 w-11 flex-[0_0_44px] place-items-center p-2.5 text-link"
           aria-label="Next project filter"
           aria-controls={id}
           onClick={() => select(centerIndex + 1)}
         >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="h-6 w-6"
+          >
             <path d="m10 5 7 7-7 7" stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </button>
@@ -177,13 +203,20 @@ export function ProjectShowcase({
         <p className="sr-only" role="status">
           {label}: {visible.length} displayed references
         </p>
-        <div className="project-result-stage">
+        <div className="relative overflow-clip">
           {outgoing && (
-            <div className="project-outgoing" aria-hidden="true" inert>
+            <div
+              className="pointer-events-none absolute inset-0 animate-projects-out motion-reduce:hidden"
+              aria-hidden="true"
+              inert
+            >
               {cards(outgoing)}
             </div>
           )}
-          <div className="project-incoming" key={valid}>
+          <div
+            className="animate-projects-in motion-reduce:animate-none"
+            key={valid}
+          >
             {cards(visible)}
           </div>
         </div>

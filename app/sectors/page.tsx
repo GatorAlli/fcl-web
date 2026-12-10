@@ -7,6 +7,8 @@ import { profileSectorIntro } from "@/lib/profile-content";
 import { sectors } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
 import { titleCase } from "@/lib/title-case";
+import { container } from "@/components/site/styles";
+import { cn } from "@/lib/utils";
 export const metadata = sitePageMetadata(
   "/sectors",
   pageCopy.sectors.title,
@@ -23,18 +25,24 @@ export default function Sectors() {
         imageHref="/sectors/commercial"
         text={profileSectorIntro}
       />
-      <div className="sector-index fcl-container fcl-section">
+      <div
+        className={cn(
+          container,
+          "grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-12 py-16 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-8 max-desktop:py-10",
+        )}
+      >
         {sectors.map((s) => (
           <Link
             href={`/sectors/${s.slug}`}
-            className="sector-tile"
+            className="block text-ink hover:text-surface"
             key={s.slug}
           >
             <Photo
               name={s.image}
               alt={`${s.title} illustration from the Company Profile`}
+              className="mb-6"
             />
-            <h2>
+            <h2 className="mb-4 text-[32px]">
               <AnimatedCopy>{titleCase(s.title)}</AnimatedCopy>
             </h2>
           </Link>

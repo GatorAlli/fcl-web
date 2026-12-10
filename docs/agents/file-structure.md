@@ -40,6 +40,7 @@ fcl-web/
 │   └── workflows/cpanel-build.yml    # build and release each main revision for cPanel
 │
 ├── .claude/                         # Claude Code-specific config (see CLAUDE.md)
+│   ├── launch.json                  # dev-server preview config for the Claude desktop app
 │   ├── settings.json                # project settings: PostToolUse format-on-save hook
 │   ├── hooks/
 │   │   └── format.mjs               # PostToolUse hook: Prettier-formats the edited/written file
@@ -63,7 +64,7 @@ fcl-web/
 ├── app/                              # Next.js App Router routes
 │   ├── layout.tsx                    # root layout: fonts, <StudioShell>, metadata
 │   ├── page.tsx                       # home page
-│   ├── globals.css                    # Tailwind v4 entry + brand theme tokens + base styles
+│   ├── globals.css                    # Tailwind v4 import + @theme tokens + element defaults only
 │   ├── not-found.tsx                  # 404 page
 │   ├── favicon.ico                    # browser-tab icon: company logo on white (16/32/48px)
 │   ├── apple-icon.png                 # 180px home-screen / touch icon: company logo on white
@@ -103,16 +104,18 @@ fcl-web/
 │   │   └── button.tsx                  # shadcn/ui Button primitive
 │   └── site/                           # site-specific composed components
 │       ├── analytics-consent.tsx       # analytics consent notice, saved choice, footer policy links
-│       ├── analytics-consent.module.css # styles for the consent notice and footer links
 │       ├── animated-copy.tsx           # animated text/copy reveal
 │       ├── brand-select.tsx            # brand/manufacturer selector UI
+│       ├── brochure-products.tsx       # solution product range from the company profile
 │       ├── company-data-sheet.tsx      # company data-sheet display block
 │       ├── company-logo.tsx            # Felix Controls logo component
 │       ├── company.tsx                 # company profile section component
+│       ├── contact-form.tsx            # guided multi-step contact form: state, step navigation, focus, submission
+│       ├── contact-form-confirmation.tsx # post-submit confirmation (received, or email draft ready)
+│       ├── contact-form-fields.tsx     # form primitives: radio choice cards, text inputs, textarea, field errors
 │       ├── count-up-number.tsx         # animated number counter
 │       ├── direction-icon.tsx          # directional icon helper
 │       ├── display-text.tsx            # large display typography component
-│       ├── enquiry-form.tsx            # contact/enquiry form (local validation, no backend)
 │       ├── hero.tsx                     # page hero section
 │       ├── home-expertise.tsx          # home page "expertise/solutions" section
 │       ├── home-sectors.tsx            # home page sectors section
@@ -123,8 +126,7 @@ fcl-web/
 │       ├── page-parts.tsx              # shared page section building blocks
 │       ├── partner-strip.tsx           # partner logo strip
 │       ├── policy-page.tsx             # Privacy/Terms layout: page tabs, contents, text, summary card
-│       ├── policy-page.module.css      # styles for the policy page layout
-│       ├── product-gallery.tsx         # product image gallery
+│       ├── product-gallery.tsx         # manufacturer photograph for a solution page
 │       ├── profile-prose.tsx           # long-form company profile prose renderer
 │       ├── project-gallery.tsx         # project image gallery
 │       ├── project-showcase.tsx        # featured project showcase block
@@ -132,11 +134,15 @@ fcl-web/
 │       ├── route-loading.tsx           # route-transition loading indicator
 │       ├── site-analytics.tsx          # consented GA4 + Cloudflare loading and click events
 │       ├── studio-shell.tsx            # app shell (header/footer/nav wrapper)
+│       ├── styles.ts                   # shared Tailwind class strings (container, buttonVariants, links, profile type)
 │       └── text-entrances.tsx          # text entrance animation wrapper
 │
 ├── lib/
+│   ├── brochure-products.ts            # solution → company-profile product images
 │   ├── business-details.ts             # address, phones, hours and Facebook link (page + JSON-LD)
 │   ├── company-data.ts                 # structured company data (offices, contacts, etc.)
+│   ├── contact-flow.ts                 # contact form questions, per-reason paths, validation, submission payload
+│   ├── contact-submission.ts           # POST to NEXT_PUBLIC_CONTACT_ENDPOINT, or email-draft fallback
 │   ├── company-logos.json              # client/partner logo metadata
 │   ├── company-profile.ts              # company profile content model
 │   ├── leadership.ts                   # Managing Director + Director profile data and the Director's message
@@ -159,13 +165,15 @@ fcl-web/
 │   │   └── felix-company-profile.pdf   # downloadable company profile PDF
 │   └── assets/
 │       ├── director-mostafa-kamal-ahmed.webp # director portrait (About page)
+│       ├── managing-director-jubaer-hossain.webp # original 269×346 Managing Director portrait from his CV
+│       ├── managing-director-jubaer-hossain-restored.webp # 768×768 Managing Director portrait framed for the About page
 │       ├── felix-social-preview.jpg    # 1200×630 Open Graph / Twitter share image
 │       ├── *.ttf / *.txt               # self-hosted fonts (Archivo Black, Manrope, Poppins, Anybody) + OFL/license text
 │       ├── hero/                       # 3 hero background images
 │       ├── logos/                      # 76 files — client logos (`client-NN.{svg,png,jpg,webp}`) and partner logos (`partner-<name>.{svg,png,webp}`)
 │       ├── photography/                # 37 files — sector/solution/technology photography, plus `solution-media.json` + `sources.json` metadata
 │       ├── projects/                   # 16 files — one showcase photo per project, plus `sources.json` metadata
-│       └── brochure/                   # 157 files extracted from the company brochure: `client-01..64.webp` (client logo crops), `profile-page-01..20.webp` (full brochure pages), one-off sector/partner/project/product crops (e.g. `sector-healthcare.webp`, `partner-siemens.webp`, `project-beacon.webp`, `bms-dashboard.webp`, `fire-detection-fike.webp` — edited Fike page header for the /solutions card, and `fire-detection-fike-wide.webp` — wide supplied Fike artwork for the fire detection page hero), plus `manifest.json`
+│       └── brochure/                   # 158 files, mostly extracted from the company brochure: `client-01..64.webp` (client logo crops), `profile-page-01..20.webp` (full brochure pages), one-off sector/partner/project/product crops (e.g. `sector-healthcare.webp`, `partner-siemens.webp`, `project-beacon.webp`, `bms-dashboard.webp`, `fire-detection-inspection.webp` — owner-supplied photo for the /solutions card, `fire-detection-fike-wide.webp` — wide supplied Fike artwork for the fire detection page hero), plus `manifest.json`
 │
 ├── references/                         # research/handoff material — not imported by app code, dev reference only
 │   ├── Company Profile_Felix.pdf       # source company profile PDF

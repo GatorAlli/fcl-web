@@ -4,6 +4,8 @@ import { sitePageMetadata } from "@/lib/site-metadata";
 import { pageCopy } from "@/lib/seo-copy";
 import Link from "next/link";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
+import { buttonVariants, container, textLink } from "@/components/site/styles";
+import { cn } from "@/lib/utils";
 export const metadata = sitePageMetadata(
   "/careers",
   pageCopy.careers.title,
@@ -17,11 +19,14 @@ export default function Careers() {
         label="CAREERS AT FELIX"
         title="Careers at Felix."
         text="Work across building systems, industrial automation and engineering services."
-        image="engineering-team"
-        imageHref="/services"
         tone="charcoal"
       />
-      <section className="careers-layout fcl-container fcl-section">
+      <section
+        className={cn(
+          container,
+          "grid grid-cols-[minmax(0,_0.8fr)_minmax(0,_1.2fr)] gap-12 py-12 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6 max-desktop:py-10",
+        )}
+      >
         <div>
           <Photo
             name="engineering-design"
@@ -41,10 +46,10 @@ export default function Careers() {
               delivery.
             </AnimatedCopy>
           </p>
-          <Link href="/services" className="fcl-link">
+          <Link href="/services" className={textLink}>
             Explore How We Work
           </Link>
-          <div className="career-enquiry">
+          <div>
             <h3>
               <AnimatedCopy>Interested in Working With Us?</AnimatedCopy>
             </h3>
@@ -55,7 +60,7 @@ export default function Careers() {
               </AnimatedCopy>
             </p>
             <a
-              className="fcl-button"
+              className={buttonVariants()}
               href="mailto:info@felixbd.com?subject=Career%20enquiry"
             >
               Ask About Opportunities

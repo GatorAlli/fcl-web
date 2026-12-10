@@ -12,6 +12,13 @@ import { sectorCopy } from "@/lib/seo-copy";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { RelatedLinks } from "@/components/site/related-links";
+import {
+  container,
+  profileArticle,
+  profileText,
+  textLink,
+} from "@/components/site/styles";
+import { cn } from "@/lib/utils";
 import { sectorProjects } from "@/lib/related-links";
 import {
   Breadcrumbs,
@@ -40,7 +47,7 @@ export default async function SectorPage({
     s.solutions.includes(page.solution),
   );
   return (
-    <PageCanvas id="main" className="sector-article profile-article">
+    <PageCanvas id="main" className={profileArticle}>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Sectors", path: "/sectors" },
@@ -53,7 +60,7 @@ export default async function SectorPage({
         text={s.text}
         image={s.image}
         imageHref={`/solutions/${s.solutions[0]}`}
-
+        leadClassName={profileText}
         navigation={
           <Breadcrumbs
             items={[{ label: "Sectors", href: "/sectors" }, { label: s.title }]}
@@ -61,7 +68,7 @@ export default async function SectorPage({
         }
       />
       <section
-        className="fcl-container profile-content-section"
+        className={cn(container, "py-8 max-phone:py-6")}
         aria-label="Our approach"
       >
         <ProfileProse
@@ -71,24 +78,22 @@ export default async function SectorPage({
           bullets={profileSectorFocus}
         />
       </section>
-      <section className="fcl-container fcl-section">
-        <div className="fcl-section-top">
-          <h2>
-            <AnimatedCopy>Relevant Solutions</AnimatedCopy>
-          </h2>
-        </div>
+      <section className={cn(container, "py-16 max-desktop:py-10")}>
+        <h2>
+          <AnimatedCopy>Relevant Solutions</AnimatedCopy>
+        </h2>
         <SolutionLinks
           items={solutions.filter((solution) =>
             s.solutions.includes(solution.slug),
           )}
         />
         {brands.length > 0 && (
-          <div className="manufacturer-links">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             {brands.map((page) => (
               <Link
                 key={page.slug}
                 href={`/partners/${page.slug}`}
-                className="fcl-link"
+                className={textLink}
               >
                 {page.title}
               </Link>
@@ -96,7 +101,7 @@ export default async function SectorPage({
           </div>
         )}
       </section>
-      <div className="fcl-container">
+      <div className={container}>
         <RelatedLinks
           title="Reference projects"
           items={sectorProjects(slug).map((item) => ({

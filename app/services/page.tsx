@@ -7,6 +7,13 @@ import { profileResources } from "@/lib/profile-content";
 import { serviceStages } from "@/lib/company-profile";
 import { Breadcrumbs, PageIntro, Photo } from "@/components/site/page-parts";
 import { titleCase } from "@/lib/title-case";
+import {
+  container,
+  profileArticle,
+  profileText,
+  textLink,
+} from "@/components/site/styles";
+import { cn } from "@/lib/utils";
 export const metadata = sitePageMetadata(
   "/services",
   pageCopy.services.title,
@@ -14,7 +21,7 @@ export const metadata = sitePageMetadata(
 );
 export default function Services() {
   return (
-    <PageCanvas id="main" className="profile-article">
+    <PageCanvas id="main" className={profileArticle}>
       <Breadcrumbs items={[{ label: "Services" }]} />
       <PageIntro
         label="ENGINEERING, IMPLEMENTATION & SUPPORT"
@@ -24,18 +31,21 @@ export default function Services() {
 
         tone="charcoal"
       />
-      <div className="fcl-container service-process">
+      <div className={container}>
         {serviceStages.map((stage, i) => (
-          <section key={stage.title} className="process-stage">
+          <section
+            key={stage.title}
+            className="grid grid-cols-[repeat(2,_minmax(0,_1fr))] gap-8 border-t border-rule py-8 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6"
+          >
             <div>
               <h2>
                 <AnimatedCopy>{titleCase(stage.title)}</AnimatedCopy>
               </h2>
-              <p>
+              <p className={profileText}>
                 <AnimatedCopy>{stage.text}</AnimatedCopy>
               </p>
               {i === 0 && (
-                <Link className="fcl-link" href="/solutions">
+                <Link className={textLink} href="/solutions">
                   Explore Our Technical Expertise
                 </Link>
               )}
@@ -56,16 +66,21 @@ export default function Services() {
           </section>
         ))}
       </div>
-      <section className="detail-capability-band">
-        <div className="fcl-container fcl-section detail-explanation">
+      <section>
+        <div
+          className={cn(
+            container,
+            "grid grid-cols-[minmax(180px,_0.7fr)_minmax(0,_2fr)] gap-10 border-t border-rule py-8 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6 max-desktop:py-10",
+          )}
+        >
           <div>
             <h2>
               <AnimatedCopy>Resources & Capabilities</AnimatedCopy>
             </h2>
           </div>
-          <ul className="capability-list">
+          <ul className="m-0 list-none p-0">
             {profileResources.map((item) => (
-              <li key={item}>
+              <li key={item} className="border-b border-rule py-3">
                 <AnimatedCopy>{item}</AnimatedCopy>
               </li>
             ))}

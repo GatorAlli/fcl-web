@@ -7,11 +7,17 @@ import { projectPhotography } from "@/lib/project-photography";
 import { asset, photoAlt, type Solution } from "@/lib/company-profile";
 import { DisplayText } from "./display-text";
 import { titleCase } from "@/lib/title-case";
+import { cn } from "@/lib/utils";
+import { container, sectionAction } from "./styles";
 export function EditorialSection({
   title,
   headingId,
   id,
-  className = "",
+  className,
+  headingClassName,
+  titleClassName,
+  actionClassName,
+  bodyClassName,
   action,
   children,
 }: {
@@ -19,47 +25,76 @@ export function EditorialSection({
   headingId: string;
   id?: string;
   className?: string;
+  headingClassName?: string;
+  titleClassName?: string;
+  actionClassName?: string;
+  bodyClassName?: string;
   action?: { href: string; label: string };
   children: ReactNode;
 }) {
+  // Only rendered on the home page, so the defaults carry the home-page scale.
+  const titleClass = cn(
+    "text-[clamp(42px,6vw,96px)] tracking-[-0.045em] max-phone:text-[40px]",
+    titleClassName,
+    // Last, because cn drops line-height when a later class sets font-size.
+    "leading-[1.08]",
+  );
   return (
     <section
       id={id}
-      className={`fcl-container fcl-section editorial-module ${className}`}
+      className={cn(
+        container,
+        "py-14 max-desktop:py-12 max-phone:py-10",
+        className,
+      )}
       aria-labelledby={headingId}
     >
       {action ? (
-        <header className="module-heading">
-          <h2 className="module-title" id={headingId}>
+        <header
+          className={cn(
+            "mb-7 flex items-center justify-between gap-8 max-desktop:block",
+            headingClassName,
+          )}
+        >
+          <h2 className={cn(titleClass, "m-0")} id={headingId}>
             <DisplayText text={title} />
           </h2>
           <Link
             href={action.href}
-            className="section-action"
+            className={cn(sectionAction, "max-desktop:mt-4", actionClassName)}
             aria-label={`${action.label}: ${title}`}
           >
             {action.label}
           </Link>
         </header>
       ) : (
-        <h2 className="module-title" id={headingId}>
+        <h2 className={titleClass} id={headingId}>
           <DisplayText text={title} />
         </h2>
       )}
-      <div className="module-body">{children}</div>
+      <div
+        className={cn(
+          "min-w-0 [&>p]:mb-8 [&>p]:max-w-[60ch] [&>p]:text-[clamp(20px,1.8vw,26px)]",
+          bodyClassName,
+        )}
+      >
+        {children}
+      </div>
     </section>
   );
 }
 export function Photo({
   name,
   alt,
-  className = "",
+  className,
+  imgClassName,
   priority = false,
   href,
 }: {
   name: string;
   alt: string;
   className?: string;
+  imgClassName?: string;
   priority?: boolean;
   href?: string;
 }) {
@@ -68,10 +103,11 @@ export function Photo({
   const contextual = asset(name).includes("/photography/");
   if (!contextual && !original && !official) return null;
   const props = {
-    className:
-      "fcl-photo " +
-      (contextual ? "context-photo " : "documentary-photo ") +
+    className: cn(
+      "relative block w-full",
+      contextual ? "aspect-[16/10] overflow-hidden" : "bg-surface",
       className,
+    ),
     style: contextual || official ? undefined : { maxWidth: original?.width },
     "data-source-page": official ? undefined : original?.pdfPage,
   };
@@ -83,6 +119,14 @@ export function Photo({
       height={official?.height ?? (contextual ? 1200 : original!.height)}
       unoptimized
       preload={priority}
+      className={cn(
+        "max-w-full",
+        contextual
+          ? "h-full w-full object-cover"
+          : "h-auto w-full object-contain",
+        name.includes("mrt-line-6") && "object-[left_center]",
+        imgClassName,
+      )}
     />
   );
   if (href) {
@@ -104,14 +148,19 @@ export function Photo({
 
 export function Breadcrumbs({
   items,
+  className,
 }: {
   items: { label: string; href?: string }[];
+  className?: string;
 }) {
   const parent = [...items].reverse().find((item) => item.href);
   if (!parent) return null;
   return (
-    <nav className="fcl-return-nav" aria-label="Section navigation">
-      <Link href={parent.href!}>
+    <nav className={cn("mb-5", className)} aria-label="Section navigation">
+      <Link
+        href={parent.href!}
+        className="inline-flex min-h-11 items-center gap-3"
+      >
         <svg
           width="14"
           height="14"
@@ -139,6 +188,7 @@ export function PageIntro({
   tone = "paper",
   imageHref = "/solutions",
   navigation,
+  leadClassName,
 }: {
   label: string;
   title: string;
@@ -147,19 +197,24 @@ export function PageIntro({
   tone?: "paper" | "charcoal";
   imageHref?: string;
   navigation?: ReactNode;
+  leadClassName?: string;
 }) {
   return (
-    <div className={`page-intro-band is-${tone}`}>
+    <div className="bg-panel py-12" data-tone={tone}>
       <header
-        className={`fcl-page-intro fcl-container ${image ? "has-image" : ""}`}
+        className={cn(
+          container,
+          image &&
+            "grid grid-cols-2 items-start gap-12 max-desktop:grid-cols-1 max-desktop:gap-6",
+        )}
       >
-        <div className="fcl-intro-copy">
+        <div>
           {navigation}
           <h1>
             <DisplayText text={title.replace(/\.+$/, "")} />
           </h1>
           {text && (
-            <p className="fcl-intro-lead">
+            <p className={cn("m-0 max-w-[65ch] text-[21px]", leadClassName)}>
               <AnimatedCopy>{text}</AnimatedCopy>
             </p>
           )}
@@ -178,20 +233,22 @@ export function PageIntro({
 }
 export function SolutionLinks({ items }: { items: Solution[] }) {
   return (
-    <div
-      className={`solution-link-gallery ${items.length === 1 ? "is-single" : ""}`}
-    >
+    <div>
       {items.map((s) => (
-        <Link key={s.slug} href={`/solutions/${s.slug}`}>
+        <Link
+          key={s.slug}
+          href={`/solutions/${s.slug}`}
+          className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10 border-t border-rule py-8 text-ink hover:text-surface max-desktop:grid-cols-1 max-desktop:gap-6"
+        >
           <Photo name={s.image} alt={s.short} />
           <div>
             <small>
               <AnimatedCopy>{s.partner}</AnimatedCopy>
             </small>
-            <h3>
+            <h3 className="text-[30px]">
               <AnimatedCopy>{titleCase(s.short)}</AnimatedCopy>
             </h3>
-            <p>
+            <p className="max-w-[65ch]">
               <AnimatedCopy>{s.description}</AnimatedCopy>
             </p>
           </div>
