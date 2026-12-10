@@ -14,13 +14,13 @@ export function Company() {
     >
       <h2
         id="about-heading"
-        className="font-impact text-[clamp(42px,6vw,96px)] leading-[1.08] font-normal text-link max-phone:text-[40px]"
+        className="font-impact text-[clamp(42px,6vw,96px)] leading-[1.08] font-normal text-link max-phone:text-[40px] phone:text-[clamp(35.7px,5.1vw,81.6px)]"
       >
         <DisplayText text="About Felix" />
       </h2>
       <div className="grid grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-start gap-12 max-desktop:grid-cols-[minmax(0,1fr)] max-desktop:gap-8">
         <div>
-          <p className="text-[clamp(18px,1.5vw,22px)] leading-[1.6]">
+          <p className="text-[clamp(18px,1.5vw,22px)] leading-[1.6] phone:text-[14px]">
             <AnimatedCopy>{foundingStatement}</AnimatedCopy>
           </p>
           <Link

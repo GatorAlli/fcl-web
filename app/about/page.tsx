@@ -26,8 +26,8 @@ export const metadata = sitePageMetadata(
 const dataRow =
   "grid grid-cols-[minmax(180px,_0.6fr)_minmax(0,_2fr)] items-start gap-12 border-t border-rule py-10 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6 max-narrow:py-8";
 const dataTitle =
-  "m-0 max-w-[12ch] font-display font-bold tracking-[-0.025em] text-ink !text-[clamp(24px,2.2vw,34px)] !leading-[1.2]";
-const dataText = "m-0 text-[18px] leading-[1.75] text-ink";
+  "m-0 max-w-[12ch] font-display font-bold tracking-[-0.025em] text-ink !text-[clamp(24px,2.2vw,34px)] phone:!text-[clamp(20.4px,1.87vw,28.9px)] !leading-[1.2]";
+const dataText = "m-0 text-[18px] phone:text-[14px] leading-[1.75] text-ink";
 
 export default function About() {
   return (
@@ -53,7 +53,7 @@ export default function About() {
           </p>
           <h1
             id="who-we-are"
-            className="m-0 !mb-0 !pb-0 font-display !text-[clamp(30px,3.2vw,48px)] !leading-[1.12] tracking-[-0.04em] text-ink max-phone:!text-[clamp(26px,7.4vw,30px)]"
+            className="m-0 !mb-0 !pb-0 font-display !text-[clamp(30px,3.2vw,48px)] !leading-[1.12] tracking-[-0.04em] text-ink max-phone:!text-[clamp(26px,7.4vw,30px)] phone:!text-[clamp(25.5px,2.72vw,40.8px)]"
           >
             <DisplayText text="About Felix Controls" />
           </h1>
@@ -84,7 +84,7 @@ export default function About() {
           {companyResources.map((fact) => (
             <li
               key={fact}
-              className="border-b border-rule py-4 text-[20px] text-ink first:pt-0 last:border-b-0"
+              className="border-b border-rule py-4 text-[20px] text-ink first:pt-0 last:border-b-0 phone:text-[14px]"
             >
               <AnimatedCopy>{fact}</AnimatedCopy>
             </li>
@@ -103,7 +103,7 @@ export default function About() {
               </h3>
               <ProfileProse
                 paragraphs={[reason.text]}
-                className="max-w-none [&_p]:m-0 [&_p]:max-w-none [&_p]:text-[18px] [&_p]:leading-[1.75]"
+                className="max-w-none [&_p]:m-0 [&_p]:max-w-none [&_p]:text-[18px] [&_p]:leading-[1.75] phone:[&_p]:text-[14px]"
               />
             </div>
           ))}

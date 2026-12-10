@@ -82,7 +82,7 @@ export function PolicyPage({
             ))}
           </ul>
         </nav>
-        <article className="max-w-none text-[18px] leading-[1.75] max-phone:text-[16px] [&_p:last-child]:mb-0 [&>section+section]:mt-8 [&>section+section]:border-t [&>section+section]:border-rule [&>section+section]:pt-8">
+        <article className="max-w-none text-[18px] leading-[1.75] max-phone:text-[16px] phone:text-[14px] [&_p:last-child]:mb-0 [&>section+section]:mt-8 [&>section+section]:border-t [&>section+section]:border-rule [&>section+section]:pt-8">
           {sections.map((section) => (
             <section
               key={section.id}

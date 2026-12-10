@@ -68,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${manrope.variable} ${poppins.variable} ${archivo.variable} ${plexMono.variable} ${publicSans.variable}`}
     >
-      <body className="m-0 bg-paper font-reading text-[18px] leading-[1.65] font-normal text-ink selection:bg-brand selection:text-surface max-narrow:text-[17px]">
+      <body className="m-0 bg-paper font-reading text-[18px] leading-[1.65] font-normal text-ink selection:bg-brand selection:text-surface max-narrow:text-[17px] phone:text-[14px]">
         <JsonLd data={siteJsonLd} />
         <AnalyticsConsentProvider>
           <StudioShell>{children}</StudioShell>

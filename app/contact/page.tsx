@@ -15,7 +15,7 @@ export const metadata = sitePageMetadata(
 const officeRow =
   "grid grid-cols-[120px_minmax(0,1fr)] items-baseline gap-6 max-desktop:grid-cols-[128px_minmax(0,1fr)] max-phone:grid-cols-[minmax(0,1fr)] max-phone:gap-2";
 const formHeading =
-  "mb-5 font-impact font-normal text-[clamp(36px,3.5vw,50px)] leading-[1.05] tracking-[-0.035em] max-desktop:text-[44px] max-phone:text-[36px] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic]";
+  "mb-5 font-impact font-normal text-[clamp(36px,3.5vw,50px)] phone:text-[clamp(30.6px,2.975vw,42.5px)] leading-[1.05] tracking-[-0.035em] max-desktop:text-[44px] phone:max-desktop:text-[37.4px] max-phone:text-[36px] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic]";
 const phoneLink = "inline-flex min-h-11 items-center text-ink hover:text-link";
 
 export default function Contact() {
@@ -29,13 +29,13 @@ export default function Contact() {
           <header>
             <h1
               id="contact-heading"
-              className="font-impact text-[clamp(56px,5.6vw,80px)] leading-[1.05] font-normal tracking-[-0.045em] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-desktop:text-[clamp(48px,8vw,72px)] max-phone:text-[clamp(40px,10.8vw,56px)]"
+              className="font-impact text-[clamp(56px,5.6vw,80px)] leading-[1.05] font-normal tracking-[-0.045em] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-desktop:text-[clamp(48px,8vw,72px)] max-phone:text-[clamp(40px,10.8vw,56px)] phone:text-[clamp(47.6px,4.76vw,68px)] phone:max-desktop:text-[clamp(40.8px,6.8vw,61.2px)]"
             >
               <DisplayText text="Let's talk" />
               <br />
               <DisplayText text="engineering" />
             </h1>
-            <p className="m-0 max-w-[35ch] text-[clamp(19px,1.75vw,22px)] leading-[1.6] max-desktop:max-w-[50ch] max-phone:text-[19px]">
+            <p className="m-0 max-w-[35ch] text-[clamp(19px,1.75vw,22px)] leading-[1.6] max-desktop:max-w-[50ch] max-phone:text-[19px] phone:text-[14px]">
               <AnimatedCopy>
                 Tell us about your building, your systems and what needs to work
                 better.
@@ -143,7 +143,7 @@ export default function Contact() {
             fallback={
               <div role="status">
                 <h2 className={formHeading}>How can we help?</h2>
-                <p className="m-0 max-w-[52ch] text-[16px] leading-6">
+                <p className="m-0 max-w-[52ch] text-[16px] leading-6 phone:text-[14px]">
                   Loading the contact form…
                 </p>
               </div>

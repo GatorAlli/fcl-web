@@ -73,7 +73,7 @@ export default async function SolutionPage({
           { name: solution.short, path: `/solutions/${slug}` },
         ])}
       />
-      <header
+      <div
         className={cn(container, "max-w-[1480px] pt-8 pb-12 max-phone:pb-8")}
       >
         <div className="mb-6 flex items-start justify-between gap-8 max-desktop:flex-wrap max-desktop:gap-4">
@@ -98,83 +98,85 @@ export default async function SolutionPage({
             ))}
           </div>
         </div>
-        <div className="grid grid-cols-[minmax(0,_1fr)_minmax(0,_1fr)] items-center gap-[clamp(32px,5vw,80px)] max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-8">
-          <div className="min-w-0">
-            {group && <p className="m-0 mb-4 text-link">{group}</p>}
-            <h1 className="mb-6">
-              <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
-            </h1>
-            <p className="m-0 max-w-[52ch] text-[clamp(18px,1.6vw,21px)] leading-[1.6] text-muted">
-              <AnimatedCopy>{solutionCopy[slug].lead}</AnimatedCopy>
-            </p>
-          </div>
-          <Photo
-            name={solution.heroImage ?? solution.image}
-            alt={`${solution.short} — learn more from ${primary.name}`}
-            href={primary.href}
-            priority
-            className="aspect-[3/2] bg-transparent"
-          />
-        </div>
-      </header>
-      <section
-        className={cn(
-          container,
-          "grid max-w-[1480px] grid-cols-[minmax(0,_1.1fr)_minmax(0,_0.9fr)] items-start gap-[clamp(32px,4vw,64px)] py-12 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-8 max-phone:py-8",
-        )}
-        aria-label={copy.title}
-      >
-        <div className="min-w-0">
-          <ProfileProse
-            paragraphs={copy.paragraphs}
-            bullets={copy.bullets}
-            className="!text-[clamp(17px,1.4vw,19px)] !leading-[1.7]"
-          />
-          {copy.sections?.map((section) => (
-            <section key={section.heading} className="mt-10 max-phone:mt-8">
-              <h2 className="mb-4 max-w-[36ch] text-[clamp(22px,2vw,28px)] max-phone:text-[22px]">
-                <AnimatedCopy>{section.heading}</AnimatedCopy>
-              </h2>
+        {/* Two independent columns, so the body copy follows the lead instead of
+            waiting for the hero photo to end. Stacked, the wrappers dissolve and
+            the order is intro, hero, body, figure. */}
+        <div className="grid grid-cols-[minmax(0,_1.1fr)_minmax(0,_0.9fr)] items-start gap-[clamp(32px,4vw,64px)] max-desktop:flex max-desktop:flex-col max-desktop:items-stretch max-desktop:gap-8">
+          <div className="min-w-0 max-desktop:contents">
+            <header className="max-desktop:order-1">
+              {group && <p className="m-0 mb-4 text-link">{group}</p>}
+              <h1 className="mb-6">
+                <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
+              </h1>
+              <p className="m-0 max-w-[52ch] text-[clamp(18px,1.6vw,21px)] leading-[1.6] text-muted phone:text-[14px]">
+                <AnimatedCopy>{solutionCopy[slug].lead}</AnimatedCopy>
+              </p>
+            </header>
+            <section
+              className="mt-6 min-w-0 max-desktop:order-3 max-desktop:mt-0"
+              aria-label={copy.title}
+            >
               <ProfileProse
-                paragraphs={section.paragraphs}
-                bullets={section.bullets}
-                className="!text-[clamp(17px,1.4vw,19px)] !leading-[1.7] [&>ul+p]:mt-6"
+                paragraphs={copy.paragraphs}
+                bullets={copy.bullets}
+                className="!text-[clamp(17px,1.4vw,19px)] !leading-[1.7] phone:!text-[14px]"
               />
-            </section>
-          ))}
-          <ManufacturerLinks brands={brands} />
-          {partnerPages.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-x-6">
-              {partnerPages.map((page) => (
-                <Link
-                  key={page.slug}
-                  href={`/partners/${page.slug}`}
-                  className={textLink}
-                >
-                  {page.title}
-                </Link>
+              {copy.sections?.map((section) => (
+                <section key={section.heading} className="mt-10 max-phone:mt-8">
+                  <h2 className="mb-4 max-w-[36ch] text-[clamp(22px,2vw,28px)] max-phone:text-[22px]">
+                    <AnimatedCopy>{section.heading}</AnimatedCopy>
+                  </h2>
+                  <ProfileProse
+                    paragraphs={section.paragraphs}
+                    bullets={section.bullets}
+                    className="!text-[clamp(17px,1.4vw,19px)] !leading-[1.7] phone:!text-[14px] [&>ul+p]:mt-6"
+                  />
+                </section>
               ))}
-            </div>
-          )}
-        </div>
-        {context && contextImage && (
-          <figure className="m-0 min-w-0">
+              <ManufacturerLinks brands={brands} />
+              {partnerPages.length > 0 && (
+                <div className="mt-4 flex flex-wrap items-center gap-x-6">
+                  {partnerPages.map((page) => (
+                    <Link
+                      key={page.slug}
+                      href={`/partners/${page.slug}`}
+                      className={textLink}
+                    >
+                      {page.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
+          <div className="flex min-w-0 flex-col gap-8 max-desktop:contents">
             <Photo
-              name={contextImage}
-              alt={
-                slug === "security"
-                  ? "An access-controlled office entrance, shown as an illustrative application"
-                  : context.caption
-              }
-              className="aspect-auto h-auto min-h-0 w-full overflow-visible bg-transparent"
-              imgClassName="h-auto object-contain"
+              name={solution.heroImage ?? solution.image}
+              alt={`${solution.short} — learn more from ${primary.name}`}
+              href={primary.href}
+              priority
+              className="aspect-[3/2] bg-transparent max-desktop:order-2"
             />
-            <figcaption className="pt-3 text-[15px] leading-[1.5] text-muted">
-              {photoAlt(contextImage) ?? context.caption}
-            </figcaption>
-          </figure>
-        )}
-      </section>
+            {context && contextImage && (
+              <figure className="m-0 min-w-0 max-desktop:order-4">
+                <Photo
+                  name={contextImage}
+                  alt={
+                    slug === "security"
+                      ? "An access-controlled office entrance, shown as an illustrative application"
+                      : context.caption
+                  }
+                  className="aspect-auto h-auto min-h-0 w-full overflow-visible bg-transparent"
+                  imgClassName="h-auto object-contain desktop:max-h-[470px]"
+                />
+                <figcaption className="pt-3 text-[15px] leading-[1.5] text-muted">
+                  {photoAlt(contextImage) ?? context.caption}
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        </div>
+      </div>
       <BrochureProducts
         slug={slug}
         className={cn(container, "max-w-[1480px] py-12 max-phone:py-8")}

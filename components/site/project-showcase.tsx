@@ -101,7 +101,7 @@ export function ProjectShowcase({
                       {project.title}
                     </span>
                   </Heading>
-                  <p className="m-0 text-[16px] text-muted transition-colors duration-300 group-hover/card:text-link group-focus-visible/card:text-link motion-reduce:transition-none">
+                  <p className="m-0 text-[16px] text-muted transition-colors duration-300 group-hover/card:text-link group-focus-visible/card:text-link motion-reduce:transition-none phone:text-[14px]">
                     {project.description}
                   </p>
                 </div>

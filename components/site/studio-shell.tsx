@@ -739,7 +739,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 <div>
                   <h2
                     id="home-contact-heading"
-                    className="max-w-[18ch] text-[clamp(42px,5.5vw,88px)]"
+                    className="max-w-[18ch] text-[clamp(42px,5.5vw,88px)] phone:text-[clamp(35.7px,4.675vw,74.8px)]"
                   >
                     <AnimatedCopy>Talk to Our Engineers</AnimatedCopy>
                   </h2>

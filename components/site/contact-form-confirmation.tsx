@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { buttonVariants, textLink } from "./styles";
 
 const headingClass =
-  "mb-5 font-impact text-[clamp(30px,3vw,42px)] leading-[1.1] font-normal tracking-[-0.035em] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-phone:text-[28px]";
+  "mb-5 font-impact text-[clamp(30px,3vw,42px)] phone:text-[clamp(25.5px,2.55vw,35.7px)] leading-[1.1] font-normal tracking-[-0.035em] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-phone:text-[28px]";
 const actionButton = "px-6 py-[11px] font-contact-ui text-[16px] leading-6";
 const quietAction = cn(textLink, "font-normal hover:text-ink");
 
@@ -59,13 +59,13 @@ export function ContactFormConfirmation({
           {first ? `Almost there, ${first}.` : "Almost there."} Your email draft
           is ready.
         </h2>
-        <p className="mb-3 max-w-[52ch] text-[16px] leading-6">
+        <p className="mb-3 max-w-[52ch] text-[16px] leading-6 phone:text-[14px]">
           We have <strong>not</strong> received your request yet. Press Send in
           your email app to deliver it to {businessDetails.email}.
           {!draft.bodyIncluded &&
             " Your request is too long to fit in a draft, so copy it below and paste it into the email."}
         </p>
-        <p className="mb-6 max-w-[52ch] text-[16px] leading-6 text-muted">
+        <p className="mb-6 max-w-[52ch] text-[16px] leading-6 text-muted phone:text-[14px]">
           No email app opened? Copy your request and email it to{" "}
           {businessDetails.email} from any mail service.
         </p>
@@ -104,14 +104,14 @@ export function ContactFormConfirmation({
         {first ? `Thank you, ${first}.` : "Thank you."} We have received your
         request.
       </h2>
-      <p className="mb-8 max-w-[52ch] text-[16px] leading-6">
+      <p className="mb-8 max-w-[52ch] text-[16px] leading-6 phone:text-[14px]">
         A copy of your answers is with our team. We will reply to{" "}
         <strong className="[overflow-wrap:anywhere]">{email}</strong>.
       </p>
       <h3 className="mb-3 font-data text-[14px] leading-6 font-normal text-muted">
         What happens next
       </h3>
-      <ol className="mb-8 grid max-w-[52ch] list-decimal gap-3 pl-5 text-[16px] leading-6 marker:font-data marker:text-link">
+      <ol className="mb-8 grid max-w-[52ch] list-decimal gap-3 pl-5 text-[16px] leading-6 marker:font-data marker:text-link phone:text-[14px]">
         <li>Our team reads your request.</li>
         <li>
           We reply by email. Our office hours are {businessDetails.hoursText}.

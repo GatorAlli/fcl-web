@@ -48,7 +48,7 @@ export function ProfileProse({
   return (
     <div
       className={cn(
-        "max-w-[72ch] text-[18px] leading-[1.75] max-phone:text-[16px]",
+        "max-w-[72ch] text-[18px] leading-[1.75] max-phone:text-[16px] phone:text-[14px]",
         className,
       )}
     >

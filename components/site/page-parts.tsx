@@ -34,7 +34,7 @@ export function EditorialSection({
 }) {
   // Only rendered on the home page, so the defaults carry the home-page scale.
   const titleClass = cn(
-    "text-[clamp(42px,6vw,96px)] tracking-[-0.045em] max-phone:text-[40px]",
+    "text-[clamp(42px,6vw,96px)] tracking-[-0.045em] max-phone:text-[40px] phone:text-[clamp(35.7px,5.1vw,81.6px)]",
     titleClassName,
     // Last, because cn drops line-height when a later class sets font-size.
     "leading-[1.08]",
@@ -74,7 +74,7 @@ export function EditorialSection({
       )}
       <div
         className={cn(
-          "min-w-0 [&>p]:mb-8 [&>p]:max-w-[60ch] [&>p]:text-[clamp(20px,1.8vw,26px)]",
+          "min-w-0 [&>p]:mb-8 [&>p]:max-w-[60ch] [&>p]:text-[clamp(20px,1.8vw,26px)] phone:[&>p]:text-[14px]",
           bodyClassName,
         )}
       >
@@ -214,7 +214,12 @@ export function PageIntro({
             <DisplayText text={title.replace(/\.+$/, "")} />
           </h1>
           {text && (
-            <p className={cn("m-0 max-w-[65ch] text-[21px]", leadClassName)}>
+            <p
+              className={cn(
+                "m-0 max-w-[65ch] text-[21px] phone:text-[14px]",
+                leadClassName,
+              )}
+            >
               <AnimatedCopy>{text}</AnimatedCopy>
             </p>
           )}

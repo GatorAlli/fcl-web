@@ -71,7 +71,7 @@ export function HomeSectors() {
       title="Sectors"
       headingId="markets-heading"
       className="bg-surface py-10 text-paper max-desktop:py-10 max-phone:py-7"
-      titleClassName="font-impact font-normal text-brand text-[clamp(48px,6.7vw,108px)] tracking-[-0.045em] max-phone:text-[46px]"
+      titleClassName="font-impact font-normal text-brand text-[clamp(48px,6.7vw,108px)] phone:text-[clamp(40.8px,5.695vw,91.8px)] tracking-[-0.045em] max-phone:text-[46px]"
       actionClassName="text-brand"
       action={{ href: "/sectors", label: "All sectors" }}
     >

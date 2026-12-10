@@ -89,7 +89,10 @@ export function Hero() {
         <p className="m-0 max-w-[65ch] text-[20px] text-surface max-phone:text-[17px] max-phone:leading-[1.6]">
           Building management, automation, energy controls and safety systems.
         </p>
-        <Link className={cn(buttonVariants(), "mt-2")} href="/solutions">
+        <Link
+          className={cn(buttonVariants(), "mt-2 phone:text-[18px]")}
+          href="/solutions"
+        >
           Explore Solutions
         </Link>
       </div>

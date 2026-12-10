@@ -146,7 +146,7 @@ export function LeadershipProfile({
           {member.role}
         </p>
 
-        <div className="flex flex-col gap-4 text-sm leading-relaxed opacity-80 md:text-[15px]">
+        <div className="flex flex-col gap-4 text-sm leading-relaxed opacity-80">
           {member.intro.map((paragraph) => (
             <p key={paragraph} className="!mb-0 !max-w-none">
               {paragraph}
@@ -171,7 +171,7 @@ export function LeadershipProfile({
               inert={!open}
             >
               <div className="overflow-hidden">
-                <div className="flex flex-col gap-4 pt-4 text-sm leading-relaxed opacity-80 md:text-[15px]">
+                <div className="flex flex-col gap-4 pt-4 text-sm leading-relaxed opacity-80">
                   {more.paragraphs.map((paragraph, i) => (
                     <p key={paragraph} className="!mb-0 !max-w-none">
                       <Chars
