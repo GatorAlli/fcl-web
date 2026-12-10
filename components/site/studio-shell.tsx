@@ -870,9 +870,9 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 <span className={footerLabel}>Address</span>
                 <address className="not-italic">
                   <AnimatedCopy>
-                    113/B, Tejgaon Industrial Area
+                    Felix Controls Limited, 113/B Love Rd
                     <br />
-                    Dhaka 1208, Bangladesh
+                    Dhaka 1212, Bangladesh
                   </AnimatedCopy>
                 </address>
               </div>

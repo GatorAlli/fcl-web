@@ -1,10 +1,17 @@
-import { profileAbout, profilePurpose, profileResources } from "./profile-content";
+import {
+  profileAbout,
+  profilePurpose,
+  profileResources,
+} from "./profile-content";
 export const foundingStatement = profileAbout[1];
 export const companyData = [
   ["Company", "Felix Controls Limited"],
   ["Founded", "December 2010"],
   ["Incorporation", "Companies Act 1994, Certificate No. C88761/10"],
-  ["Head office", "113/B, Tejgaon Industrial Area, Dhaka-1208"],
+  [
+    "Head office",
+    "Felix Controls Limited, 113/B Love Rd, Dhaka 1212, Bangladesh",
+  ],
   ["Track record", "400+ projects, 100+ customers, 15+ years"],
   ["Scope", "Planning, design, installation, commissioning and maintenance"],
   [

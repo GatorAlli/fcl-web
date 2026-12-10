@@ -42,7 +42,7 @@ export const pageCopy = {
   contact: {
     title: "Contact Us",
     description:
-      "Call +880 1713080002, email info@felixbd.com or visit Felix Controls at 113/B Tejgaon Industrial Area, Dhaka. Tell us about your building systems.",
+      "Call +880 1713080002, email info@felixbd.com or visit Felix Controls at 113/B Love Rd, Dhaka 1212. Tell us about your building systems.",
   },
   careers: {
     title: "Engineering Careers in Dhaka",
