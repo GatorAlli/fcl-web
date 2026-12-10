@@ -16,9 +16,13 @@ export default function Solutions() {
   return (
     <PageCanvas id="main">
       <Breadcrumbs items={[{ label: "Solutions" }]} />
-      <PageIntro label="OUR EXPERTISE" title="Solutions & systems." />
+      <PageIntro
+        label="OUR EXPERTISE"
+        title="Solutions & systems."
+        className="pb-0"
+      />
       <div className={container}>
-        <ul className="my-[1em] grid list-none grid-cols-[repeat(12,_minmax(0,_1fr))] gap-4 p-0 pt-4 pb-12 max-[901px]:grid-cols-[repeat(3,_minmax(0,_1fr))] max-[561px]:grid-cols-[repeat(2,_minmax(0,_1fr))]">
+        <ul className="mb-[1em] grid list-none grid-cols-[repeat(12,_minmax(0,_1fr))] gap-4 p-0 pb-12 max-[901px]:grid-cols-[repeat(3,_minmax(0,_1fr))] max-[561px]:grid-cols-[repeat(2,_minmax(0,_1fr))]">
           {orderedSolutions.map((s) => (
             <li
               key={s.slug}

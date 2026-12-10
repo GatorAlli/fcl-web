@@ -189,6 +189,7 @@ export function PageIntro({
   imageHref = "/solutions",
   navigation,
   leadClassName,
+  className,
 }: {
   label: string;
   title: string;
@@ -198,9 +199,10 @@ export function PageIntro({
   imageHref?: string;
   navigation?: ReactNode;
   leadClassName?: string;
+  className?: string;
 }) {
   return (
-    <div className="bg-panel py-12" data-tone={tone}>
+    <div className={cn("bg-panel py-12", className)} data-tone={tone}>
       <header
         className={cn(
           container,
