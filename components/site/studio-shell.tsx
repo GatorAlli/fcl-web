@@ -210,7 +210,7 @@ function MobileMenu({
                   aria-current={current(`/solutions/${item.slug}`)}
                   className={mobileSubLink}
                 >
-                  {titleCase(item.short)}
+                  {titleCase(item.title)}
                 </Link>
               ))}
           </div>

@@ -36,7 +36,7 @@ export function HomeExpertise() {
                     href={`/solutions/${s.slug}`}
                     className="inline-flex min-h-11 py-2 text-ink hover:text-link"
                   >
-                    {titleCase(s.short)}
+                    {titleCase(s.title)}
                   </Link>
                 </AnimatedCopy>
               </li>

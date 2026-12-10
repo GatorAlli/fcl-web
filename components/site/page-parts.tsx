@@ -246,7 +246,7 @@ export function SolutionLinks({ items }: { items: Solution[] }) {
               <AnimatedCopy>{s.partner}</AnimatedCopy>
             </small>
             <h3 className="text-[30px]">
-              <AnimatedCopy>{titleCase(s.short)}</AnimatedCopy>
+              <AnimatedCopy>{titleCase(s.title)}</AnimatedCopy>
             </h3>
             <p className="max-w-[65ch]">
               <AnimatedCopy>{s.description}</AnimatedCopy>
