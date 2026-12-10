@@ -58,14 +58,14 @@ export default function Contact() {
                 <dd>
                   <address>
                     <AnimatedCopy>
-                      113/B, Tejgaon Industrial Area
+                      Felix Controls Limited, 113/B Love Rd
                       <br />
-                      Dhaka 1208, Bangladesh
+                      Dhaka 1212, Bangladesh
                     </AnimatedCopy>
                   </address>
                   <a
                     className="contact-map-link"
-                    href="https://www.google.com/maps/search/?api=1&query=113%2FB%20Tejgaon%20Industrial%20Area%20Dhaka%201208"
+                    href="https://www.google.com/maps/place/Felix+Controls+Limited/@23.762907,90.3990432,17z/data=!3m1!4b1!4m6!3m5!1s0x3755b9e5fe43f859:0xb21cdc5473de979!8m2!3d23.7629021!4d90.4016235!16s%2Fg%2F11h914t338?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
