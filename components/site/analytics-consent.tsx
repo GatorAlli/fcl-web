@@ -20,7 +20,7 @@ const policyLink =
 const settingsButton = cn(policyLink, "border-0 bg-transparent p-0");
 const separator = "h-[1em] w-px bg-rule";
 const actionButton =
-  "min-h-11 rounded-[2px] border border-rule bg-transparent px-3.5 py-2.5 font-display text-[14px] leading-[1.4] font-bold text-ink hover:border-link hover:bg-brand-deep focus-visible:border-link focus-visible:bg-brand-deep max-[721px]:px-2";
+  "min-h-11 rounded-[2px] border border-rule bg-transparent px-3.5 py-2.5 font-display text-[14px] max-phone:text-[13px] leading-[1.12] font-bold text-ink hover:border-link hover:bg-brand-deep focus-visible:border-link focus-visible:bg-brand-deep max-[721px]:px-2";
 
 type ConsentChoice = "accepted" | "rejected";
 
@@ -103,7 +103,7 @@ export function FooterPrivacyLinks() {
     <div
       className={cn(
         container,
-        "flex flex-wrap items-center justify-center gap-x-3 border-t border-rule bg-paper py-1 font-reading text-[14px] leading-[1.6] font-normal",
+        "flex flex-wrap items-center justify-center gap-x-3 border-t border-rule bg-paper py-1 font-reading text-[14px] leading-[1.28] font-normal max-phone:text-[13px]",
       )}
     >
       <nav className="flex items-center gap-3" aria-label="Website policies">
@@ -188,11 +188,11 @@ export function AnalyticsConsentProvider({
             id="analytics-consent-title"
             ref={title}
             tabIndex={-1}
-            className="mb-[6px] font-display text-[20px] leading-[1.3] font-bold tracking-normal"
+            className="mb-[6px] font-display text-[20px] leading-[1.04] font-bold tracking-normal max-phone:text-[19px]"
           >
             {preferencesOpen ? "Cookie Settings" : "Optional Analytics"}
           </h2>
-          <p className="m-0 font-reading text-[14px] leading-[1.6] font-normal text-muted">
+          <p className="m-0 font-reading text-[14px] leading-[1.28] font-normal text-muted max-phone:text-[13px]">
             Help us understand visits and improve site performance by allowing
             Google Analytics and Cloudflare Web Analytics. See our{" "}
             <Link

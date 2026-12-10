@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const readButton = cn(
   buttonVariants({ variant: "primary" }),
-  "mt-6 py-3.5 font-reading text-[16px] leading-[1.5]",
+  "mt-6 py-3.5 font-reading text-[16px] leading-[1.2] max-phone:text-[15px]",
 );
 
 // Timing for the character-by-character reveal. The stagger budget (last char's
@@ -142,11 +142,11 @@ export function LeadershipProfile({
 
       <div className="min-w-0 flex-1 text-left">
         <h3 className="mb-6 font-bold">{member.name}</h3>
-        <p className="text-[11px] font-bold tracking-widest text-[#22c55e] uppercase">
+        <p className="text-[11px] font-bold tracking-widest text-[#22c55e] uppercase max-phone:text-[10px]">
           {member.role}
         </p>
 
-        <div className="flex flex-col gap-4 text-sm leading-relaxed opacity-80">
+        <div className="flex flex-col gap-4 text-sm leading-[1.3] opacity-80 max-phone:text-[13px]">
           {member.intro.map((paragraph) => (
             <p key={paragraph} className="!mb-0 !max-w-none">
               {paragraph}
@@ -171,7 +171,7 @@ export function LeadershipProfile({
               inert={!open}
             >
               <div className="overflow-hidden">
-                <div className="flex flex-col gap-4 pt-4 text-sm leading-relaxed opacity-80">
+                <div className="flex flex-col gap-4 pt-4 text-sm leading-[1.3] opacity-80 max-phone:text-[13px]">
                   {more.paragraphs.map((paragraph, i) => (
                     <p key={paragraph} className="!mb-0 !max-w-none">
                       <Chars
@@ -183,7 +183,7 @@ export function LeadershipProfile({
                   ))}
                 </div>
                 {more.signOff && (
-                  <p className="!mt-6 !mb-0 text-sm font-bold">
+                  <p className="!mt-6 !mb-0 text-sm leading-[1.14] font-bold max-phone:text-[13px]">
                     <Chars
                       text={more.signOff[0]}
                       start={lines[paragraphCount].start}

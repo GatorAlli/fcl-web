@@ -136,7 +136,7 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1;
     letter-spacing: -0.035em;
     margin: 0 0 24px;
     word-break: keep-all;
@@ -145,8 +145,8 @@
   }
   h1 {
     font-size: clamp(36px, 4.7vw, 72px);
-    @media (width < 601px) {
-      font-size: 36px;
+    @media (width < 651px) {
+      font-size: 35px;
     }
     @media (width >= 651px) {
       font-size: clamp(30.6px, 3.995vw, 61.2px);
@@ -154,8 +154,8 @@
   }
   h2 {
     font-size: clamp(30px, 3.4vw, 52px);
-    @media (width < 601px) {
-      font-size: 30px;
+    @media (width < 651px) {
+      font-size: 29px;
     }
     @media (width >= 651px) {
       font-size: clamp(25.5px, 2.89vw, 44.2px);
@@ -163,6 +163,9 @@
   }
   h3 {
     font-size: clamp(23px, 2vw, 30px);
+    @media (width < 651px) {
+      font-size: 22px;
+    }
   }
   p {
     margin: 0 0 24px;
@@ -180,7 +183,10 @@
   figcaption {
     margin-top: 12px;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.28;
+    @media (width < 651px) {
+      font-size: 13px;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     *,

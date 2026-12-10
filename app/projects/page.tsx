@@ -20,7 +20,7 @@ export default function Projects() {
           <DisplayText text="Reference of Major Projects" />
         </h1>
         <div className="flex items-end justify-between gap-8 max-desktop:grid max-desktop:gap-6">
-          <p className="m-0 max-w-[65ch] text-[20px] max-phone:text-[18px] phone:text-[14px]">
+          <p className="m-0 max-w-[65ch] text-[20px] max-phone:text-[17px] phone:text-[14px]">
             <AnimatedCopy>
               Transport, pharmaceuticals, healthcare, commercial developments
               and institutions.

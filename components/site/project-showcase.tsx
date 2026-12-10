@@ -96,12 +96,12 @@ export function ProjectShowcase({
                   />
                 </div>
                 <div className="pt-[18px]">
-                  <Heading className="mb-3 text-[clamp(25px,2.4vw,36px)] leading-[1.3]">
+                  <Heading className="mb-3 text-[clamp(25px,2.4vw,36px)] leading-[1.04] max-phone:text-[24px]">
                     <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 [transition:background-size_300ms_cubic-bezier(0.22,1,0.36,1),color_300ms] group-hover/card:bg-[length:100%_2px] group-hover/card:text-link group-focus-visible/card:bg-[length:100%_2px] group-focus-visible/card:text-link motion-reduce:transition-none">
                       {project.title}
                     </span>
                   </Heading>
-                  <p className="m-0 text-[16px] text-muted transition-colors duration-300 group-hover/card:text-link group-focus-visible/card:text-link motion-reduce:transition-none phone:text-[14px]">
+                  <p className="m-0 text-[15px] text-muted transition-colors duration-300 group-hover/card:text-link group-focus-visible/card:text-link motion-reduce:transition-none phone:text-[14px]">
                     {project.description}
                   </p>
                 </div>
@@ -160,7 +160,7 @@ export function ProjectShowcase({
                 ref={(node) => {
                   buttons.current[index] = node;
                 }}
-                className="absolute top-1/2 left-1/2 h-16 min-h-16 w-[260px] [transform:translate(-50%,-50%)_translateX(calc(var(--sector-offset)*var(--sector-step)))_translateY(var(--sector-y))_scale(var(--sector-scale))_rotateY(var(--sector-angle))] p-0 text-center font-display text-[28px] leading-[1.3] font-bold whitespace-nowrap text-ink opacity-[max(0.55,var(--sector-opacity,1))] [transition:transform_420ms_cubic-bezier(0.22,1,0.36,1),opacity_300ms,color_180ms,visibility_0s_240ms] hover:opacity-100 focus-visible:opacity-100 aria-[pressed=false]:hover:text-surface aria-[pressed=true]:text-link data-[distance=3]:invisible data-[distance=3]:transition-none max-desktop:text-[21px] max-phone:w-[100cqw] max-phone:data-[distance=2]:invisible max-phone:data-[distance=2]:transition-none"
+                className="absolute top-1/2 left-1/2 h-16 min-h-16 w-[260px] [transform:translate(-50%,-50%)_translateX(calc(var(--sector-offset)*var(--sector-step)))_translateY(var(--sector-y))_scale(var(--sector-scale))_rotateY(var(--sector-angle))] p-0 text-center font-display text-[28px] leading-[1.04] font-bold whitespace-nowrap text-ink opacity-[max(0.55,var(--sector-opacity,1))] [transition:transform_420ms_cubic-bezier(0.22,1,0.36,1),opacity_300ms,color_180ms,visibility_0s_240ms] hover:opacity-100 focus-visible:opacity-100 aria-[pressed=false]:hover:text-surface aria-[pressed=true]:text-link data-[distance=3]:invisible data-[distance=3]:transition-none max-desktop:text-[21px] max-phone:w-[100cqw] max-phone:text-[20px] max-phone:data-[distance=2]:invisible max-phone:data-[distance=2]:transition-none"
                 data-distance={distance}
                 tabIndex={index === centerIndex ? 0 : -1}
                 style={

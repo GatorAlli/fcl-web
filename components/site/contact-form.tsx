@@ -30,10 +30,11 @@ import { ContactFormConfirmation } from "./contact-form-confirmation";
 import { ChoiceGroup, TextAreaField, TextField } from "./contact-form-fields";
 import { buttonVariants, textLink } from "./styles";
 
-const actionButton = "px-6 py-[11px] font-contact-ui text-[16px] leading-6";
+const actionButton =
+  "px-6 py-[11px] font-contact-ui text-[16px] max-phone:text-[15px] leading-[19px]";
 const backButton = cn(textLink, "font-normal hover:text-ink");
 const headingClass =
-  "mb-3 font-impact text-[clamp(30px,3vw,42px)] phone:text-[clamp(25.5px,2.55vw,35.7px)] leading-[1.1] font-normal tracking-[-0.035em] outline-offset-8 supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-phone:text-[28px]";
+  "mb-3 font-impact text-[clamp(30px,3vw,42px)] phone:text-[clamp(25.5px,2.55vw,35.7px)] leading-[1] font-normal tracking-[-0.035em] outline-offset-8 supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-phone:text-[27px]";
 
 type Status = "editing" | "sending" | "sent";
 
@@ -181,7 +182,7 @@ export function ContactForm() {
     >
       <div className="mb-8 max-phone:mb-6">
         <p
-          className="mb-3 font-data text-[14px] leading-6 text-muted"
+          className="mb-3 font-data text-[14px] leading-[19px] text-muted max-phone:text-[13px]"
           aria-hidden="true"
         >
           {progressText}
@@ -214,7 +215,7 @@ export function ContactForm() {
         {step.hint && (
           <p
             id="cf-hint"
-            className="mb-6 max-w-[52ch] text-[16px] leading-6 text-muted phone:text-[14px]"
+            className="mb-6 max-w-[52ch] text-[15px] leading-[19px] text-muted phone:text-[14px]"
           >
             {step.hint}
           </p>
@@ -236,7 +237,7 @@ export function ContactForm() {
         )}
 
         {urgent && (
-          <p className="mt-4 text-[16px] leading-6 phone:text-[14px]">
+          <p className="mt-4 text-[15px] leading-[19px] phone:text-[14px]">
             If anyone is in danger, call us now instead:{" "}
             <a href={`tel:${businessDetails.phone}`}>+880 1711688680</a>.
           </p>
@@ -306,12 +307,12 @@ export function ContactForm() {
                   : undefined
               }
             />
-            <p className="mb-2 max-w-[52ch] text-[14px] leading-[22px] text-muted">
+            <p className="mb-2 max-w-[52ch] text-[14px] leading-[18px] text-muted max-phone:text-[13px]">
               See our <Link href="/privacy">Privacy Policy</Link> for how we
               handle your details.
             </p>
             {!contactEndpoint && (
-              <p className="mb-2 max-w-[52ch] text-[14px] leading-[22px] text-muted">
+              <p className="mb-2 max-w-[52ch] text-[14px] leading-[18px] text-muted max-phone:text-[13px]">
                 Sending opens a draft in your email app. Nothing is delivered
                 until you press Send there.
               </p>
@@ -323,7 +324,7 @@ export function ContactForm() {
       {submitError && (
         <p
           role="alert"
-          className="mt-6 max-w-[52ch] text-[16px] leading-6 font-bold text-accent"
+          className="mt-6 max-w-[52ch] text-[16px] leading-[19px] font-bold text-accent max-phone:text-[15px]"
         >
           We could not send your request. Your answers are saved: try again, or
           email{" "}

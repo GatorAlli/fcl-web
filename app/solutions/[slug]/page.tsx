@@ -83,7 +83,7 @@ export default async function SolutionPage({
             ]}
             className="m-0"
           />
-          <div className="flex flex-wrap items-center gap-4 font-data text-[15px] leading-[1.6] text-link">
+          <div className="flex flex-wrap items-center gap-4 font-data text-[15px] leading-[1.28] text-link max-phone:text-[14px]">
             {copy.brands.map((id) => (
               <a
                 key={id}
@@ -106,7 +106,7 @@ export default async function SolutionPage({
               <h1 className="mb-6">
                 <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
               </h1>
-              <p className="m-0 max-w-[52ch] text-[clamp(18px,1.6vw,21px)] leading-[1.6] text-muted phone:text-[14px]">
+              <p className="m-0 max-w-[52ch] text-[17px] leading-[1.28] text-muted phone:text-[14px]">
                 <AnimatedCopy>{solutionCopy[slug].lead}</AnimatedCopy>
               </p>
             </header>
@@ -117,17 +117,17 @@ export default async function SolutionPage({
               <ProfileProse
                 paragraphs={copy.paragraphs}
                 bullets={copy.bullets}
-                className="!text-[clamp(17px,1.4vw,19px)] !leading-[1.7] phone:!text-[14px]"
+                className="!text-[16px] !leading-[1.36] phone:!text-[14px]"
               />
               {copy.sections?.map((section) => (
                 <section key={section.heading} className="mt-10 max-phone:mt-8">
-                  <h2 className="mb-4 max-w-[36ch] text-[clamp(22px,2vw,28px)] max-phone:text-[22px]">
+                  <h2 className="mb-4 max-w-[36ch] text-[clamp(22px,2vw,28px)] max-phone:text-[21px]">
                     <AnimatedCopy>{section.heading}</AnimatedCopy>
                   </h2>
                   <ProfileProse
                     paragraphs={section.paragraphs}
                     bullets={section.bullets}
-                    className="!text-[clamp(17px,1.4vw,19px)] !leading-[1.7] phone:!text-[14px] [&>ul+p]:mt-6"
+                    className="!text-[16px] !leading-[1.36] phone:!text-[14px] [&>ul+p]:mt-6"
                   />
                 </section>
               ))}
@@ -167,7 +167,7 @@ export default async function SolutionPage({
                   className="aspect-auto h-auto min-h-0 w-full overflow-visible bg-transparent"
                   imgClassName="h-auto object-contain desktop:max-h-[470px]"
                 />
-                <figcaption className="pt-3 text-[15px] leading-[1.5] text-muted">
+                <figcaption className="pt-3 text-[15px] leading-[1.2] text-muted max-phone:text-[14px]">
                   {photoAlt(contextImage) ?? context.caption}
                 </figcaption>
               </figure>

@@ -71,7 +71,7 @@ export function HomeSectors() {
       title="Sectors"
       headingId="markets-heading"
       className="bg-surface py-10 text-paper max-desktop:py-10 max-phone:py-7"
-      titleClassName="font-impact font-normal text-brand text-[clamp(48px,6.7vw,108px)] phone:text-[clamp(40.8px,5.695vw,91.8px)] tracking-[-0.045em] max-phone:text-[46px]"
+      titleClassName="font-impact font-normal text-brand text-[clamp(48px,6.7vw,108px)] phone:text-[clamp(40.8px,5.695vw,91.8px)] tracking-[-0.045em] max-phone:text-[45px]"
       actionClassName="text-brand"
       action={{ href: "/sectors", label: "All sectors" }}
     >
@@ -116,7 +116,7 @@ export function HomeSectors() {
                         className="absolute inset-0 h-full w-full object-cover"
                       />
                       <span className="relative z-[2] flex w-full items-end justify-between gap-3 p-4">
-                        <span className="relative inline-block pb-1 text-[18px] leading-[1.25] font-medium transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none">
+                        <span className="relative inline-block pb-1 text-[18px] leading-[1] font-medium transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none max-phone:text-[17px]">
                           {project.title}
                         </span>
                         <ArrowUpRight

@@ -47,7 +47,7 @@ export function ProductGallery({
             className="block h-auto w-full object-contain"
           />
         </a>
-        <figcaption className="flex flex-wrap items-baseline justify-between gap-4 pt-4 text-[16px] leading-[1.5]">
+        <figcaption className="flex flex-wrap items-baseline justify-between gap-4 pt-4 text-[16px] leading-[1.2] max-phone:text-[15px]">
           <span>{primary.name}</span>
           <a
             href={primary.href}

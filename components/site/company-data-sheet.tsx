@@ -8,10 +8,10 @@ export function CompanyDataSheet() {
           key={field}
           className="grid grid-cols-[minmax(138px,_0.7fr)_minmax(0,_2fr)] gap-x-10 py-[0_24px] last:pb-0 max-phone:gap-2 max-phone:pb-[26px] max-narrow:grid-cols-[minmax(0,_1fr)]"
         >
-          <dt className="m-0 font-reading text-[15px] leading-[1.6] font-normal text-link">
+          <dt className="m-0 font-reading text-[15px] leading-[1.28] font-normal text-link max-phone:text-[14px]">
             <AnimatedCopy>{field}</AnimatedCopy>
           </dt>
-          <dd className="m-0 font-reading text-[19px] leading-[1.65] font-normal text-ink max-phone:text-[17px] phone:text-[14px]">
+          <dd className="m-0 font-reading text-[19px] leading-[1.32] font-normal text-ink max-phone:text-[16px] phone:text-[14px]">
             <AnimatedCopy>{value}</AnimatedCopy>
           </dd>
         </div>

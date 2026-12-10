@@ -81,12 +81,12 @@ export function Hero() {
           "absolute inset-x-0 top-[50%] bottom-auto z-[3] flex -translate-y-1/2 flex-col items-center gap-4 text-center max-phone:gap-5",
         )}
       >
-        <h1 className="m-0 max-w-[1200px] font-impact text-[clamp(36px,4.9vw,78px)] leading-[1.08] font-normal tracking-[-0.035em] text-surface max-desktop:text-[clamp(36px,6vw,64px)] max-phone:text-[clamp(32px,9vw,48px)]">
+        <h1 className="m-0 max-w-[1200px] font-impact text-[clamp(36px,4.9vw,78px)] leading-[1] font-normal tracking-[-0.035em] text-surface max-desktop:text-[clamp(36px,6vw,64px)] max-phone:text-[calc(clamp(32px,9vw,48px)-1px)]">
           <DisplayText text="Intelligent Building" />
           <br />
           <DisplayText text="Automation Engineering." />
         </h1>
-        <p className="m-0 max-w-[65ch] text-[20px] text-surface max-phone:text-[17px] max-phone:leading-[1.6]">
+        <p className="m-0 max-w-[65ch] text-[20px] text-surface max-phone:text-[16px] max-phone:leading-[1.28]">
           Building management, automation, energy controls and safety systems.
         </p>
         <Link

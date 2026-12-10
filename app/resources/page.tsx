@@ -36,7 +36,7 @@ export default function Resources() {
               className="grid grid-cols-[minmax(160px,_0.7fr)_minmax(0,_2fr)] gap-8 border-t border-rule py-5 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6"
             >
               <AnimatedCopy>
-                <h2 className="m-0 text-[24px]">
+                <h2 className="m-0 text-[24px] max-phone:text-[23px]">
                   <a
                     href={brochure + "#page=" + (index + 1)}
                     target="_blank"

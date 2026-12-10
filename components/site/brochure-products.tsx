@@ -22,7 +22,7 @@ export function BrochureProducts({
         <h2 id="product-range-heading" className="m-0">
           <AnimatedCopy>Product Range</AnimatedCopy>
         </h2>
-        <p className="m-0 text-[15px] text-muted max-phone:mt-2">
+        <p className="m-0 text-[15px] text-muted max-phone:mt-2 max-phone:text-[14px]">
           From the Felix company profile
         </p>
       </div>

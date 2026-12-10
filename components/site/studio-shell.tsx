@@ -28,22 +28,22 @@ import { container } from "./styles";
 const headerIcon =
   "h-12 w-12 place-items-center border-0 bg-transparent p-3 text-[#0c0c0c] hover:bg-[#edf4ee] hover:text-brand";
 const primaryLink =
-  "group inline-flex min-h-12 items-center gap-2.5 border-0 bg-transparent px-4 py-3 font-reading text-[16px] leading-[1.4] font-normal text-[#0c0c0c] hover:text-brand focus-visible:text-brand active:text-brand aria-[current=page]:text-brand aria-expanded:text-brand";
+  "group inline-flex min-h-12 items-center gap-2.5 border-0 bg-transparent px-4 py-3 font-reading text-[16px] max-phone:text-[15px] leading-[1.12] font-normal text-[#0c0c0c] hover:text-brand focus-visible:text-brand active:text-brand aria-[current=page]:text-brand aria-expanded:text-brand";
 const navContact =
-  "inline-flex min-h-12 items-center gap-2.5 border-0 bg-brand px-[22px] py-3 font-reading text-[16px] leading-[1.4] font-bold text-surface hover:bg-brand-deep hover:text-surface focus-visible:text-surface active:text-surface";
+  "inline-flex min-h-12 items-center gap-2.5 border-0 bg-brand px-[22px] py-3 font-reading text-[16px] max-phone:text-[15px] leading-[1.12] font-bold text-surface hover:bg-brand-deep hover:text-surface focus-visible:text-surface active:text-surface";
 const menuLink =
   "text-surface hover:bg-transparent hover:text-link transition-[color] duration-[180ms] ease-[ease]";
 const footerHeading =
-  "m-0 mb-3 font-reading text-[20px] leading-[1.4] font-bold tracking-normal max-phone:mb-2 max-phone:text-[16px]";
+  "m-0 mb-3 font-reading text-[20px] leading-[1.12] font-bold tracking-normal max-phone:mb-2 max-phone:text-[15px]";
 const footerColumn = "flex flex-col items-start gap-[10px] max-phone:gap-1.5";
 const footerContactItem = "flex flex-col items-start gap-1 max-phone:gap-0.5";
-const footerLabel = "text-[14px] text-muted max-phone:text-[13px]";
+const footerLabel = "text-[14px] text-muted max-phone:text-[12px]";
 const menuEyebrow =
-  "m-0 mb-2 border-b border-rule pb-3 text-[14px] font-bold text-muted";
+  "m-0 mb-2 border-b border-rule pb-3 text-[14px] max-phone:text-[13px] font-bold text-muted";
 const mobileRow =
-  "flex min-h-14 w-full items-center justify-between gap-4 border-b border-rule py-3 text-[20px] text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
+  "flex min-h-14 w-full items-center justify-between gap-4 border-b border-rule py-3 text-[20px] max-phone:text-[19px] text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
 const mobileSubLink =
-  "block py-2 text-[17px] text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
+  "block py-2 text-[17px] max-phone:text-[16px] text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
 
 export function ActionChevron() {
   return (
@@ -114,7 +114,10 @@ function ProjectDirectory({ close }: { close: () => void }) {
               href={`/projects?category=${value}`}
               key={value}
               onClick={navigate}
-              className={cn("block py-2 text-[17px]", menuLink)}
+              className={cn(
+                "block py-2 text-[17px] max-phone:text-[16px]",
+                menuLink,
+              )}
             >
               {label}
             </Link>
@@ -131,7 +134,10 @@ function ProjectDirectory({ close }: { close: () => void }) {
             key={href}
             href={href}
             onClick={navigate}
-            className={cn("block py-2 text-[17px] font-bold", menuLink)}
+            className={cn(
+              "block py-2 text-[17px] font-bold max-phone:text-[16px]",
+              menuLink,
+            )}
           >
             {label}
           </Link>
@@ -199,7 +205,9 @@ function MobileMenu({
       >
         {solutionGroups.map(([key, label]) => (
           <div key={key}>
-            <p className="m-0 mb-1 text-[14px] font-bold text-muted">{label}</p>
+            <p className="m-0 mb-1 text-[14px] font-bold text-muted max-phone:text-[13px]">
+              {label}
+            </p>
             {solutions
               .filter((item) => item.group === key)
               .map((item) => (
@@ -226,7 +234,7 @@ function MobileMenu({
               href={href}
               onClick={close}
               aria-current={current(href)}
-              className="border border-rule px-4 py-2 text-[15px] text-surface hover:border-link hover:text-link aria-[current=page]:border-link aria-[current=page]:text-link"
+              className="border border-rule px-4 py-2 text-[15px] text-surface hover:border-link hover:text-link aria-[current=page]:border-link aria-[current=page]:text-link max-phone:text-[14px]"
             >
               {label}
             </Link>
@@ -259,7 +267,7 @@ function MobileMenu({
               href={href}
               onClick={navigate}
               aria-current={current(href)}
-              className="border border-rule px-4 py-2 text-[15px] text-surface hover:border-link hover:text-link aria-[current=page]:border-link aria-[current=page]:text-link"
+              className="border border-rule px-4 py-2 text-[15px] text-surface hover:border-link hover:text-link aria-[current=page]:border-link aria-[current=page]:text-link max-phone:text-[14px]"
             >
               {label}
             </Link>
@@ -312,7 +320,7 @@ function MobileMenu({
         href="/contact"
         onClick={close}
         aria-current={current("/contact")}
-        className="mt-6 flex min-h-13 items-center justify-center bg-brand px-5 py-3.5 text-[18px] font-bold text-surface hover:bg-brand-deep hover:text-surface"
+        className="mt-6 flex min-h-13 items-center justify-center bg-brand px-5 py-3.5 text-[18px] font-bold text-surface hover:bg-brand-deep hover:text-surface max-phone:text-[17px]"
       >
         Contact Us
       </Link>
@@ -660,7 +668,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                                   : undefined
                               }
                               className={cn(
-                                "block py-2 text-[17px] aria-[current=page]:text-link",
+                                "block py-2 text-[17px] aria-[current=page]:text-link max-phone:text-[16px]",
                                 menuLink,
                                 "w-fit origin-left transition-[color,scale] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 focus-visible:scale-105 motion-reduce:transition-[color]",
                               )}
@@ -684,7 +692,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                       href={href}
                       onClick={close}
                       className={cn(
-                        "block py-2 text-[17px] font-bold",
+                        "block py-2 text-[17px] font-bold max-phone:text-[16px]",
                         menuLink,
                       )}
                     >
@@ -739,7 +747,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 <div>
                   <h2
                     id="home-contact-heading"
-                    className="max-w-[18ch] text-[clamp(42px,5.5vw,88px)] phone:text-[clamp(35.7px,4.675vw,74.8px)]"
+                    className="max-w-[18ch] text-[41px] phone:text-[clamp(35.7px,4.675vw,74.8px)]"
                   >
                     <AnimatedCopy>Talk to Our Engineers</AnimatedCopy>
                   </h2>
@@ -767,7 +775,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         <div
           className={cn(
             container,
-            "grid grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-8 border-t border-rule py-12 font-reading text-[16px] leading-[1.6] max-desktop:grid-cols-[repeat(2,_minmax(0,_1fr))] max-desktop:gap-[32px_24px] max-phone:gap-x-4 max-phone:gap-y-7 max-phone:py-8 max-phone:text-[15px]",
+            "grid grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-8 border-t border-rule py-12 font-reading text-[16px] leading-[1.28] max-desktop:grid-cols-[repeat(2,_minmax(0,_1fr))] max-desktop:gap-[32px_24px] max-phone:gap-x-4 max-phone:gap-y-7 max-phone:py-8 max-phone:text-[14px]",
           )}
         >
           <div className={footerColumn}>
@@ -924,7 +932,10 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         }}
       >
         <div className="flex items-center justify-between gap-6">
-          <h2 id="site-search-title" className="m-0 text-[32px]">
+          <h2
+            id="site-search-title"
+            className="m-0 text-[32px] max-phone:text-[31px]"
+          >
             <AnimatedCopy>Search Felix</AnimatedCopy>
           </h2>
           <button

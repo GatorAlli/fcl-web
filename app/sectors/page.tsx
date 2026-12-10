@@ -42,7 +42,7 @@ export default function Sectors() {
               alt={`${s.title} illustration from the Company Profile`}
               className="mb-6"
             />
-            <h2 className="mb-4 text-[32px] phone:text-[27.2px]">
+            <h2 className="mb-4 text-[31px] phone:text-[27.2px]">
               <AnimatedCopy>{titleCase(s.title)}</AnimatedCopy>
             </h2>
           </Link>

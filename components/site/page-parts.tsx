@@ -34,10 +34,10 @@ export function EditorialSection({
 }) {
   // Only rendered on the home page, so the defaults carry the home-page scale.
   const titleClass = cn(
-    "text-[clamp(42px,6vw,96px)] tracking-[-0.045em] max-phone:text-[40px] phone:text-[clamp(35.7px,5.1vw,81.6px)]",
+    "text-[clamp(42px,6vw,96px)] tracking-[-0.045em] max-phone:text-[39px] phone:text-[clamp(35.7px,5.1vw,81.6px)]",
     titleClassName,
     // Last, because cn drops line-height when a later class sets font-size.
-    "leading-[1.08]",
+    "leading-[1]",
   );
   return (
     <section
@@ -74,7 +74,7 @@ export function EditorialSection({
       )}
       <div
         className={cn(
-          "min-w-0 [&>p]:mb-8 [&>p]:max-w-[60ch] [&>p]:text-[clamp(20px,1.8vw,26px)] phone:[&>p]:text-[14px]",
+          "min-w-0 [&>p]:mb-8 [&>p]:max-w-[60ch] [&>p]:text-[19px] phone:[&>p]:text-[14px]",
           bodyClassName,
         )}
       >
@@ -216,7 +216,7 @@ export function PageIntro({
           {text && (
             <p
               className={cn(
-                "m-0 max-w-[65ch] text-[21px] phone:text-[14px]",
+                "m-0 max-w-[65ch] text-[20px] phone:text-[14px]",
                 leadClassName,
               )}
             >
@@ -250,7 +250,7 @@ export function SolutionLinks({ items }: { items: Solution[] }) {
             <small>
               <AnimatedCopy>{s.partner}</AnimatedCopy>
             </small>
-            <h3 className="text-[30px]">
+            <h3 className="text-[30px] max-phone:text-[29px]">
               <AnimatedCopy>{titleCase(s.title)}</AnimatedCopy>
             </h3>
             <p className="max-w-[65ch]">

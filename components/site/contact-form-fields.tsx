@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 
 // Surface styling shared by every input and textarea (matches the earlier enquiry form).
 const fieldText =
-  "font-contact-ui text-[16px] leading-6 font-normal text-ink placeholder:text-muted placeholder:opacity-100 aria-[invalid=true]:border-accent focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-link focus-visible:outline-offset-[3px]";
+  "font-contact-ui text-[16px] leading-[19px] font-normal text-ink placeholder:text-muted placeholder:opacity-100 aria-[invalid=true]:border-accent focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-link focus-visible:outline-offset-[3px]";
 const fieldBox =
   "w-full min-w-0 rounded-[2px] border border-quiet-rule bg-paper px-[15px] py-[11px]";
 
 const choiceCard =
-  "group flex min-h-14 cursor-pointer items-center gap-3 rounded-[2px] border border-quiet-rule bg-paper px-4 py-3 font-contact-ui text-[16px] leading-6 text-ink transition-colors duration-180 hover:border-ink has-checked:border-link has-checked:bg-brand-wash has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-[3px] has-focus-visible:outline-link motion-reduce:transition-none";
+  "group flex min-h-14 cursor-pointer items-center gap-3 rounded-[2px] border border-quiet-rule bg-paper px-4 py-3 font-contact-ui text-[16px] max-phone:text-[15px] leading-[19px] text-ink transition-colors duration-180 hover:border-ink has-checked:border-link has-checked:bg-brand-wash has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-[3px] has-focus-visible:outline-link motion-reduce:transition-none";
 const choiceDot =
   "flex size-5 shrink-0 items-center justify-center rounded-full border border-quiet-rule group-has-checked:border-link";
 const choiceDotFill =
@@ -25,7 +25,7 @@ export function FieldError({
   return (
     <span
       id={id}
-      className="mt-1.5 block text-[14px] leading-[22px] font-bold text-accent empty:hidden"
+      className="mt-1.5 block text-[14px] leading-[18px] font-bold text-accent empty:hidden max-phone:text-[13px]"
     >
       {children ? (
         <>
@@ -91,7 +91,7 @@ export function ChoiceGroup({
             <span className="min-w-0">
               <span className="block">{option.label}</span>
               {option.hint && (
-                <span className="mt-0.5 block text-[14px] leading-[22px] text-muted">
+                <span className="mt-0.5 block text-[14px] leading-[18px] text-muted max-phone:text-[13px]">
                   {option.hint}
                 </span>
               )}
@@ -121,7 +121,10 @@ export function TextField({
   const hintId = `${id}-hint`;
   return (
     <div className="mb-6">
-      <label htmlFor={id} className="mb-2 block text-[16px] leading-6">
+      <label
+        htmlFor={id}
+        className="mb-2 block text-[16px] leading-[19px] max-phone:text-[15px]"
+      >
         {label}
       </label>
       <input
@@ -134,7 +137,7 @@ export function TextField({
       {hint && (
         <span
           id={hintId}
-          className="mt-2 block text-[14px] leading-[22px] text-muted"
+          className="mt-2 block text-[14px] leading-[18px] text-muted max-phone:text-[13px]"
         >
           {hint}
         </span>
