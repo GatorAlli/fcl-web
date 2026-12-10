@@ -34,7 +34,7 @@ const navContact =
 const menuLink =
   "text-surface hover:bg-transparent hover:text-link transition-[color] duration-[180ms] ease-[ease]";
 const footerHeading =
-  "m-0 mb-3 font-reading text-[20px] leading-[1.12] font-bold tracking-normal max-phone:mb-2 max-phone:text-[15px]";
+  "m-0 mb-3 font-reading text-[18px] leading-[1.12] font-bold tracking-normal max-phone:mb-2 max-phone:text-[13.5px]";
 const footerColumn = "flex flex-col items-start gap-[10px] max-phone:gap-1.5";
 const footerContactItem = "flex flex-col items-start gap-1 max-phone:gap-0.5";
 const footerLabel = "text-[14px] text-muted max-phone:text-[12px]";
@@ -873,7 +873,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 <div>
                   <h2
                     id="home-contact-heading"
-                    className="max-w-[18ch] text-[41px] phone:text-[clamp(35.7px,4.675vw,74.8px)]"
+                    className="max-w-[18ch] text-[36.9px] phone:text-[clamp(32.13px,4.21vw,67.32px)]"
                   >
                     <AnimatedCopy>Talk to Our Engineers</AnimatedCopy>
                   </h2>
@@ -1060,7 +1060,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         <div className="flex items-center justify-between gap-6">
           <h2
             id="site-search-title"
-            className="m-0 text-[32px] max-phone:text-[31px]"
+            className="m-0 text-[28.8px] max-phone:text-[27.9px]"
           >
             <AnimatedCopy>Search Felix</AnimatedCopy>
           </h2>

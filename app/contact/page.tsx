@@ -15,7 +15,7 @@ export const metadata = sitePageMetadata(
 const officeRow =
   "grid grid-cols-[120px_minmax(0,1fr)] items-baseline gap-6 max-desktop:grid-cols-[128px_minmax(0,1fr)] max-phone:grid-cols-[minmax(0,1fr)] max-phone:gap-2";
 const formHeading =
-  "mb-5 font-impact font-normal text-[clamp(36px,3.5vw,50px)] phone:text-[clamp(30.6px,2.975vw,42.5px)] leading-[1] tracking-[-0.035em] max-desktop:text-[44px] phone:max-desktop:text-[37.4px] max-phone:text-[35px] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic]";
+  "mb-5 font-impact font-normal text-[clamp(32.4px,3.15vw,45px)] phone:text-[clamp(27.54px,2.68vw,38.25px)] leading-[1] tracking-[-0.035em] max-desktop:text-[39.6px] phone:max-desktop:text-[33.66px] max-phone:text-[31.5px] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic]";
 const phoneLink = "inline-flex min-h-11 items-center text-ink hover:text-link";
 
 export default function Contact() {
@@ -29,13 +29,13 @@ export default function Contact() {
           <header>
             <h1
               id="contact-heading"
-              className="font-impact text-[clamp(56px,5.6vw,80px)] leading-[1] font-normal tracking-[-0.045em] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-desktop:text-[clamp(48px,8vw,72px)] max-phone:text-[calc(clamp(40px,10.8vw,56px)-1px)] phone:text-[clamp(47.6px,4.76vw,68px)] phone:max-desktop:text-[clamp(40.8px,6.8vw,61.2px)]"
+              className="font-impact text-[clamp(50.4px,5.04vw,72px)] leading-[1] font-normal tracking-[-0.045em] supports-[text-box:trim-start_cap_alphabetic]:[text-box:trim-start_cap_alphabetic] max-desktop:text-[clamp(43.2px,7.2vw,64.8px)] max-phone:text-[calc(clamp(36px,9.72vw,50.4px)-0.9px)] phone:text-[clamp(42.84px,4.28vw,61.2px)] phone:max-desktop:text-[clamp(36.72px,6.12vw,55.08px)]"
             >
               <DisplayText text="Let's talk" />
               <br />
               <DisplayText text="engineering" />
             </h1>
-            <p className="m-0 max-w-[35ch] text-[clamp(19px,1.75vw,22px)] leading-[1.28] max-desktop:max-w-[50ch] max-phone:text-[18px] phone:text-[14px]">
+            <p className="m-0 max-w-[35ch] text-[clamp(20.9px,1.93vw,24.2px)] leading-[1.28] max-desktop:max-w-[50ch] max-phone:text-[19.8px] phone:text-[15.4px]">
               <AnimatedCopy>
                 Tell us about your building, your systems and what needs to work
                 better.
@@ -43,7 +43,7 @@ export default function Contact() {
             </p>
           </header>
           <div className="mt-10 max-desktop:max-w-[680px] max-phone:mt-8">
-            <p className="m-0 mb-3 text-[16px] leading-[19px] max-phone:text-[15px]">
+            <p className="m-0 mb-3 text-[17.6px] leading-[19px] max-phone:text-[16.5px]">
               <AnimatedCopy>Start a conversation</AnimatedCopy>
             </p>
             <a
@@ -73,7 +73,7 @@ export default function Contact() {
                 <dt className="font-data text-[14px] leading-[1.36] font-normal text-muted max-phone:text-[13px]">
                   <AnimatedCopy>Head office</AnimatedCopy>
                 </dt>
-                <dd className="min-w-0 font-data text-[16px] leading-[1.4] font-normal max-phone:text-[14px]">
+                <dd className="min-w-0 font-data text-[17.6px] leading-[1.4] font-normal max-phone:text-[15.4px]">
                   <address>
                     <AnimatedCopy>
                       Felix Controls Limited, 113/B Love Rd
@@ -95,7 +95,7 @@ export default function Contact() {
                 <dt className="font-data text-[14px] leading-[1.36] font-normal text-muted max-phone:text-[13px]">
                   <AnimatedCopy>Office numbers</AnimatedCopy>
                 </dt>
-                <dd className="flex min-w-0 flex-col items-start font-data text-[16px] leading-[1.4] font-normal max-phone:text-[14px]">
+                <dd className="flex min-w-0 flex-col items-start font-data text-[17.6px] leading-[1.4] font-normal max-phone:text-[15.4px]">
                   <a
                     className={phoneLink}
                     href="tel:+8802222240072"
@@ -123,7 +123,7 @@ export default function Contact() {
                 <dt className="font-data text-[14px] leading-[1.36] font-normal text-muted max-phone:text-[13px]">
                   <AnimatedCopy>Office hours</AnimatedCopy>
                 </dt>
-                <dd className="min-w-0 font-data text-[16px] leading-[1.4] font-normal max-phone:text-[14px]">
+                <dd className="min-w-0 font-data text-[17.6px] leading-[1.4] font-normal max-phone:text-[15.4px]">
                   <AnimatedCopy>{businessDetails.hoursText}</AnimatedCopy>
                 </dd>
               </div>
@@ -131,7 +131,7 @@ export default function Contact() {
                 <dt className="font-data text-[14px] leading-[1.36] font-normal text-muted max-phone:text-[13px]">
                   <AnimatedCopy>Service</AnimatedCopy>
                 </dt>
-                <dd className="min-w-0 font-data text-[16px] leading-[1.4] font-normal max-phone:text-[14px]">
+                <dd className="min-w-0 font-data text-[17.6px] leading-[1.4] font-normal max-phone:text-[15.4px]">
                   <AnimatedCopy>24/7 service support arrangement</AnimatedCopy>
                 </dd>
               </div>
@@ -143,7 +143,7 @@ export default function Contact() {
             fallback={
               <div role="status">
                 <h2 className={formHeading}>How can we help?</h2>
-                <p className="m-0 max-w-[52ch] text-[15px] leading-[19px] phone:text-[14px]">
+                <p className="m-0 max-w-[52ch] text-[16.5px] leading-[19px] phone:text-[15.4px]">
                   Loading the contact form…
                 </p>
               </div>

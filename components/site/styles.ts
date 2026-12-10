@@ -7,7 +7,7 @@ export const container = "mx-auto w-full px-gutter";
 export const section = "py-16 max-desktop:py-10";
 
 export const buttonVariants = cva(
-  "inline-flex min-h-12 items-center justify-center gap-3 rounded-[2px] border px-[22px] py-3 text-center font-bold transition-[background-color,color] duration-180",
+  "inline-flex min-h-12 items-center justify-center gap-3 rounded-[2px] border px-[22px] py-3 text-center text-[length:var(--control-text)] font-bold transition-[background-color,color] duration-180",
   {
     variants: {
       variant: {
@@ -22,7 +22,7 @@ export const buttonVariants = cva(
 );
 
 export const textLink =
-  "inline-flex min-h-11 items-center py-2 font-bold text-link hover:text-surface";
+  "inline-flex min-h-11 items-center py-2 text-[length:var(--control-text)] font-bold text-link hover:text-surface";
 
 /** Links inside running text: underlined so they don't rely on colour alone. */
 export const proseLink =
@@ -36,8 +36,8 @@ export const dataLabel =
 
 /** Heading scale for long-form profile pages; goes on the page's <main>. */
 export const profileArticle =
-  "[&_h1]:text-[27px] phone:[&_h1]:text-[clamp(30px,3.6vw,52px)] [&_h1]:leading-[1] [&_h2]:text-[20px] phone:[&_h2]:text-[clamp(21px,1.9vw,26px)] [&_h2]:leading-[1.04] [&_h3]:text-[18px] phone:[&_h3]:text-[22px] [&_h3]:leading-[1.08]";
+  "[&_h1]:text-[24.3px] phone:[&_h1]:text-[clamp(27px,3.24vw,46.8px)] [&_h1]:leading-[1] [&_h2]:text-[18px] phone:[&_h2]:text-[clamp(18.9px,1.71vw,23.4px)] [&_h2]:leading-[1.04] [&_h3]:text-[16.2px] phone:[&_h3]:text-[19.8px] [&_h3]:leading-[1.08]";
 
 /** Body copy size inside profile pages (intro lead, process and directory paragraphs). */
 export const profileText =
-  "text-[18px] phone:text-[14px] leading-[1.4] max-phone:text-[15px]";
+  "text-[19.8px] phone:text-[15.4px] leading-[1.4] max-phone:text-[16.5px]";

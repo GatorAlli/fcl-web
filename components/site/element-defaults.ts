@@ -26,21 +26,26 @@ export const elementDefaults = [
   // Headings. Arbitrary properties for weight, leading and tracking keep Tailwind's
   // --tw-* variables unset, so a heading's own text size utility behaves as usual.
   "[:where(&_h1,&_h2,&_h3,&_h4)]:m-0 [:where(&_h1,&_h2,&_h3,&_h4)]:mb-[24px] [:where(&_h1,&_h2,&_h3,&_h4)]:font-display",
-  "[:where(&_h1,&_h2,&_h3,&_h4)]:[font-weight:700] [:where(&_h1,&_h2,&_h3,&_h4)]:[line-height:1.15] [:where(&_h1,&_h2,&_h3,&_h4)]:[letter-spacing:-0.035em]",
+  "[:where(&_h1,&_h2,&_h3,&_h4)]:[font-weight:700] [:where(&_h1,&_h2,&_h3,&_h4)]:[line-height:1] [:where(&_h1,&_h2,&_h3,&_h4)]:[letter-spacing:-0.035em]",
   "[:where(&_h1,&_h2,&_h3,&_h4)]:break-keep [:where(&_h1,&_h2,&_h3,&_h4)]:wrap-normal [:where(&_h1,&_h2,&_h3,&_h4)]:hyphens-none",
-  "[:where(&_h1)]:text-[clamp(36px,4.7vw,72px)] max-narrow:[:where(&_h1)]:text-[36px] phone:[:where(&_h1)]:text-[clamp(30.6px,3.995vw,61.2px)]",
-  "[:where(&_h2)]:text-[clamp(30px,3.4vw,52px)] max-narrow:[:where(&_h2)]:text-[30px] phone:[:where(&_h2)]:text-[clamp(25.5px,2.89vw,44.2px)]",
-  "[:where(&_h3)]:text-[clamp(23px,2vw,30px)]",
+  // Headings are not justified: wrapped titles get very wide word gaps. A centered heading needs
+  // its own text-center, since this default replaces what it would inherit.
+  "[:where(&_h1,&_h2,&_h3,&_h4)]:text-left",
+  "[:where(&_h1)]:text-[clamp(32.4px,4.23vw,64.8px)] max-phone:[:where(&_h1)]:text-[31.5px] phone:[:where(&_h1)]:text-[clamp(27.54px,3.6vw,55.08px)]",
+  "[:where(&_h2)]:text-[clamp(27px,3.06vw,46.8px)] max-phone:[:where(&_h2)]:text-[26.1px] phone:[:where(&_h2)]:text-[clamp(22.95px,2.6vw,39.78px)]",
+  "[:where(&_h3)]:text-[clamp(20.7px,1.8vw,27px)] max-phone:[:where(&_h3)]:text-[19.8px]",
 
-  // Text elements
+  // Text elements. Alignment is inherited from <html>; hyphenation keeps justified word gaps even
+  // (headings opt out above).
+  "text-justify hyphens-auto",
   "[:where(&_p)]:m-0 [:where(&_p)]:mb-[24px]",
   "[:where(&_address)]:not-italic",
   "[:where(&_small,&_figcaption)]:text-muted",
   "[:where(&_small)]:[font-size:smaller]", // Preflight uses 80%; the design uses the browser default.
-  "[:where(&_figcaption)]:mt-[12px] [:where(&_figcaption)]:text-[14px] [:where(&_figcaption)]:[line-height:1.6]",
+  "[:where(&_figcaption)]:mt-[12px] [:where(&_figcaption)]:text-[15.4px] [:where(&_figcaption)]:[line-height:1.28] max-phone:[:where(&_figcaption)]:text-[14.3px]",
 
   // Reduced motion
-  "motion-reduce:[&,&_*,&_*::before,&_*::after]:[animation:none]!",
-  "motion-reduce:[&,&_*,&_*::before,&_*::after]:[transition:none]!",
-  "motion-reduce:[&,&_*,&_*::before,&_*::after]:scroll-auto!",
+  "motion-reduce:[&,&_*,&::before,&_*::before,&::after,&_*::after]:[animation:none]!",
+  "motion-reduce:[&,&_*,&::before,&_*::before,&::after,&_*::after]:[transition:none]!",
+  "motion-reduce:[&,&_*,&::before,&_*::before,&::after,&_*::after]:scroll-auto!",
 ].join(" ");

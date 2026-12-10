@@ -140,13 +140,13 @@ export function LeadershipProfile({
         />
       </div>
 
-      <div className="min-w-0 flex-1 text-left">
+      <div className="min-w-0 flex-1">
         <h3 className="mb-6 font-bold">{member.name}</h3>
         <p className="text-[11px] font-bold tracking-widest text-[#22c55e] uppercase max-phone:text-[10px]">
           {member.role}
         </p>
 
-        <div className="flex flex-col gap-4 text-sm leading-[1.3] opacity-80 max-phone:text-[13px]">
+        <div className="flex flex-col gap-4 text-[16.94px] leading-[1.3] opacity-80 max-phone:text-[14.3px]">
           {member.intro.map((paragraph) => (
             <p key={paragraph} className="!mb-0 !max-w-none">
               {paragraph}
@@ -171,7 +171,7 @@ export function LeadershipProfile({
               inert={!open}
             >
               <div className="overflow-hidden">
-                <div className="flex flex-col gap-4 pt-4 text-sm leading-[1.3] opacity-80 max-phone:text-[13px]">
+                <div className="flex flex-col gap-4 pt-4 text-[16.94px] leading-[1.3] opacity-80 max-phone:text-[14.3px]">
                   {more.paragraphs.map((paragraph, i) => (
                     <p key={paragraph} className="!mb-0 !max-w-none">
                       <Chars
@@ -183,7 +183,7 @@ export function LeadershipProfile({
                   ))}
                 </div>
                 {more.signOff && (
-                  <p className="!mt-6 !mb-0 text-sm leading-[1.14] font-bold max-phone:text-[13px]">
+                  <p className="!mt-6 !mb-0 text-[16.94px] leading-[1.14] font-bold max-phone:text-[14.3px]">
                     <Chars
                       text={more.signOff[0]}
                       start={lines[paragraphCount].start}

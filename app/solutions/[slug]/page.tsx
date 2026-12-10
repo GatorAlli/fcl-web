@@ -106,7 +106,7 @@ export default async function SolutionPage({
               <h1 className="mb-6">
                 <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
               </h1>
-              <p className="m-0 max-w-[52ch] text-[17px] leading-[1.28] text-muted phone:text-[14px]">
+              <p className="m-0 max-w-[52ch] text-[18.7px] leading-[1.28] text-muted phone:text-[15.4px]">
                 <AnimatedCopy>{solutionCopy[slug].lead}</AnimatedCopy>
               </p>
             </header>
@@ -117,17 +117,17 @@ export default async function SolutionPage({
               <ProfileProse
                 paragraphs={copy.paragraphs}
                 bullets={copy.bullets}
-                className="!text-[16px] !leading-[1.36] phone:!text-[14px]"
+                className="!text-[17.6px] !leading-[1.36] phone:!text-[15.4px]"
               />
               {copy.sections?.map((section) => (
                 <section key={section.heading} className="mt-10 max-phone:mt-8">
-                  <h2 className="mb-4 max-w-[36ch] text-[clamp(22px,2vw,28px)] max-phone:text-[21px]">
+                  <h2 className="mb-4 max-w-[36ch] text-[clamp(19.8px,1.8vw,25.2px)] max-phone:text-[18.9px]">
                     <AnimatedCopy>{section.heading}</AnimatedCopy>
                   </h2>
                   <ProfileProse
                     paragraphs={section.paragraphs}
                     bullets={section.bullets}
-                    className="!text-[16px] !leading-[1.36] phone:!text-[14px] [&>ul+p]:mt-6"
+                    className="!text-[17.6px] !leading-[1.36] phone:!text-[15.4px] [&>ul+p]:mt-6"
                   />
                 </section>
               ))}
@@ -167,7 +167,7 @@ export default async function SolutionPage({
                   className="aspect-auto h-auto min-h-0 w-full overflow-visible bg-transparent"
                   imgClassName="h-auto object-contain desktop:max-h-[470px]"
                 />
-                <figcaption className="pt-3 text-[15px] leading-[1.2] text-muted max-phone:text-[14px]">
+                <figcaption className="pt-3 text-[16.5px] leading-[1.2] text-muted max-phone:text-[15.4px]">
                   {photoAlt(contextImage) ?? context.caption}
                 </figcaption>
               </figure>

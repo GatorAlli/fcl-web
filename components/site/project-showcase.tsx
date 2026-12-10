@@ -96,12 +96,12 @@ export function ProjectShowcase({
                   />
                 </div>
                 <div className="pt-[18px]">
-                  <Heading className="mb-3 text-[clamp(25px,2.4vw,36px)] leading-[1.04] max-phone:text-[24px]">
+                  <Heading className="mb-3 text-[clamp(22.5px,2.16vw,32.4px)] leading-[1.04] max-phone:text-[21.6px]">
                     <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 [transition:background-size_300ms_cubic-bezier(0.22,1,0.36,1),color_300ms] group-hover/card:bg-[length:100%_2px] group-hover/card:text-link group-focus-visible/card:bg-[length:100%_2px] group-focus-visible/card:text-link motion-reduce:transition-none">
                       {project.title}
                     </span>
                   </Heading>
-                  <p className="m-0 text-[15px] text-muted transition-colors duration-300 group-hover/card:text-link group-focus-visible/card:text-link motion-reduce:transition-none phone:text-[14px]">
+                  <p className="m-0 text-[16.5px] text-muted transition-colors duration-300 group-hover/card:text-link group-focus-visible/card:text-link motion-reduce:transition-none phone:text-[15.4px]">
                     {project.description}
                   </p>
                 </div>

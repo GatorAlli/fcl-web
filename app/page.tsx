@@ -27,7 +27,7 @@ const stripHeading =
   "mb-4 flex items-center justify-between gap-8 max-desktop:block";
 
 const stripTitle =
-  "m-0 text-[35px] phone:text-[clamp(30.6px,3.57vw,57.8px)] leading-[1] tracking-[-0.045em]";
+  "m-0 text-[31.5px] phone:text-[clamp(27.54px,3.21vw,52.02px)] leading-[1] tracking-[-0.045em]";
 
 export default function Home() {
   return (

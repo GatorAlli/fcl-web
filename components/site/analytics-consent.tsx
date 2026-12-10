@@ -188,11 +188,11 @@ export function AnalyticsConsentProvider({
             id="analytics-consent-title"
             ref={title}
             tabIndex={-1}
-            className="mb-[6px] font-display text-[20px] leading-[1.04] font-bold tracking-normal max-phone:text-[19px]"
+            className="mb-[6px] font-display text-[18px] leading-[1.04] font-bold tracking-normal max-phone:text-[17.1px]"
           >
             {preferencesOpen ? "Cookie Settings" : "Optional Analytics"}
           </h2>
-          <p className="m-0 font-reading text-[14px] leading-[1.28] font-normal text-muted max-phone:text-[13px]">
+          <p className="m-0 font-reading text-[15.4px] leading-[1.28] font-normal text-muted max-phone:text-[14.3px]">
             Help us understand visits and improve site performance by allowing
             Google Analytics and Cloudflare Web Analytics. See our{" "}
             <Link

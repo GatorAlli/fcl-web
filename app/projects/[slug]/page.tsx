@@ -63,7 +63,7 @@ export default async function Project({
               { label: project.title },
             ]}
           />
-          <h1 className="text-[35px] phone:text-[clamp(30.6px,3.4vw,54.4px)]">
+          <h1 className="text-[31.5px] phone:text-[clamp(27.54px,3.06vw,48.96px)]">
             <AnimatedCopy>{titleCase(project.title)}</AnimatedCopy>
           </h1>
           <p>
@@ -175,7 +175,7 @@ export default async function Project({
         </Link>
         <Link href={`/projects/${next.slug}`}>
           <span className={dataLabel}>Next reference</span>
-          <h2 className="max-w-[24ch] text-[29px] phone:text-[25.5px]">
+          <h2 className="max-w-[24ch] text-[26.1px] phone:text-[22.95px]">
             <AnimatedCopy>{titleCase(next.title)}</AnimatedCopy>
           </h2>
         </Link>

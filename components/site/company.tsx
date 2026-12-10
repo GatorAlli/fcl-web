@@ -12,15 +12,15 @@ export function Company() {
       id="about"
       aria-labelledby="about-heading"
     >
-      <h2
-        id="about-heading"
-        className="font-impact text-[clamp(42px,6vw,96px)] leading-[1] font-normal text-link max-phone:text-[39px] phone:text-[clamp(35.7px,5.1vw,81.6px)]"
-      >
-        <DisplayText text="About Felix" />
-      </h2>
       <div className="grid grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-start gap-12 max-desktop:grid-cols-[minmax(0,1fr)] max-desktop:gap-8">
         <div>
-          <p className="text-[17px] leading-[1.28] phone:text-[14px]">
+          <h2
+            id="about-heading"
+            className="font-impact text-[clamp(37.8px,5.4vw,86.4px)] leading-[1] font-normal text-link max-phone:text-[35.1px] phone:text-[clamp(32.13px,4.59vw,73.44px)]"
+          >
+            <DisplayText text="About Felix" />
+          </h2>
+          <p className="text-[18.7px] leading-[1.28] phone:text-[15.4px]">
             <AnimatedCopy>{foundingStatement}</AnimatedCopy>
           </p>
           <Link
@@ -31,7 +31,7 @@ export function Company() {
           </Link>
         </div>
         <div className="@container min-w-0">
-          <blockquote className="m-0 text-[clamp(14px,6.5cqw,48px)] leading-[1] font-bold tracking-tight text-white max-phone:text-[calc(clamp(14px,6.5cqw,48px)-1px)]">
+          <blockquote className="m-0 text-[clamp(12.6px,5.85cqw,43.2px)] leading-[1] font-bold tracking-tight text-white max-phone:text-[calc(clamp(12.6px,5.85cqw,43.2px)-0.9px)]">
             <AnimatedCopy>
               <span className="block whitespace-nowrap">
                 We advise, we design,

@@ -11,7 +11,7 @@ export function CompanyDataSheet() {
           <dt className="m-0 font-reading text-[15px] leading-[1.28] font-normal text-link max-phone:text-[14px]">
             <AnimatedCopy>{field}</AnimatedCopy>
           </dt>
-          <dd className="m-0 font-reading text-[19px] leading-[1.32] font-normal text-ink max-phone:text-[16px] phone:text-[14px]">
+          <dd className="m-0 font-reading text-[20.9px] leading-[1.32] font-normal text-ink max-phone:text-[17.6px] phone:text-[15.4px]">
             <AnimatedCopy>{value}</AnimatedCopy>
           </dd>
         </div>

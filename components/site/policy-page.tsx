@@ -82,7 +82,7 @@ export function PolicyPage({
             ))}
           </ul>
         </nav>
-        <article className="max-w-none text-[18px] leading-[1.4] max-phone:text-[15px] phone:text-[14px] [&_p:last-child]:mb-0 [&>section+section]:mt-8 [&>section+section]:border-t [&>section+section]:border-rule [&>section+section]:pt-8">
+        <article className="max-w-none text-[19.8px] leading-[1.4] max-phone:text-[16.5px] phone:text-[15.4px] [&_p:last-child]:mb-0 [&>section+section]:mt-8 [&>section+section]:border-t [&>section+section]:border-rule [&>section+section]:pt-8">
           {sections.map((section) => (
             <section
               key={section.id}
@@ -91,7 +91,7 @@ export function PolicyPage({
             >
               <h2
                 id={`${section.id}-heading`}
-                className="mb-3.5 text-[clamp(22px,2.2vw,28px)] leading-[1] tracking-[-0.02em] max-phone:text-[21px]"
+                className="mb-3.5 text-[clamp(19.8px,1.98vw,25.2px)] leading-[1] tracking-[-0.02em] max-phone:text-[18.9px]"
               >
                 {titleCase(section.title)}
               </h2>
@@ -100,12 +100,12 @@ export function PolicyPage({
           ))}
         </article>
         <aside
-          className="border border-t-[3px] border-rule border-t-link p-6 text-[15px] leading-[1.32] max-phone:text-[14px] min-[900px]:sticky min-[900px]:top-24 min-[900px]:max-h-[calc(100dvh-112px)] min-[900px]:overflow-y-auto"
+          className="border border-t-[3px] border-rule border-t-link p-6 text-[16.5px] leading-[1.32] max-phone:text-[15.4px] min-[900px]:sticky min-[900px]:top-24 min-[900px]:max-h-[calc(100dvh-112px)] min-[900px]:overflow-y-auto"
           aria-labelledby="policy-summary"
         >
           <h2
             id="policy-summary"
-            className="mb-3.5 text-[20px] leading-[1] tracking-[-0.02em] max-phone:text-[19px]"
+            className="mb-3.5 text-[18px] leading-[1] tracking-[-0.02em] max-phone:text-[17.1px]"
           >
             The Short Version
           </h2>
@@ -116,7 +116,7 @@ export function PolicyPage({
               </li>
             ))}
           </ul>
-          <p className="m-0 border-b border-rule pb-4 text-[13px] text-muted max-phone:text-[12px]">
+          <p className="m-0 border-b border-rule pb-4 text-[14.3px] text-muted max-phone:text-[13.2px]">
             A summary only. The full text applies.
           </p>
           <p className="mt-4 mb-0">
