@@ -15,20 +15,16 @@ export function DirectionIcon({ className }: { className?: string }) {
   );
 }
 
-/** Double chevron with a small leading stroke and a larger one in front. */
-export function DoubleChevronIcon({ className }: { className?: string }) {
+/** Remix Icon "arrow-down-wide-line", turned to point right. */
+export function WideChevronIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M5 6.5 10.5 12 5 17.5M10.5 3l9 9-9 9" />
+      <path d="M15.6315 12 10.8838 21 9.11619 20.0661 13.3685 12 9.11619 3.93388 10.8838 3z" />
     </svg>
   );
 }

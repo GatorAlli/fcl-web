@@ -114,7 +114,7 @@ fcl-web/
 │       ├── contact-form-confirmation.tsx # post-submit confirmation (received, or email draft ready)
 │       ├── contact-form-fields.tsx     # form primitives: radio choice cards, text inputs, textarea, field errors
 │       ├── count-up-number.tsx         # animated number counter
-│       ├── direction-icon.tsx          # directional icons (menu chevron, card double chevron)
+│       ├── direction-icon.tsx          # directional icons (menu chevron, card wide chevron)
 │       ├── element-defaults.ts         # element default classes applied on <html>
 │       ├── display-text.tsx            # large display typography component
 │       ├── hero.tsx                     # page hero section

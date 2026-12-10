@@ -7,7 +7,7 @@ import Link from "next/link";
 import { asset, referenceProjects } from "@/lib/company-profile";
 import { Photo, EditorialSection } from "./page-parts";
 import { BrandSelect } from "./brand-select";
-import { DoubleChevronIcon } from "./direction-icon";
+import { WideChevronIcon } from "./direction-icon";
 import { titleCase } from "@/lib/title-case";
 
 const sectors = [
@@ -116,10 +116,10 @@ export function HomeSectors() {
                         className="absolute inset-0 h-full w-full object-cover"
                       />
                       <span className="relative z-[2] flex w-full items-end justify-between gap-3 p-4">
-                        <span className="relative inline-block pb-1 text-[18px] leading-[1] font-medium transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none max-phone:text-[17px]">
+                        <span className="relative inline-block pb-1 text-left text-[18px] leading-[1] font-medium hyphens-none transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none max-phone:text-[17px]">
                           {project.title}
                         </span>
-                        <DoubleChevronIcon className="mb-1 h-5 w-5 shrink-0" />
+                        <WideChevronIcon className="mb-1 h-5 w-5 shrink-0" />
                       </span>
                     </Link>
                   </li>
