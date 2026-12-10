@@ -28,7 +28,7 @@ project data in 6.2 (only the "related projects" links are built) and phase 5.
 | Business Profile | Not set up                                                                                         |
 | Social profile   | Facebook: https://www.facebook.com/felixcontrols/ (LinkedIn is not to be linked)                   |
 | Opening hours    | Saturday to Thursday, 9 AM to 6 PM. Friday closed                                                  |
-| Head office      | Felix Controls Limited, 113/B Love Rd, Dhaka 1212                                                  |
+| Head office      | Felix Controls Limited, 113/B Love Rd, Dhaka 1208                                                  |
 | Main phone       | +880 1713080002 (also +880 2 222240072, +880 2 222240073, +880 9678777874)                         |
 
 ## 2. Executive summary
@@ -106,7 +106,7 @@ rendered from a typed object, escaping `<` characters.
 
 | Where                    | Types                                                                               | Content                                                                                                                                                                                                                                                   |
 | ------------------------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Root layout (every page) | `Organization` + `LocalBusiness` (single `@id` `https://felixbd.com/#organization`) | Name, logo, URL, `foundingDate` 2010-12, address (113/B Love Rd, Dhaka 1212, BD), main phone, other phones as `contactPoint`, email, `openingHoursSpecification` (Sa, Su, Mo, Tu, We, Th 09:00 to 18:00), `sameAs` Facebook only, `areaServed` Bangladesh |
+| Root layout (every page) | `Organization` + `LocalBusiness` (single `@id` `https://felixbd.com/#organization`) | Name, logo, URL, `foundingDate` 2010-12, address (113/B Love Rd, Dhaka 1208, BD), main phone, other phones as `contactPoint`, email, `openingHoursSpecification` (Sa, Su, Mo, Tu, We, Th 09:00 to 18:00), `sameAs` Facebook only, `areaServed` Bangladesh |
 | Root layout              | `WebSite`                                                                           | Name, URL, publisher → organization `@id`                                                                                                                                                                                                                 |
 | Solution pages           | `Service` + `BreadcrumbList`                                                        | `serviceType`, provider → organization, `areaServed` Bangladesh, brand where the page names one                                                                                                                                                           |
 | Sector and project pages | `BreadcrumbList`                                                                    | Matches the visible breadcrumbs                                                                                                                                                                                                                           |
@@ -234,7 +234,7 @@ The owner creates and verifies the profile; Claude can't do this. Recommended fi
 | Name                  | Felix Controls Limited (no keywords added)                                                                                                                   |
 | Primary category      | The closest match available in Bangladesh, chosen from Google's picker (candidates: "Building automation company" if offered, else "Engineering consultant") |
 | Additional categories | Only those that fit, e.g. "Fire protection system supplier", "Security system supplier"                                                                      |
-| Address               | Felix Controls Limited, 113/B Love Rd, Dhaka 1212, shown (customers can visit the office)                                                                    |
+| Address               | Felix Controls Limited, 113/B Love Rd, Dhaka 1208, shown (customers can visit the office)                                                                    |
 | Hours                 | Saturday to Thursday, 9 AM to 6 PM; Friday closed                                                                                                            |
 | Phone                 | +880 1713080002                                                                                                                                              |
 | Website               | `https://felixbd.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`                                                                                 |

@@ -10,7 +10,7 @@ export const companyData = [
   ["Incorporation", "Companies Act 1994, Certificate No. C88761/10"],
   [
     "Head office",
-    "Felix Controls Limited, 113/B Love Rd, Dhaka 1212, Bangladesh",
+    "Felix Controls Limited, 113/B Love Rd, Dhaka 1208, Bangladesh",
   ],
   ["Track record", "400+ projects, 100+ customers, 15+ years"],
   ["Scope", "Planning, design, installation, commissioning and maintenance"],

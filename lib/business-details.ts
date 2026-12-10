@@ -7,7 +7,7 @@ export const businessDetails = {
   otherPhones: ["+8802222240072", "+8802222240073", "+8809678777874"],
   street: "113/B Love Rd",
   city: "Dhaka",
-  postalCode: "1212",
+  postalCode: "1208",
   countryCode: "BD",
   founded: "2010-12",
   hoursText: "Saturday to Thursday, 9 AM to 6 PM. Friday closed",

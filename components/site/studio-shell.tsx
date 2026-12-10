@@ -10,11 +10,11 @@ import {
   solutions,
   sectors,
   referenceProjects,
-  solutionGroups,
   projectCategories,
 } from "@/lib/company-profile";
 import { FooterPrivacyLinks } from "./analytics-consent";
 import { DirectionIcon } from "./direction-icon";
+import { orderedSolutions, SolutionCard } from "./solution-card";
 import { businessDetails } from "@/lib/business-details";
 import { brandPages } from "@/lib/partners";
 import { titleCase } from "@/lib/title-case";
@@ -175,6 +175,97 @@ function MobileSection({
     </details>
   );
 }
+type MobilePanelKey = "solutions" | "projects";
+const mobileScreen =
+  "absolute inset-0 overflow-y-auto overscroll-contain px-gutter duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]";
+/* Visibility is only transitioned on the way out: a screen sliding in has to be
+   focusable at once, and a hidden one must stay out of the tab order. */
+const screenShown = "transition-[translate]";
+const screenHidden = "invisible transition-[translate,visibility]";
+
+function MobileDrillRow({
+  title,
+  panel,
+  open,
+  active,
+  onOpen,
+}: {
+  title: string;
+  panel: MobilePanelKey;
+  open: boolean;
+  active: boolean;
+  onOpen: (panel: MobilePanelKey, opener: HTMLButtonElement) => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls={`mobile-${panel}`}
+      onClick={(event) => onOpen(panel, event.currentTarget)}
+      className={cn(
+        mobileRow,
+        "border-x-0 border-t-0 bg-transparent px-0 text-left",
+        active && "text-link",
+      )}
+    >
+      {title}
+      <span className="h-5 w-5 shrink-0">
+        <ActionChevron />
+      </span>
+    </button>
+  );
+}
+function MobilePanel({
+  panel,
+  title,
+  open,
+  onBack,
+  children,
+}: {
+  panel: MobilePanelKey;
+  title: string;
+  open: boolean;
+  onBack: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      id={`mobile-${panel}`}
+      className={cn(
+        mobileScreen,
+        "pb-7",
+        open ? screenShown : cn(screenHidden, "translate-x-full"),
+      )}
+    >
+      <button
+        type="button"
+        onClick={onBack}
+        className={cn(
+          mobileRow,
+          "sticky top-0 z-10 min-h-16 justify-start border-x-0 border-t-0 bg-paper px-0 text-left font-bold",
+        )}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0"
+        >
+          <path
+            d="M19 12H5m6-6-6 6 6 6"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span className="sr-only">Back from </span>
+        {title}
+      </button>
+      <div className="grid gap-5 pt-5">{children}</div>
+    </div>
+  );
+}
 function MobileMenu({
   close,
   pathname,
@@ -182,47 +273,141 @@ function MobileMenu({
   close: () => void;
   pathname: string;
 }) {
+  const [panel, setPanel] = useState<MobilePanelKey | null>(null);
+  const menu = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
   const current = (href: string) => (pathname === href ? "page" : undefined);
   const navigate = (event: React.MouseEvent<HTMLAnchorElement>) =>
     projectLinkClick(event, close);
+  const openPanel = (next: MobilePanelKey, button: HTMLButtonElement) => {
+    opener.current = button;
+    setPanel(next);
+  };
+  const back = () => setPanel(null);
+  useEffect(() => {
+    // Follow the slide with focus: the back button going in, the same row coming out.
+    const target = panel
+      ? menu.current?.querySelector<HTMLButtonElement>(
+          `#mobile-${panel} > button`,
+        )
+      : opener.current;
+    target?.focus({ preventScroll: true });
+  }, [panel]);
   return (
-    <nav className="grid" aria-label="Main navigation">
-      <Link
-        href="/"
-        onClick={close}
-        aria-current={current("/")}
-        className={mobileRow}
+    <nav
+      ref={menu}
+      className="relative h-[calc(100svh_-_72px)] overflow-clip"
+      aria-label="Main navigation"
+    >
+      <div
+        className={cn(
+          mobileScreen,
+          "py-7",
+          panel ? cn(screenHidden, "-translate-x-full") : screenShown,
+        )}
       >
-        Home
-      </Link>
-      <MobileSection
-        title="Solutions & Services"
-        active={
-          pathname.startsWith("/solutions") ||
-          pathname.startsWith("/sectors") ||
-          pathname === "/services"
-        }
-      >
-        {solutionGroups.map(([key, label]) => (
-          <div key={key}>
-            <p className="m-0 mb-1 text-[14px] font-bold text-muted max-phone:text-[13px]">
-              {label}
-            </p>
-            {solutions
-              .filter((item) => item.group === key)
-              .map((item) => (
+        <div className="grid">
+          <Link
+            href="/"
+            onClick={close}
+            aria-current={current("/")}
+            className={mobileRow}
+          >
+            Home
+          </Link>
+          <MobileDrillRow
+            title="Solutions & Services"
+            panel="solutions"
+            open={panel === "solutions"}
+            active={
+              pathname.startsWith("/solutions") ||
+              pathname.startsWith("/sectors") ||
+              pathname === "/services"
+            }
+            onOpen={openPanel}
+          />
+          <MobileDrillRow
+            title="Reference Projects"
+            panel="projects"
+            open={panel === "projects"}
+            active={pathname.startsWith("/projects")}
+            onOpen={openPanel}
+          />
+          <Link
+            href="/about"
+            onClick={close}
+            aria-current={current("/about")}
+            className={mobileRow}
+          >
+            About
+          </Link>
+          <MobileSection
+            title="Company"
+            active={["/partners", "/clients", "/careers", "/resources"].some(
+              (href) => pathname.startsWith(href),
+            )}
+          >
+            <div>
+              {[
+                ["/partners", "Our Partners"],
+                ["/clients", "Our Clients"],
+                ["/careers", "Careers"],
+                ["/resources", "Resources"],
+              ].map(([href, label]) => (
                 <Link
-                  key={item.slug}
-                  href={`/solutions/${item.slug}`}
+                  key={href}
+                  href={href}
                   onClick={close}
-                  aria-current={current(`/solutions/${item.slug}`)}
+                  aria-current={current(href)}
                   className={mobileSubLink}
                 >
-                  {titleCase(item.title)}
+                  {label}
                 </Link>
               ))}
-          </div>
-        ))}
+              <a
+                href={brochure}
+                download
+                onClick={close}
+                data-analytics-event="brochure_download_click"
+                className={mobileSubLink}
+              >
+                Download Company Profile (PDF)
+              </a>
+            </div>
+          </MobileSection>
+          <Link
+            href="/contact"
+            onClick={close}
+            aria-current={current("/contact")}
+            className="mt-6 flex min-h-13 items-center justify-center bg-brand px-5 py-3.5 text-[18px] font-bold text-surface hover:bg-brand-deep hover:text-surface max-phone:text-[17px]"
+          >
+            Contact Us
+          </Link>
+        </div>
+      </div>
+      <MobilePanel
+        panel="solutions"
+        title="Solutions & Services"
+        open={panel === "solutions"}
+        onBack={back}
+      >
+        <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 phone:grid-cols-4">
+          {orderedSolutions.map((item) => (
+            <li key={item.slug} className="last:col-span-2">
+              <SolutionCard
+                solution={item}
+                onClick={close}
+                current={pathname === `/solutions/${item.slug}`}
+                className={cn(
+                  "aspect-[4/5]",
+                  item === orderedSolutions.at(-1) &&
+                    "aspect-[2/1] phone:aspect-auto phone:h-full",
+                )}
+                titleClassName="right-3 bottom-3 left-3 text-[15px] leading-[1.1] max-phone:text-[15px]"
+              />
+            </li>
+          ))}
+        </ul>
         <div className="flex flex-wrap gap-2">
           {[
             ["/solutions", "All Solutions"],
@@ -240,10 +425,12 @@ function MobileMenu({
             </Link>
           ))}
         </div>
-      </MobileSection>
-      <MobileSection
+      </MobilePanel>
+      <MobilePanel
+        panel="projects"
         title="Reference Projects"
-        active={pathname.startsWith("/projects")}
+        open={panel === "projects"}
+        onBack={back}
       >
         <div>
           {projectCategories.slice(1).map(([value, label]) => (
@@ -273,57 +460,7 @@ function MobileMenu({
             </Link>
           ))}
         </div>
-      </MobileSection>
-      <Link
-        href="/about"
-        onClick={close}
-        aria-current={current("/about")}
-        className={mobileRow}
-      >
-        About
-      </Link>
-      <MobileSection
-        title="Company"
-        active={["/partners", "/clients", "/careers", "/resources"].some(
-          (href) => pathname.startsWith(href),
-        )}
-      >
-        <div>
-          {[
-            ["/partners", "Our Partners"],
-            ["/clients", "Our Clients"],
-            ["/careers", "Careers"],
-            ["/resources", "Resources"],
-          ].map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={close}
-              aria-current={current(href)}
-              className={mobileSubLink}
-            >
-              {label}
-            </Link>
-          ))}
-          <a
-            href={brochure}
-            download
-            onClick={close}
-            data-analytics-event="brochure_download_click"
-            className={mobileSubLink}
-          >
-            Download Company Profile (PDF)
-          </a>
-        </div>
-      </MobileSection>
-      <Link
-        href="/contact"
-        onClick={close}
-        aria-current={current("/contact")}
-        className="mt-6 flex min-h-13 items-center justify-center bg-brand px-5 py-3.5 text-[18px] font-bold text-surface hover:bg-brand-deep hover:text-surface max-phone:text-[17px]"
-      >
-        Contact Us
-      </Link>
+      </MobilePanel>
     </nav>
   );
 }
@@ -644,44 +781,33 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           onMouseEnter={cancelMenuClose}
           onMouseLeave={scheduleMenuClose}
         >
-          <div className="m-auto px-gutter py-7 desktop:pb-2">
-            {menu === "all" && <MobileMenu close={close} pathname={pathname} />}
+          {menu === "all" && <MobileMenu close={close} pathname={pathname} />}
+          <div
+            className="m-auto px-gutter py-7 desktop:pb-2"
+            hidden={menu === "all"}
+          >
             {menu === "solutions" && (
               <nav
-                className="mx-auto grid w-full max-w-[1320px] grid-cols-[repeat(4,_minmax(0,_1fr))_minmax(200px,_0.9fr)] gap-x-10 pb-5"
+                /* The width follows the window height so both card rows fit without scrolling. */
+                className="mx-auto w-full max-w-[max(820px,_min(1320px,_calc((100svh_-_200px)_*_2.25_+_60px)))]"
                 aria-label="Explore solutions and services"
               >
-                {solutionGroups.map(([key, label]) => (
-                  <div key={key}>
-                    <p className={menuEyebrow}>{label}</p>
-                    <ul className="m-0 list-none p-0">
-                      {solutions
-                        .filter((item) => item.group === key)
-                        .map((item) => (
-                          <li key={item.slug}>
-                            <Link
-                              href={`/solutions/${item.slug}`}
-                              onClick={close}
-                              aria-current={
-                                pathname === `/solutions/${item.slug}`
-                                  ? "page"
-                                  : undefined
-                              }
-                              className={cn(
-                                "block py-2 text-[17px] aria-[current=page]:text-link max-phone:text-[16px]",
-                                menuLink,
-                                "w-fit origin-left transition-[color,scale] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 focus-visible:scale-105 motion-reduce:transition-[color]",
-                              )}
-                            >
-                              {titleCase(item.title)}
-                            </Link>
-                          </li>
-                        ))}
-                    </ul>
-                  </div>
-                ))}
-                <div className="border-l border-rule pl-8">
-                  <p className={menuEyebrow}>Explore</p>
+                <ul className="m-0 grid list-none grid-cols-12 gap-3 p-0">
+                  {orderedSolutions.map((item) => (
+                    <li
+                      key={item.slug}
+                      className="col-span-2 nth-[7]:col-start-2"
+                    >
+                      <SolutionCard
+                        solution={item}
+                        onClick={close}
+                        current={pathname === `/solutions/${item.slug}`}
+                        titleClassName="right-3 bottom-3 left-3 text-[clamp(13px,1.2vw,18px)] leading-[1.1] max-phone:text-[13px]"
+                      />
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-3 flex justify-center gap-10 border-t border-rule pt-1">
                   {[
                     ["/solutions", "All Solutions"],
                     ["/services", "Engineering Services"],
@@ -692,7 +818,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                       href={href}
                       onClick={close}
                       className={cn(
-                        "block py-2 text-[17px] font-bold max-phone:text-[16px]",
+                        "block py-2 text-[17px] font-bold",
                         menuLink,
                       )}
                     >
@@ -880,7 +1006,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                   <AnimatedCopy>
                     Felix Controls Limited, 113/B Love Rd
                     <br />
-                    Dhaka 1212, Bangladesh
+                    Dhaka 1208, Bangladesh
                   </AnimatedCopy>
                 </address>
               </div>

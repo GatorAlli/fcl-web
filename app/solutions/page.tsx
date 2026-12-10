@@ -1,25 +1,16 @@
-import Image from "next/image";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { sitePageMetadata } from "@/lib/site-metadata";
 import { pageCopy } from "@/lib/seo-copy";
-import Link from "next/link";
-import { asset, solutions } from "@/lib/company-profile";
+import {
+  orderedSolutions,
+  SolutionCard,
+} from "@/components/site/solution-card";
 import { Breadcrumbs, PageIntro } from "@/components/site/page-parts";
-import { titleCase } from "@/lib/title-case";
 import { container } from "@/components/site/styles";
 export const metadata = sitePageMetadata(
   "/solutions",
   pageCopy.solutions.title,
   pageCopy.solutions.description,
-);
-const groupOrder = [
-  "Building & industrial systems",
-  "Connected spaces",
-  "Safety & security",
-  "HVAC & field products",
-];
-const orderedSolutions = groupOrder.flatMap((group) =>
-  solutions.filter((s) => s.group === group),
 );
 export default function Solutions() {
   return (
@@ -33,26 +24,7 @@ export default function Solutions() {
               key={s.slug}
               className="col-span-2 nth-[7]:col-start-2 max-[901px]:col-span-1 max-[901px]:nth-[7]:col-start-auto"
             >
-              <Link
-                href={`/solutions/${s.slug}`}
-                className="group relative block aspect-[3/4] overflow-hidden bg-brand-wash text-surface"
-              >
-                <Image
-                  src={asset(s.cardImage ?? s.image)}
-                  alt=""
-                  fill
-                  sizes="(max-width: 700px) 50vw, 17vw"
-                  unoptimized
-                  className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] group-focus-visible:scale-[1.05] motion-reduce:transition-none"
-                />
-                <span
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.65),transparent_50%)]"
-                  aria-hidden="true"
-                />
-                <span className="absolute right-[18px] bottom-[18px] left-[18px] text-[19px] leading-[1] font-medium transition-[color,text-shadow] duration-300 group-hover:text-link group-hover:text-shadow-[0_1px_3px_rgb(0_0_0/0.6),0_2px_10px_rgb(0_0_0/0.5)] group-focus-visible:text-link group-focus-visible:text-shadow-[0_1px_3px_rgb(0_0_0/0.6),0_2px_10px_rgb(0_0_0/0.5)] motion-reduce:transition-none max-phone:text-[18px]">
-                  {titleCase(s.title)}
-                </span>
-              </Link>
+              <SolutionCard solution={s} />
             </li>
           ))}
         </ul>

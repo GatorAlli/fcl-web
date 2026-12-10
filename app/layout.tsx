@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { AnalyticsConsentProvider } from "@/components/site/analytics-consent";
+import { elementDefaults } from "@/components/site/element-defaults";
 import { JsonLd } from "@/components/site/json-ld";
 import { StudioShell } from "@/components/site/studio-shell";
 import {
@@ -66,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${poppins.variable} ${archivo.variable} ${plexMono.variable} ${publicSans.variable}`}
+      className={`${manrope.variable} ${poppins.variable} ${archivo.variable} ${plexMono.variable} ${publicSans.variable} ${elementDefaults}`}
     >
       <body className="m-0 bg-paper font-reading text-[17px] leading-[1.32] font-normal text-ink selection:bg-brand selection:text-surface max-narrow:text-[16px] phone:text-[14px]">
         <JsonLd data={siteJsonLd} />

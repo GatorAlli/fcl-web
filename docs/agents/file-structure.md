@@ -114,7 +114,7 @@ fcl-web/
 │       ├── contact-form-confirmation.tsx # post-submit confirmation (received, or email draft ready)
 │       ├── contact-form-fields.tsx     # form primitives: radio choice cards, text inputs, textarea, field errors
 │       ├── count-up-number.tsx         # animated number counter
-│       ├── direction-icon.tsx          # directional icon helper
+│       ├── direction-icon.tsx          # directional icons (menu chevron, card double chevron)
 │       ├── display-text.tsx            # large display typography component
 │       ├── hero.tsx                     # page hero section
 │       ├── home-expertise.tsx          # home page "expertise/solutions" section
@@ -134,6 +134,7 @@ fcl-web/
 │       ├── route-loading.tsx           # route-transition loading indicator
 │       ├── site-analytics.tsx          # consented GA4 + Cloudflare loading and click events
 │       ├── studio-shell.tsx            # app shell (header/footer/nav wrapper)
+│       ├── solution-card.tsx           # solution photo card and order (/solutions grid, header menus)
 │       ├── styles.ts                   # shared Tailwind class strings (container, buttonVariants, links, profile type)
 │       └── text-entrances.tsx          # text entrance animation wrapper
 │

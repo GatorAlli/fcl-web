@@ -78,7 +78,7 @@ export default function Contact() {
                     <AnimatedCopy>
                       Felix Controls Limited, 113/B Love Rd
                       <br />
-                      Dhaka 1212, Bangladesh
+                      Dhaka 1208, Bangladesh
                     </AnimatedCopy>
                   </address>
                   <a

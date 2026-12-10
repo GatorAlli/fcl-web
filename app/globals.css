@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-/* Brand tokens. Font families come from next/font variables set in app/layout.tsx. */
+/* Brand tokens only: styling is Tailwind utilities, and element defaults are in
+   components/site/element-defaults.ts. Font families come from next/font variables set in
+   app/layout.tsx. */
 @theme inline {
   --color-paper: #0c0c0c;
   --color-panel: #0c0c0c;
@@ -73,128 +75,6 @@
   @keyframes partner-pass {
     to {
       transform: translateX(-50%);
-    }
-  }
-}
-
-/* Element defaults only: no class selectors belong in this file (see AGENTS.md). */
-@layer base {
-  html {
-    color-scheme: dark;
-    scroll-padding-top: 88px;
-    scrollbar-gutter: stable;
-    scrollbar-color: var(--color-muted) var(--color-paper);
-    @media (forced-colors: active) {
-      scrollbar-color: auto;
-    }
-  }
-  ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-paper);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-muted);
-    border: 3px solid var(--color-paper);
-    border-radius: 8px;
-    &:hover {
-      background: var(--color-brand);
-    }
-    &:active {
-      background: var(--color-brand-deep);
-    }
-  }
-  button,
-  a {
-    -webkit-tap-highlight-color: transparent;
-  }
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
-  button:disabled {
-    opacity: 0.65;
-  }
-  a {
-    color: var(--color-link);
-    &:hover {
-      color: var(--color-surface);
-    }
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-link);
-    outline-offset: 4px;
-    @media (forced-colors: active) {
-      outline-color: Highlight;
-    }
-  }
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    margin: 0 0 24px;
-    word-break: keep-all;
-    overflow-wrap: normal;
-    hyphens: none;
-  }
-  h1 {
-    font-size: clamp(36px, 4.7vw, 72px);
-    @media (width < 651px) {
-      font-size: 35px;
-    }
-    @media (width >= 651px) {
-      font-size: clamp(30.6px, 3.995vw, 61.2px);
-    }
-  }
-  h2 {
-    font-size: clamp(30px, 3.4vw, 52px);
-    @media (width < 651px) {
-      font-size: 29px;
-    }
-    @media (width >= 651px) {
-      font-size: clamp(25.5px, 2.89vw, 44.2px);
-    }
-  }
-  h3 {
-    font-size: clamp(23px, 2vw, 30px);
-    @media (width < 651px) {
-      font-size: 22px;
-    }
-  }
-  p {
-    margin: 0 0 24px;
-  }
-  address {
-    font-style: normal;
-  }
-  small,
-  figcaption {
-    color: var(--color-muted);
-  }
-  small {
-    font-size: smaller; /* Preflight uses 80%; the design uses the browser default. */
-  }
-  figcaption {
-    margin-top: 12px;
-    font-size: 14px;
-    line-height: 1.28;
-    @media (width < 651px) {
-      font-size: 13px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
-      scroll-behavior: auto !important;
     }
   }
 }
