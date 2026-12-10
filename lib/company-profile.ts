@@ -2,6 +2,8 @@ import {
   profileSolutions,
   profileServiceStages,
   profileSectorIntro,
+  solutionPlainText,
+  stripLinks,
 } from "./profile-content";
 import { manufacturers } from "./official-sites";
 import { projectPhotography } from "./project-photography";
@@ -272,8 +274,8 @@ export const solutions: Solution[] = [
     ...solution,
     title: copy.title,
     partner: copy.brands.map((id) => manufacturers[id].name).join(", "),
-    intro: copy.paragraphs[0],
-    description: copy.paragraphs.join("\n\n"),
+    intro: stripLinks(copy.paragraphs[0]),
+    description: solutionPlainText(copy),
   };
 });
 

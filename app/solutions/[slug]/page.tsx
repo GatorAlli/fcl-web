@@ -130,6 +130,18 @@ export default async function SolutionPage({
             bullets={copy.bullets}
             className="!text-[clamp(17px,1.4vw,19px)] !leading-[1.7]"
           />
+          {copy.sections?.map((section) => (
+            <section key={section.heading} className="mt-10 max-phone:mt-8">
+              <h2 className="mb-4 max-w-[36ch] text-[clamp(22px,2vw,28px)] max-phone:text-[22px]">
+                <AnimatedCopy>{section.heading}</AnimatedCopy>
+              </h2>
+              <ProfileProse
+                paragraphs={section.paragraphs}
+                bullets={section.bullets}
+                className="!text-[clamp(17px,1.4vw,19px)] !leading-[1.7] [&>ul+p]:mt-6"
+              />
+            </section>
+          ))}
           <ManufacturerLinks brands={brands} />
           {partnerPages.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-x-6">

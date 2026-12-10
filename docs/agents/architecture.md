@@ -29,6 +29,11 @@ application/json` and should drop repeats of the same `submissionId`.
   defaults in `@layer base` (see the Tailwind-first rule in `AGENTS.md`). All component styling
   lives in `className` utilities; there are no component classes or CSS modules. See [`DESIGN.md`](../../DESIGN.md) for the full spec (colors, type, spacing,
   motion).
+- **Inline links in copy.** Solution page copy in `lib/profile-content.ts` (`profileSolutions`)
+  may contain `[label](href)` links; `ProfileProse` renders internal paths with `next/link` and
+  external URLs in a new tab. Use `stripLinks`/`solutionPlainText` wherever that text is used
+  as plain text (search, metadata). External links go only to manufacturers, standards bodies
+  and official client/project sites.
 - **Path alias:** `@/*` resolves to the repo root (`tsconfig.json`), e.g. `@/lib/company-data`.
 - **Routing:** every content section (`solutions`, `sectors`, `projects`) follows the same
   index + `[slug]` + `loading.tsx` pattern under `app/`.

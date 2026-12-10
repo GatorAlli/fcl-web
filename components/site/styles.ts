@@ -24,6 +24,10 @@ export const buttonVariants = cva(
 export const textLink =
   "inline-flex min-h-11 items-center py-2 font-bold text-link hover:text-surface";
 
+/** Links inside running text: underlined so they don't rely on colour alone. */
+export const proseLink =
+  "text-link underline decoration-1 underline-offset-[3px] hover:text-surface";
+
 export const sectionAction =
   "inline-flex min-h-11 items-center border border-quiet-rule px-5 py-2.5 text-[16px] font-bold text-link hover:bg-brand hover:text-surface";
 
