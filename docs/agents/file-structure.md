@@ -64,7 +64,7 @@ fcl-web/
 ├── app/                              # Next.js App Router routes
 │   ├── layout.tsx                    # root layout: fonts, <StudioShell>, metadata
 │   ├── page.tsx                       # home page
-│   ├── globals.css                    # Tailwind v4 import + @theme tokens + element defaults only
+│   ├── globals.css                    # Tailwind v4 import + @theme tokens only
 │   ├── not-found.tsx                  # 404 page
 │   ├── favicon.ico                    # browser-tab icon: company logo on white (16/32/48px)
 │   ├── apple-icon.png                 # 180px home-screen / touch icon: company logo on white
@@ -115,6 +115,7 @@ fcl-web/
 │       ├── contact-form-fields.tsx     # form primitives: radio choice cards, text inputs, textarea, field errors
 │       ├── count-up-number.tsx         # animated number counter
 │       ├── direction-icon.tsx          # directional icons (menu chevron, card double chevron)
+│       ├── element-defaults.ts         # element default classes applied on <html>
 │       ├── display-text.tsx            # large display typography component
 │       ├── hero.tsx                     # page hero section
 │       ├── home-expertise.tsx          # home page "expertise/solutions" section

@@ -25,9 +25,10 @@
 application/json` and should drop repeats of the same `submissionId`.
 - **Styling is Tailwind v4, CSS-first, utilities only.** There is no `tailwind.config.*`; theme
   tokens (colors, the black-canvas/white-nav brand palette, fonts, animations) are defined via
-  `@theme` in `app/globals.css`, which otherwise holds only the Tailwind import and element
-  defaults in `@layer base` (see the Tailwind-first rule in `AGENTS.md`). All component styling
-  lives in `className` utilities; there are no component classes or CSS modules. See [`DESIGN.md`](../../DESIGN.md) for the full spec (colors, type, spacing,
+  `@theme` in `app/globals.css`, which otherwise holds only the Tailwind import. Element defaults
+  are a class list in `components/site/element-defaults.ts`, applied on `<html>`; its selectors sit
+  inside `:where()` so any class on an element overrides them. All other styling lives in
+  `className` utilities; there are no component classes or CSS modules. See [`DESIGN.md`](../../DESIGN.md) for the full spec (colors, type, spacing,
   motion).
 - **Inline links in copy.** Solution page copy in `lib/profile-content.ts` (`profileSolutions`)
   may contain `[label](href)` links; `ProfileProse` renders internal paths with `next/link` and
