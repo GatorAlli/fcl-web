@@ -1,5 +1,5 @@
 // Cross-links between solution, sector and project pages, derived from shared
-// data (docs/seo-plan.md, section 6.4).
+// data.
 import { referenceProjects, sectors, solutions } from "./company-profile";
 
 // Transport and institutional projects have no matching sector page.

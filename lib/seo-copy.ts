@@ -1,4 +1,4 @@
-// Search titles and descriptions (docs/seo-plan.md, section 5). Titles get the
+// Search titles and descriptions. Titles get the
 // " | Felix Controls" suffix. Descriptions run 140 to 155 characters.
 // docs/seo-copy-review.md lists them for the owner's review.
 type PageCopy = { title: string; description: string };

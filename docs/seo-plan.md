@@ -1,288 +1,255 @@
 # SEO plan: felixbd.com
 
-Drafted 2026-11-29 using the `seo-audit` and `programmatic-seo` skills
-(coreyhaines31/marketingskills). Keyword research and competitor notes are in
-[seo-keyword-research.md](seo-keyword-research.md).
+Rewritten 2026-12-13 from an audit of the live site, using the `seo-audit` skill 2.3.1
+(coreyhaines31/marketingskills). It replaces the 2026-11-29 draft. Keyword and competitor notes are
+in [seo-keyword-research.md](seo-keyword-research.md), and page titles and descriptions in
+[seo-copy-review.md](seo-copy-review.md).
 
-**Status (2026-11-29):** phases 1 and 2 and the brand pages (6.1) are built on `feat/seo-plan`, not
-yet deployed. Final wording is in [seo-copy-review.md](seo-copy-review.md).
+**Goal:** the solution pages (Building Management, SCADA, Home Automation and the rest) show up on
+Google, and bring enquiries from facility owners, developers and consultants.
 
-**Check on 2026-12-13:** the titles, descriptions and sitemap are live and the certificate is
-renewed (expires 2027-06-28). `site:felixbd.com` on Google still lists casino spam pages from a
-compromise of an earlier site (they now return 404) and `site:felixbd.com/solutions` returns
-nothing. `www` still points at `ghs.googlehosted.com`. Next, in Search Console: check for unknown
-owners and security issues, submit the sitemap and request indexing of the solution pages.
+## 1. Summary
 
-Changes from this draft, decided by the owner:
+The site can be crawled and its on-page basics are sound. Search traffic is still people who already
+know the name. Five things hold it back:
 
-- The home title is "Felix Controls Limited", and the other titles are shorter than section 5's.
-- The six suggested brands have pages, using only claims already on the site.
-- Project detail pages are all kept.
+1. **Google has not caught up with the new site.** Six of the 11 solution pages did not appear in a
+   `site:` search, while casino spam from an old hack still did.
+2. **The Google Business Profile has no website link**, although it has 16 reviews and appears for
+   "felix bd".
+3. **Solution pages jump while loading on a phone** (layout shift 0.677, where under 0.1 is good).
+4. **Mobile loading is slow.** A quarter of real visits wait about 5 seconds or more for the main
+   content, and the site fails Core Web Vitals.
+5. **`www.felixbd.com` is still broken.**
 
-Still open: phase 0 (certificate, `www` DNS, Search Console), phase 3 (Business Profile), the
-project data in 6.2 (only the "related projects" links are built) and phase 5.
+**Quick wins:** add the website to the Business Profile, submit the sitemap and request indexing in
+Search Console, change one DNS record for `www`, and remove the loading placeholder that causes the
+layout shift.
 
-## 1. Context
+## 2. Where the site stands on Google
 
-| Item             | Answer                                                                                             |
-| ---------------- | -------------------------------------------------------------------------------------------------- |
-| Site type        | B2B engineering company, one head office, project work across Bangladesh                           |
-| SEO goal         | Enquiries (calls, `info@felixbd.com`, enquiry form) from facility owners, developers, consultants  |
-| Priority topics  | BMS / building automation, fire detection and suppression, security, HVAC controls, partner brands |
-| Language         | English only for now                                                                               |
-| Search Console   | Set up                                                                                             |
-| Business Profile | Not set up                                                                                         |
-| Social profile   | Facebook: https://www.facebook.com/felixcontrols/ (LinkedIn is not to be linked)                   |
-| Opening hours    | Saturday to Thursday, 9 AM to 6 PM. Friday closed                                                  |
-| Head office      | Felix Controls Limited, 113/B Love Rd, Dhaka 1208                                                  |
-| Main phone       | +880 1713080002 (also +880 2 222240072, +880 2 222240073, +880 9678777874)                         |
+### Search Console queries
 
-## 2. Executive summary
+From the owner's screenshot of 2026-12-13 (date range not shown):
 
-The site is technically clean (server-rendered, canonical URLs, sitemap, robots, HTTPS on the
-apex domain, one H1 per page). What holds it back:
+| Query                  | Clicks | Impressions |
+| ---------------------- | -----: | ----------: |
+| felix bd               |     21 |         312 |
+| felixbd                |     11 |          86 |
+| felix controls limited |     11 |          43 |
+| felixbd.com            |      2 |          10 |
+| dhaka felix            |      1 |          35 |
+| filix bd telegram      |      1 |          24 |
+| felix                  |      1 |          10 |
 
-1. **The `www` host is broken.** `www.felixbd.com` still points at `ghs.googlehosted.com`
-   (an old Google Sites/Blogger record), so it fails TLS. Anyone typing `www.` or following an old
-   link gets an error.
-2. **The TLS certificate expires on 10 December 2026**, 11 days from now. If it lapses, Google
-   stops crawling and browsers block visitors.
-3. **Titles and H1s don't say what the company does or where.** "Sectors", "Contact",
-   "Life Safety & Critical Asset Protection" and three misspelled headings ("Managment",
-   "Integreted") target no search query.
-4. **No structured data at all.** Google has nothing machine-readable that ties the brand to the
-   address, phone, hours and Facebook page.
-5. **The 16 project pages are thin.** Each has a title, a one-line description and a sector,
-   around 320 words in total, most of it navigation. They read as near-duplicates.
-6. **No Google Business Profile**, so the company can't appear in the map pack for
-   "BMS company Dhaka"-type searches.
+None of these names a service.
 
-**Quick wins:** fix `www` DNS, renew the certificate, fix the three typos, add Organization /
-LocalBusiness JSON-LD, rewrite the titles in section 5.
+### Searches on 2026-12-13
 
-## 3. Audit findings
+Run from Bangladesh, not signed in. One search each, first page only, so positions will vary.
 
-Evidence comes from a crawl of all 48 sitemap URLs on the live site (2026-11-29), `curl`/`openssl`
-checks, and the source code.
+| Query                                            | felixbd.com                           | Also on the page                            |
+| ------------------------------------------------ | ------------------------------------- | ------------------------------------------- |
+| felix bd                                         | First, with sitelinks; map card below | Facebook, LinkedIn                          |
+| felix controls limited                           | Second                                | Facebook (first), LinkedIn, EMIS, ZoomInfo  |
+| felix controls dhaka                             | Not seen                              | Facebook, unrelated companies               |
+| building management system company in Bangladesh | Not seen                              | AI Overview, iBMS Technology, Techno Apogee |
+| fire suppression system Bangladesh               | Not seen                              | Compliance BD, Techno Apogee, Red Fire      |
+| home automation company Dhaka                    | Not seen                              | SmartLife, Light & Logic, Bolt Smart        |
+| Honeywell Trend BMS Bangladesh                   | Not seen                              | Honeywell, The Aircons, BD Trade Info       |
+
+Sitelinks (the sub-links under the first result) are chosen by Google. They can't be requested.
+
+### Solution pages
+
+| Page under `/solutions/`    | In `site:felixbd.com/solutions` | Words of main text |
+| --------------------------- | ------------------------------- | -----------------: |
+| `building-management`       | No                              |                443 |
+| `scada`                     | No                              |                330 |
+| `home-automation`           | Yes, with its old title         |                260 |
+| `lighting-control`          | No                              |                284 |
+| `fire-detection`            | Yes                             |                384 |
+| `security`                  | Yes                             |                271 |
+| `variable-frequency-drives` | No                              |                273 |
+| `hvac-controls`             | No                              |                283 |
+| `sensors`                   | No                              |                262 |
+| `manual-valves`             | Yes                             |                217 |
+| `parking`                   | Yes                             |                234 |
+
+A `site:` search is only a sample. Search Console's URL Inspection is the authoritative answer.
+
+## 3. Findings
 
 ### 3.1 Crawlability and indexation
 
-| Issue                               | Impact | Evidence                                                                        | Fix                                                                                                                                                                                                                               | Priority |
-| ----------------------------------- | ------ | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `www.felixbd.com` fails TLS         | High   | `dig www.felixbd.com` → `ghs.googlehosted.com`; `curl` → `SSL_ERROR_SYSCALL`    | Owner/host: change the `www` DNS record to point at the cPanel server (CNAME `felixbd.com` or A `66.29.146.253`). The redirect rules in `scripts/deploy-cpanel.sh` already send `www` to the apex once traffic reaches the server | Critical |
-| Certificate expires 2026-12-10      | High   | `openssl x509 -dates` → `notAfter=Dec 10 23:59:59 2026 GMT`                     | Owner/host: renew now, or switch to cPanel AutoSSL so it renews itself                                                                                                                                                            | Critical |
-| Brand query doesn't return the site | High   | A search for `"Felix Controls" Bangladesh` returns LinkedIn posts only          | Submit the sitemap in Search Console, then request indexing for the home, solutions and contact pages. Re-check after 2 to 4 weeks                                                                                                | High     |
-| Sitemap has no `lastmod`            | Low    | `/sitemap.xml` shows `<loc>` only                                               | Add `lastModified` in `app/sitemap.ts` (build date, or per-page dates later)                                                                                                                                                      | Low      |
-| robots.txt                          | OK     | Allows all, references the sitemap                                              | No change                                                                                                                                                                                                                         | n/a      |
-| Canonicals and trailing slashes     | OK     | Every page self-canonicalises; `/about` 301s to `/about/`, matching the sitemap | No change                                                                                                                                                                                                                         | n/a      |
+| #   | Issue                                | Impact | Evidence                                                                                                                                  | Fix                                                            | Priority |
+| --- | ------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- |
+| T1  | Solution pages missing from Google   | High   | Table above                                                                                                                               | Section 5                                                      | Critical |
+| T2  | Old spam and stale text in Google    | High   | `site:felixbd.com` page 1 lists five casino pages (404 now) and an old contact snippet with a Tejgaon address and the second phone number | Section 5; keep the spam URLs as 404                           | Critical |
+| T3  | Old hack not ruled out               | High   | Spam pages existed; Search Console owners, security issues and server files have not been checked                                         | Section 5; ask the host to scan for unknown files and accounts | Critical |
+| T4  | `www` host broken                    | Medium | `www` is a CNAME to `ghs.googlehosted.com`; HTTPS fails, HTTP gives 404. The certificate already covers `www`                             | Section 6                                                      | High     |
+| T5  | `/sectors/lodging` returns 404       | Low    | The redirect in `next.config.ts` does not apply to the static export                                                                      | Add it to `scripts/deploy-cpanel.sh`                           | Low      |
+| T6  | Every sitemap date is the build date | Low    | All 53 `lastmod` values change on each build                                                                                              | Leave `lastmod` out, or set it per page when content changes   | Low      |
 
-### 3.2 On-page
+Passing: all 53 sitemap URLs return 200, none is `noindex`, each canonicals to itself, `robots.txt`
+allows crawling, HTTP redirects to HTTPS, and all 34 old-site URLs redirect with a 301.
 
-| Issue                                        | Impact | Evidence                                                                                                                                                    | Fix                                                                                                                                                       | Priority |
-| -------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| Misspelled titles and H1s                    | High   | "Integrated Building Managment System", "Integreted Security Management System", "Parking Guidance & Managment System" (`lib/profile-content.ts:15,84,158`) | Correct the spelling                                                                                                                                      | High     |
-| Titles don't contain the target query        | High   | 47 of 48 titles lack a service + location pairing (crawl table)                                                                                             | Section 5 proposals                                                                                                                                       | High     |
-| Fire detection page title has no keyword     | High   | "Life Safety & Critical Asset Protection"                                                                                                                   | "Fire Detection & Suppression Systems…"                                                                                                                   | High     |
-| Home automation and lighting control overlap | Medium | Both titles end in "Lighting Control System"                                                                                                                | Home automation page owns "home automation"; lighting page owns "lighting control"                                                                        | Medium   |
-| Brand suffix eats the title                  | Medium | " \| Felix Controls Limited" is 24 characters, so most titles truncate                                                                                      | Shorten the template suffix to " \| Felix Controls"                                                                                                       | Medium   |
-| Weak H1s on core pages                       | Medium | About: "Who we are ?", Services: "What we do?", Sectors: "Understanding Your Business Needs"                                                                | Section 5 proposals                                                                                                                                       | Medium   |
-| Some meta descriptions are short             | Low    | Parking 87, Security 98, Manual valves 104 characters; project pages 87 to 107                                                                              | Rewrite to 140 to 155 characters                                                                                                                          | Low      |
-| Sector photos have empty alt text            | Low    | Sector pages: 3 to 5 photos each with `alt=""`                                                                                                              | Descriptive alt where the photo carries meaning; keep `alt=""` for purely decorative images (the 80 homepage logo-marquee duplicates are correctly empty) | Low      |
+### 3.2 Speed and mobile
 
-### 3.3 Content quality
+**Lab**, PageSpeed Insights, mobile, one run per page on 2026-12-13:
 
-| Issue                                     | Impact             | Evidence                                                                              | Fix                                                                                                                                            | Priority |
-| ----------------------------------------- | ------------------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| Project pages are thin and near-identical | High               | 16 pages, about 320 words each; unique content is title, one-line description, sector | Enrich with real project data (section 6.2). Until then, keep them indexed but don't build more                                                | High     |
-| Opening hours aren't visible on the site  | Medium             | No hours on `/contact` or in the footer                                               | Show "Saturday to Thursday, 9 AM to 6 PM. Friday closed" on the contact page and in the footer, so the structured data matches visible content | Medium   |
-| No partner-brand pages                    | High (opportunity) | No Bangladeshi integrator ranks for Honeywell Trend / WEBs; Felix represents both     | Programmatic partner pages (section 6.1)                                                                                                       | Medium   |
-| Trust signals                             | OK                 | Address, phones, incorporation number, 400+ projects, privacy policy, terms, HTTPS    | Add the Facebook link to the footer                                                                                                            | Low      |
+| Page                              | Score        | LCP   | Layout shift |
+| --------------------------------- | ------------ | ----- | ------------ |
+| `/`                               | 87           | 3.6 s | 0            |
+| `/solutions/building-management/` | 73           | 2.3 s | **0.677**    |
+| `/solutions/fire-detection/`      | not recorded | 3.8 s | **0.677**    |
+| `/sectors/healthcare/`            | 95           | 2.9 s | 0            |
 
-### 3.4 Speed and mobile
+**Field** (real Chrome users, previous 28 days): LCP about 5 s, first paint 3.9 s, server response
+1.8 s, layout shift 0.01, no interaction data. Assessment: failed. These figures mostly describe the
+build before the one deployed on 2026-12-13.
 
-Not measured in this pass. Images were recompressed in commit `ac0c45a`. Action: run PageSpeed
-Insights on `/`, one solution page and one sector page after the certificate is renewed, and
-record LCP / INP / CLS as a baseline.
+LCP is the time until the main content appears. Good is under 2.5 s.
 
-## 4. Structured data (JSON-LD)
+| #   | Issue                                   | Impact | Evidence                                                                                                                                                                         | Fix                                                                                       | Priority |
+| --- | --------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------- |
+| S1  | Content jumps as solution pages load    | High   | The footer is the shifting element. The HTML of 40 solution, sector, project and partner pages shows "Opening page…" first and holds the real content hidden until a script runs | Delete the four `loading.tsx` files under `app/`. Likely fix, not yet tested              | Critical |
+| S2  | Fonts are large and load first          | High   | Five `.ttf` files preloaded, 699 KB, sent uncompressed                                                                                                                           | Convert to WOFF2, subset to Latin, preload only the fonts used above the fold             | High     |
+| S3  | Main image starts late and is oversized | Medium | Building Management: 1.2 s wait before the image request; no high fetch priority; 61 KiB larger than needed                                                                      | Mark the first image high priority; correct its `sizes`                                   | High     |
+| S4  | Scripts are not cached                  | Medium | JavaScript files have no `Cache-Control`; fonts are cached for 7 days. Images are already cached for a year                                                                      | Long, immutable caching for `/_next/static/` in `.htaccess`                               | High     |
+| S5  | Server is far from visitors             | Medium | Connecting took 0.25 to 0.30 s per round trip from Bangladesh (3 runs); field server response 1.8 s                                                                              | A CDN with an edge near Bangladesh (for example Cloudflare). Owner decision: it moves DNS | Medium   |
+| S6  | Unused script                           | Low    | 74 to 81 KiB flagged                                                                                                                                                             | Review after S1 to S4                                                                     | Low      |
 
-Implement with Next.js's documented approach
-(`node_modules/next/dist/docs/01-app/02-guides/json-ld.md`): a `<script type="application/ld+json">`
-rendered from a typed object, escaping `<` characters.
+### 3.3 On-page
 
-| Where                    | Types                                                                               | Content                                                                                                                                                                                                                                                   |
-| ------------------------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Root layout (every page) | `Organization` + `LocalBusiness` (single `@id` `https://felixbd.com/#organization`) | Name, logo, URL, `foundingDate` 2010-12, address (113/B Love Rd, Dhaka 1208, BD), main phone, other phones as `contactPoint`, email, `openingHoursSpecification` (Sa, Su, Mo, Tu, We, Th 09:00 to 18:00), `sameAs` Facebook only, `areaServed` Bangladesh |
-| Root layout              | `WebSite`                                                                           | Name, URL, publisher → organization `@id`                                                                                                                                                                                                                 |
-| Solution pages           | `Service` + `BreadcrumbList`                                                        | `serviceType`, provider → organization, `areaServed` Bangladesh, brand where the page names one                                                                                                                                                           |
-| Sector and project pages | `BreadcrumbList`                                                                    | Matches the visible breadcrumbs                                                                                                                                                                                                                           |
+Every page has one H1, a unique title of 60 characters or fewer and a unique description of 120 to
+160 characters. No image lacks an `alt` attribute. Organization, LocalBusiness, WebSite,
+BreadcrumbList and Service markup is present.
 
-Rules: every value must match what's visible on the page. No review/rating markup. Coordinates
-(`geo`) are added only after the Business Profile pin is placed, using the same point.
-Validate with the Rich Results Test and the Schema Markup Validator after deploy.
+| #   | Issue                          | Impact | Evidence                                                                                             | Fix                                             | Priority |
+| --- | ------------------------------ | ------ | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------- | -------- |
+| O1  | Contact description's phone    | Medium | It gives +880 1713080002; the site's main number and the Business Profile use +880 1711688680        | Use the main number in `lib/seo-copy.ts`        | High     |
+| O2  | "Learn More" link text         | Low    | Product galleries, partner list and manufacturer links                                               | Name the destination, such as "Trend WEBs-N4"   | Low      |
+| O3  | Three project photos look soft | Low    | Source files are 680 px (Beximco), 700 px (Square) and 900 px (Eastern Bank), drawn wider on desktop | Owner supplies larger originals; do not upscale | Low      |
 
-## 5. Titles, H1s and descriptions (owner review needed)
+### 3.4 Content
 
-Template suffix changes to " | Felix Controls" (17 characters). Proposed titles stay near 60
-characters including the suffix; where a title runs a little long, only the brand truncates.
-H1s change only where the current one is misspelled or says nothing; elsewhere the H1 stays and
-the title carries the keyword.
-User Prompt: The Proposed title for / won't work; make it Felix Controls Limited. Do the titles need to be that long?
+| #   | Issue                            | Impact | Evidence                                                              | Fix                                                                                                                             | Priority |
+| --- | -------------------------------- | ------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| C1  | Solution pages show little proof | High   | 217 to 443 words; only Dhaka Metro Rail is tied to a system           | For each system, add what Felix does (design, supply, commissioning, service), projects that used it, and questions clients ask | High     |
+| C2  | Project pages are very thin      | Medium | 33 to 51 words each; most share much of their wording with each other | Add real project data (section 7)                                                                                               | Medium   |
+| C3  | Partner pages are thin           | Medium | 100 to 140 words                                                      | Add projects and product lines, only as the owner confirms them                                                                 | Medium   |
 
-| Page                                    | Current title                                          | Proposed title                                                                                                                                                                                                                               | Proposed H1 (if changing)             |
-| --------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `/`                                     | Felix Controls Limited \| Engineering Better Buildings | Building Management Systems in Bangladesh \| Felix Controls                                                                                                                                                                                  | (keep)                                |
-| `/about/`                               | About Felix                                            | About Us: Building Automation Engineers Since 2010                                                                                                                                                                                           | About Felix Controls                  |
-| `/services/`                            | Engineering Services & Support                         | BMS Design, Installation & Maintenance Services                                                                                                                                                                                              | Engineering services and support      |
-| `/solutions/`                           | Solutions & Systems                                    | Building Automation & Safety Solutions in Bangladesh                                                                                                                                                                                         | (keep)                                |
-| `/sectors/`                             | Sectors                                                | Building Automation by Sector                                                                                                                                                                                                                | Sectors we serve                      |
-| `/partners/`                            | Technology Partners                                    | Technology Partners: Honeywell, Siemens, Danfoss                                                                                                                                                                                             | (keep)                                |
-| `/clients/`                             | Client References                                      | Our Clients: 100+ Organisations in Bangladesh                                                                                                                                                                                                | (keep)                                |
-| `/projects/`                            | Reference Projects                                     | BMS & Fire Safety Projects in Bangladesh                                                                                                                                                                                                     | (keep)                                |
-| `/contact/`                             | Contact                                                | Contact Us: Tejgaon, Dhaka                                                                                                                                                                                                                   | (keep)                                |
-| `/careers/`                             | Careers                                                | Engineering Careers in Dhaka                                                                                                                                                                                                                 | (keep)                                |
-| `/resources/`                           | Company Profile & Resources                            | Company Profile (PDF Download)                                                                                                                                                                                                               | (keep)                                |
-| `/solutions/building-management/`       | Integrated Building Managment System                   | Building Management System (BMS) in Bangladesh                                                                                                                                                                                               | Integrated Building Management System |
-| `/solutions/scada/`                     | Supervisory Control & Data Acquisition System          | SCADA Systems in Bangladesh (Siemens SIMATIC)                                                                                                                                                                                                | (keep)                                |
-| `/solutions/home-automation/`           | Home Automation & Lighting Control System              | Home Automation in Dhaka (Control4)                                                                                                                                                                                                          | Home Automation System                |
-| `/solutions/lighting-control/`          | Residential & Commercial Lighting Control System       | Lighting Control Systems in Bangladesh (Lutron)                                                                                                                                                                                              | (keep)                                |
-| `/solutions/fire-detection/`            | Life Safety & Critical Asset Protection                | Fire Detection & Suppression Systems (Fike)                                                                                                                                                                                                  | Fire Detection & Protection           |
-| `/solutions/security/`                  | Integreted Security Management System                  | Access Control & Security Systems (RBH Access)                                                                                                                                                                                               | Integrated Security Management System |
-| `/solutions/variable-frequency-drives/` | Variable Frequency Drives                              | Danfoss Variable Frequency Drives (VFD)                                                                                                                                                                                                      | (keep)                                |
-| `/solutions/hvac-controls/`             | HVAC Control Products                                  | HVAC Controls, Valves & Actuators (Belimo)                                                                                                                                                                                                   | (keep)                                |
-| `/solutions/sensors/`                   | Sensor Technology & Field Devices                      | Building Sensors & Field Devices (S+S)                                                                                                                                                                                                       | (keep)                                |
-| `/solutions/manual-valves/`             | Manual Valves & Accessories                            | Butterfly & Balancing Valves (Tecofi)                                                                                                                                                                                                        | (keep)                                |
-| `/solutions/parking/`                   | Parking Guidance & Managment System                    | Parking Guidance Systems in Bangladesh                                                                                                                                                                                                       | Parking Guidance & Management System  |
-| `/sectors/[slug]/`                      | `[Sector]`                                             | `[Sector] Building Automation in Bangladesh`, with specific wording for three: Healthcare → "Hospital BMS & Fire Safety in Bangladesh"; Life sciences → "Pharmaceutical BMS & GMP Monitoring"; Data centers → "Data Centre BMS & Monitoring" | (keep)                                |
-| `/projects/[slug]/`                     | `[Project]`                                            | `[Project]: [System delivered]`, e.g. "Dhaka Metro Rail Line 6: Station BMS"                                                                                                                                                                 | (keep)                                |
+An engineer should supply or check every new claim. No city pages for places without an office.
 
-Brand names in titles assume each brand is the main one used for that solution (taken from the
-"Platforms represented" list in `lib/company-data.ts`). **Owner to confirm each pairing.**
+### 3.5 Business Profile and mentions
 
-Meta descriptions: rewritten per page to 140 to 155 characters, opening with the service and
-location and ending with a reason to get in touch (e.g. design, installation and 24/7 support).
-They'll be delivered as a second review table with the implementation pull request. Copy follows
-the skill's writing guidance: plain words, no "seamless", "cutting-edge" or similar filler.
+These affect the map card as much as the ordinary results.
 
-Also add to the first paragraph of each solution page one sentence naming the service and
-"Bangladesh" if it doesn't already, so the keyword appears in the first 100 words.
+The profile exists: "Felix Controls Limited", "Automation company", 4.7 from 16 reviews, 31 photos,
+113/B Love Rd, 01711-688680.
 
-## 6. Programmatic SEO
+| #   | Issue                      | Impact | Evidence                                                                                 | Fix                                                                                                        | Priority |
+| --- | -------------------------- | ------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------- |
+| L1  | No website on the profile  | High   | Google Maps shows "Add website"; the search card has no Website button                   | Add `https://felixbd.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`                           | Critical |
+| L2  | Postcode differs           | Medium | Profile 1212, website 1208                                                               | Owner confirms the right one; use it in both places                                                        | High     |
+| L3  | Reviews are old            | Medium | Those seen are 4 to 6 years old                                                          | Ask recent clients for an honest review, with no reward and no screening; reply to each                    | Medium   |
+| L4  | Old details elsewhere      | Low    | EMIS lists a Monipuripara address; LinkedIn links to the `http://` address               | Correct both listings                                                                                      | Low      |
+| L5  | Few outside mentions found | Medium | A search for "felixbd.com" outside the site returned nothing (not a full backlink check) | Ask manufacturers whose partner claim is already public to list Felix, and clients or associations to link | Medium   |
 
-The site already uses two playbooks: **personas** (`/sectors/[slug]`, about 1,000 words each,
-in good shape) and **examples/case studies** (`/projects/[slug]`, thin). **Locations** pages
-("BMS in Chittagong", "BMS in Sylhet") are ruled out: there's one office, and city pages with
-swapped names would be doorway pages.
+Also check that the profile's category, additional services and hours (Saturday to Thursday, 9 AM to
+6 PM) are correct.
 
-### 6.1 New: partner-brand pages (integrations playbook)
+## 4. Action plan
 
-**Pattern:** `[brand] in Bangladesh`, e.g. "Honeywell Trend BMS Bangladesh", "Danfoss VFD
-Bangladesh", "Belimo actuators Bangladesh".
-**URL:** `/partners/[brand]/` (subfolder; `/partners/` becomes the hub).
-**Why:** the research found no Bangladeshi integrator page ranking for these brands. Felix has
-real first-hand data (projects delivered with each brand) that retailer listings lack.
+| Order | Action                                                        | Who         | Findings       | Done when                                                  |
+| ----- | ------------------------------------------------------------- | ----------- | -------------- | ---------------------------------------------------------- |
+| 1     | Add the website to the Business Profile; settle the postcode  | Owner       | L1, L2         | The search card has a Website button                       |
+| 2     | Search Console checks and indexing requests (section 5)       | Owner       | T1, T2, T3     | No unknown owner or security issue; pages show as indexed  |
+| 3     | Remove the loading placeholders                               | Code        | S1             | Lab layout shift under 0.1; one `<main>` in the HTML       |
+| 4     | Point `www` at the web server (section 6)                     | Owner       | T4             | The check command ends on `https://felixbd.com` with 200   |
+| 5     | Fonts, image priority, script caching                         | Code        | S2, S3, S4     | Lab LCP under 2.5 s on the four pages above                |
+| 6     | Contact description phone, link text, `/sectors/lodging`      | Code        | O1, O2, T5     | Live pages show the change                                 |
+| 7     | Collect project data and engineer notes; extend the pages     | Owner, Code | C1, C2, C3, O3 | Each solution page names its work and at least one project |
+| 8     | Reviews, listings and partner mentions                        | Owner       | L3, L4, L5     | New reviews and links appear                               |
+| 9     | Decide on a CDN; security headers, sitemap dates, smaller PDF | Owner, Code | S5, S6, T6     | Field server response under 0.8 s                          |
 
-Each page includes, from data in a new `lib/partners.ts`:
+The security headers (HSTS and others) and the 7.5 MB company profile PDF are housekeeping, not
+ranking fixes.
 
-- What Felix does with the brand (supply, design, programming, commissioning, service) and the
-  exact relationship (authorised partner, distributor, or integrator). **Only claims the owner
-  confirms.**
-- Product lines handled, linked to the matching solution page.
-- Projects that used the brand, linked to the project pages.
-- Sectors where it's typically used, linked to sector pages.
-- Support and spares in Bangladesh; enquiry call to action.
-- Link out to the manufacturer (already in `lib/official-sites.ts`).
+## 5. Search Console steps
 
-**Launch batch:** the 4 to 6 brands where Felix has the most to say (suggested: Honeywell
-Trend, Honeywell WEBs-N4, Siemens SIMATIC, Danfoss, Belimo, Fike). The rest follow only if the
-first batch indexes and the owner can supply distinct content. A brand with nothing beyond a
-name and a logo stays on the `/partners/` hub, without its own page.
+1. **Settings, Users and permissions**: remove any owner or user you don't recognise. Check the
+   ownership verification methods too; the deploy keeps `google*.html` files in `public_html`, so
+   delete any you did not add.
+2. **Security issues** and **Manual actions**: both should be clear. If not, follow the report before
+   anything else.
+3. **Sitemaps**: submit `https://felixbd.com/sitemap.xml`.
+4. **URL inspection**, then **Request indexing**, for the six solution pages not seen
+   (`building-management`, `scada`, `lighting-control`, `variable-frequency-drives`,
+   `hvac-controls`, `sensors`), then for `/`, `/contact/` and `/solutions/home-automation/` to
+   refresh their old text. There is a daily limit.
+5. **Removals**: temporarily hide the casino URLs. The hiding lasts about six months; the 404 is what
+   removes them for good.
+6. Note the **Page indexing** counts, and repeat in two weeks.
 
-### 6.2 Fix: project pages (examples playbook)
+Indexing usually takes days to weeks and is not guaranteed. Being indexed does not by itself rank a
+page for a service search.
 
-Make each page worth indexing by collecting, per project (owner to supply; a spreadsheet is fine):
+## 6. Fix `www`
 
-| Field                   | Example                                                        |
-| ----------------------- | -------------------------------------------------------------- |
-| Client and location     | [Client], [city]                                               |
-| Year / status           | [Year], [completed / ongoing]                                  |
-| Scope                   | [Design / supply / installation / commissioning / maintenance] |
-| Systems delivered       | [e.g. BMS, fire alarm interface]                               |
-| Brands used             | [Brand(s)]                                                     |
-| Size                    | [Floors / buildings / I/O points]                              |
-| What was hard / outcome | [One or two sentences in the engineer's own words]             |
-| Photos                  | [Real site photos, with permission]                            |
+DNS for the domain is at Namecheap.
 
-The template then shows the systems and brands as links to solution and partner pages, and
-"related projects" in the same sector. Projects with no data beyond what exists now stay on the
-`/projects/` listing; whether their detail pages are removed (redirected to `/projects/`) or kept
-is an owner decision once we see how many can be filled.
+1. Sign in, open **Domain List**, choose **Manage** for `felixbd.com`, then **Advanced DNS**.
+2. Find the record with Type `CNAME Record` and Host `www`, value `ghs.googlehosted.com`.
+3. Change the value to `felixbd.com` and save. Leave the `@`, `MX` and `TXT` records as they are.
+4. Wait, usually under an hour, then run:
 
-### 6.3 Later: glossary (optional, phase 4)
+```bash
+curl -sSL -o /dev/null -w '%{url_effective} %{http_code} %{num_redirects}\n' 'http://www.felixbd.com/contact/'
+```
 
-"What is a BMS", "BMS vs SCADA", "What is a VFD". Useful for early-stage searchers and for AI
-answer engines, but only worth writing if an engineer can review each article. Not scheduled.
+It should end on `https://felixbd.com/contact/` with status 200. The redirect rule and certificate
+are already in place.
 
-### 6.4 Internal linking (hub and spoke)
+## 7. Project data needed
 
-- Solutions ↔ partners ↔ projects ↔ sectors linked by shared data, not hand-written lists.
-  Solution, sector and project links come from `lib/related-links.ts`. Projects link to a solution
-  only where the record names the system (today, Dhaka Metro Rail), and no project links to a brand.
-- Every new page gets links from at least three existing pages, a breadcrumb with
-  `BreadcrumbList` markup, and a sitemap entry.
+One row per project; a spreadsheet is fine.
 
-## 7. Local SEO (Google Business Profile)
+| Field                    | Example                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| Client and location      | [Client], [city]                                           |
+| Year and status          | [Year], [completed or ongoing]                             |
+| Scope                    | [Design, supply, installation, commissioning, maintenance] |
+| Systems delivered        | [For example BMS, fire alarm interface]                    |
+| Brands used              | [Brands]                                                   |
+| Size                     | [Floors, buildings or I/O points]                          |
+| What was hard, or result | [One or two sentences from the engineer]                   |
+| Photos                   | [Real site photos at least 1600 px wide, with permission]  |
 
-The owner creates and verifies the profile; Claude can't do this. Recommended fields:
+## 8. Measurement
 
-| Field                 | Value                                                                                                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Name                  | Felix Controls Limited (no keywords added)                                                                                                                   |
-| Primary category      | The closest match available in Bangladesh, chosen from Google's picker (candidates: "Building automation company" if offered, else "Engineering consultant") |
-| Additional categories | Only those that fit, e.g. "Fire protection system supplier", "Security system supplier"                                                                      |
-| Address               | Felix Controls Limited, 113/B Love Rd, Dhaka 1208, shown (customers can visit the office)                                                                    |
-| Hours                 | Saturday to Thursday, 9 AM to 6 PM; Friday closed                                                                                                            |
-| Phone                 | +880 1713080002                                                                                                                                              |
-| Website               | `https://felixbd.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`                                                                                 |
-| Description           | Factual, no links or promotions (draft to be supplied with section 5 review)                                                                                 |
-| Photos                | Office exterior and entrance, team, real project photos                                                                                                      |
+- **Baseline:** the queries in section 2, the indexed page count from Search Console, and the lab and
+  field figures in 3.2.
+- **Every two weeks for two months:** indexed pages against the 53 in the sitemap; impressions for
+  queries that name a service; map card calls and website clicks.
+- **After 8 weeks:** work first on queries with an average position of 8 to 20.
+- **Enquiries:** GA4 and Cloudflare Web Analytics are configured. No `CONTACT_ENDPOINT` variable is
+  set in GitHub, so the form opens an email draft and the site cannot tell whether it was sent. Set an
+  endpoint to receive and count enquiries.
+- **Success:** qualified enquiries, not rankings alone.
 
-The name, address and phone must read the same on the website footer, the contact page, the
-JSON-LD, the Business Profile and the Facebook page. Ask satisfied clients for honest reviews via
-the profile's review link (no incentives, no screening).
+## 9. Owner decisions already made
 
-## 8. Implementation phases
+- The home title stays "Felix Controls Limited", and titles stay short.
+- The wording about partner relationships stays as it is.
+- All project pages are kept.
+- LinkedIn is not linked from the site.
 
-| Phase                          | Work                                                                                                                                       | Owner                              | Depends on                 |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- | -------------------------- |
-| 0. Unblock (now)               | Renew certificate; fix `www` DNS; submit sitemap in Search Console                                                                         | Owner / host                       | n/a                        |
-| 1. Technical (no copy changes) | JSON-LD (section 4); sitemap `lastModified`; shorter title suffix; fix the three typos                                                     | Claude                             | n/a                        |
-| 2. Copy (after review)         | Titles, H1s and descriptions (section 5); hours on contact page and footer; Facebook link in footer; descriptive alt text on sector photos | Claude                             | Owner approves section 5   |
-| 3. Local                       | Create and verify Business Profile; add `geo` to JSON-LD from the pin                                                                      | Owner, then Claude                 | Phase 0                    |
-| 4. Programmatic                | Partner pages launch batch (6.1); project data and template (6.2)                                                                          | Owner supplies data, Claude builds | Owner data                 |
-| 5. Measure and iterate         | Search Console baselines, striking-distance work                                                                                           | Both                               | 4 to 8 weeks after phase 2 |
+## 10. Not checked
 
-Each phase ships as its own commit (Conventional Commits) with `npm run build` and `npm run lint`
-passing and a check of the rendered JSON-LD in the browser.
-
-## 9. Measurement
-
-- **Baseline now:** Search Console clicks, impressions and indexed page count; GA4 enquiry events
-  (`contact_phone_click` and the email/form events already tracked).
-- **Note:** Search Console misreported impressions, CTR and position between 13 May 2025 and
-  27 April 2026. Compare clicks, or keep both periods after 27 April 2026.
-- **At 4 to 8 weeks:** indexed pages vs the 48 expected; brand query position; queries with
-  average position 8 to 20 (fix those first, one change at a time, 3 to 4 weeks apart).
-- **Success measure:** qualified enquiries, not rankings alone.
-
-## 10. Decisions needed from the owner
-
-1. Approve or edit the titles and H1s in section 5, including the brand pairing for each solution.  
-   -> Check the prompt added
-2. For each partner brand: the exact relationship (authorised partner / distributor / integrator)
-   that can be stated publicly, and which brands get their own page first.  
-   -> Keep it as is
-3. Whether project detail pages without enrichable data are kept or redirected.  
-   -> kept
-4. Who renews the certificate and fixes the `www` record (hosting provider or in-house).  
-   -> It will be done. I'll fix the www redirect; guide me when you're done, will you?
+- Search Console itself (indexing report, manual actions, security issues, sitemap status).
+- GA4 and Cloudflare reports, backlinks, and keyword search volumes.
+- Desktop PageSpeed (the run did not finish).
+- Server files left by the old hack. `/wp-login.php` answers with the host's browser check, which the
+  audit did not pass.

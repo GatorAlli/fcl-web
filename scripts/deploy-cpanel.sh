@@ -92,6 +92,14 @@ RewriteRule ^html/index\.html$ https://felixbd.com/ [R=301,L]
 </IfModule>
 APACHE
 
+# Next.js names its scripts, styles and fonts by content, so a changed file gets
+# a new address and browsers can reuse the old one without asking again.
+cat >"$site_dir/_next/static/.htaccess" <<'APACHE'
+<IfModule mod_headers.c>
+Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
+APACHE
+
 rsync -rt --omit-dir-times --delay-updates --delete-delay \
   "${backup_options[@]}" \
   --exclude='/.well-known/' --exclude='/.ssl-manager/' \

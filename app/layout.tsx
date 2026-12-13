@@ -14,36 +14,39 @@ import {
 } from "@/lib/site-metadata";
 import { siteJsonLd } from "@/lib/structured-data";
 
+// Latin-only copies made by scripts/subset-fonts.py. Only the fonts that show on
+// first view across the site (body, headings, hero headline) are preloaded.
 const manrope = localFont({
   src: [
-    { path: "../public/assets/manrope-variable.ttf", weight: "400" },
-    { path: "../public/assets/manrope-variable.ttf", weight: "700" },
+    { path: "./fonts/manrope-variable.woff2", weight: "400" },
+    { path: "./fonts/manrope-variable.woff2", weight: "700" },
   ],
   variable: "--font-manrope",
   display: "swap",
 });
 const poppins = localFont({
   src: [
-    { path: "../public/assets/poppins-400.ttf", weight: "400" },
-    { path: "../public/assets/poppins-700.ttf", weight: "700" },
+    { path: "./fonts/poppins-400.woff2", weight: "400" },
+    { path: "./fonts/poppins-700.woff2", weight: "700" },
   ],
   variable: "--font-poppins",
   display: "swap",
 });
 const archivo = localFont({
-  src: "../public/assets/archivo-black.ttf",
+  src: "./fonts/archivo-black.woff2",
   weight: "400",
   variable: "--font-archivo",
   display: "swap",
 });
 const plexMono = localFont({
-  src: "../public/assets/ibm-plex-mono-400.ttf",
+  src: "./fonts/ibm-plex-mono-400.woff2",
   weight: "400",
   variable: "--font-plex-mono",
   display: "swap",
+  preload: false,
 });
 const publicSans = localFont({
-  src: "../public/assets/public-sans-variable.ttf",
+  src: "./fonts/public-sans-variable.woff2",
   weight: "100 900",
   variable: "--font-public-sans",
   display: "swap",

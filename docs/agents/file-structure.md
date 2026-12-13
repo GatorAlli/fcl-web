@@ -33,7 +33,7 @@ fcl-web/
 │   ├── cpanel-deployment.md          # initial cutover, routine deployment, and rollback
 │   ├── seo-copy-review.md            # titles, descriptions and claims awaiting owner review
 │   ├── seo-keyword-research.md       # competitor/keyword research and per-page keyword map
-│   ├── seo-plan.md                   # SEO audit findings, title/schema proposals, phased plan
+│   ├── seo-plan.md                   # SEO audit of the live site and prioritized action plan
 │   └── website-readiness-plan.md     # privacy, analytics, SEO, performance, and form plan
 │
 ├── .github/
@@ -65,6 +65,7 @@ fcl-web/
 │   ├── layout.tsx                    # root layout: fonts, <StudioShell>, metadata
 │   ├── page.tsx                       # home page
 │   ├── globals.css                    # Tailwind v4 import + @theme tokens only
+│   ├── fonts/                          # Latin-only WOFF2 fonts for layout.tsx (made by subset-fonts.py)
 │   ├── not-found.tsx                  # 404 page
 │   ├── favicon.ico                    # browser-tab icon: company logo on white (16/32/48px)
 │   ├── apple-icon.png                 # 180px home-screen / touch icon: company logo on white
@@ -173,7 +174,7 @@ fcl-web/
 │       ├── managing-director-jubaer-hossain.webp # original 269×346 Managing Director portrait from his CV
 │       ├── managing-director-jubaer-hossain-restored.webp # 768×768 Managing Director portrait framed for the About page
 │       ├── felix-social-preview.jpg    # 1200×630 Open Graph / Twitter share image
-│       ├── *.ttf / *.txt               # self-hosted fonts (Archivo Black, Manrope, Poppins, Anybody) + OFL/license text
+│       ├── *.ttf / *.txt               # original fonts (sources for app/fonts) + OFL/license text
 │       ├── optimized/                  # generated, not in git: resized WebP copies (`npm run images`)
 │       ├── hero/                       # 3 hero background images
 │       ├── logos/                      # 76 files — client logos (`client-NN.{svg,png,jpg,webp}`) and partner logos (`partner-<name>.{svg,png,webp}`)
@@ -225,6 +226,7 @@ fcl-web/
     ├── download_photography.py         # script: download photography assets
     ├── enhance-projects.py              # script: enhance/process project images
     ├── optimize-images.mjs              # make resized WebP copies and the image manifest
+    ├── subset-fonts.py                  # make the Latin-only WOFF2 fonts in app/fonts
     └── verify-frontend.mjs              # script: verify frontend build/output
 ```
 
