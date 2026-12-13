@@ -8,6 +8,7 @@ import { asset, referenceProjects } from "@/lib/company-profile";
 import { Photo, EditorialSection } from "./page-parts";
 import { BrandSelect } from "./brand-select";
 import { WideChevronIcon } from "./direction-icon";
+import { cropScale } from "@/lib/project-photography";
 import { titleCase } from "@/lib/title-case";
 
 const sectors = [
@@ -82,6 +83,7 @@ export function HomeSectors() {
           className="aspect-[16/10] self-start overflow-hidden desktop:self-stretch"
           imgClassName="h-full object-cover desktop:absolute desktop:inset-0"
           alt={sector.title}
+          sizes="(max-width: 1024px) 100vw, 60vw"
         />
         <div className="bg-surface px-8 max-desktop:p-6">
           <BrandSelect
@@ -111,8 +113,7 @@ export function HomeSectors() {
                         src={asset(project.image)}
                         alt=""
                         fill
-                        sizes="(max-width: 650px) 100vw, 400px"
-                        unoptimized
+                        sizes={`(max-width: 650px) ${Math.round(100 * cropScale(project.image, 4 / 3))}vw, ${Math.round(320 * cropScale(project.image, 4 / 3))}px`}
                         className="absolute inset-0 h-full w-full object-cover"
                       />
                       <span className="relative z-[2] flex w-full items-end justify-between gap-3 p-4">

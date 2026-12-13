@@ -153,6 +153,7 @@ export default async function SolutionPage({
               alt={`${solution.short} — learn more from ${primary.name}`}
               href={primary.href}
               priority
+              sizes="(max-width: 1024px) 100vw, 610px"
               className="aspect-[3/2] bg-transparent max-desktop:order-2"
             />
             {context && contextImage && (
@@ -166,6 +167,7 @@ export default async function SolutionPage({
                   }
                   className="aspect-auto h-auto min-h-0 w-full overflow-visible bg-transparent"
                   imgClassName="h-auto object-contain desktop:max-h-[470px]"
+                  sizes="(max-width: 1024px) 100vw, 610px"
                 />
                 <figcaption className="pt-3 text-[16.5px] leading-[1.2] text-muted max-phone:text-[15.4px]">
                   {photoAlt(contextImage) ?? context.caption}

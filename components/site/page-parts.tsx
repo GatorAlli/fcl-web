@@ -90,6 +90,7 @@ export function Photo({
   imgClassName,
   priority = false,
   href,
+  sizes = "(max-width: 1024px) 100vw, 50vw",
 }: {
   name: string;
   alt: string;
@@ -97,6 +98,8 @@ export function Photo({
   imgClassName?: string;
   priority?: boolean;
   href?: string;
+  /** How wide the photo is drawn, so the browser fetches a copy that fits. */
+  sizes?: string;
 }) {
   const original = imageManifest.find((entry) => entry.file === name + ".webp");
   const official = projectPhotography[name];
@@ -117,7 +120,7 @@ export function Photo({
       alt={alt === "" ? "" : (photoAlt(name) ?? alt)}
       width={official?.width ?? (contextual ? 1800 : original!.width)}
       height={official?.height ?? (contextual ? 1200 : original!.height)}
-      unoptimized
+      sizes={sizes}
       preload={priority}
       className={cn(
         "max-w-full",

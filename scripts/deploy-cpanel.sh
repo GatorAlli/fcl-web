@@ -46,6 +46,14 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# Resized images carry a content hash in their name, so a changed image gets a
+# new address and browsers can keep the old one for good.
+<IfModule mod_headers.c>
+<FilesMatch "\.[0-9a-f]{8}-[0-9]+\.webp$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
+
 # Send www to the apex domain, keeping the path and query string.
 # /.well-known/ stays in place for certificate validation.
 <IfModule mod_rewrite.c>
@@ -53,6 +61,34 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.felixbd\.com(:[0-9]+)?$ [NC]
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://felixbd.com%{REQUEST_URI} [R=301,L]
+
+# Addresses of the company pages on the earlier websites, so their search
+# history moves to the matching new page. Anything else unknown stays a 404.
+RewriteRule ^(about-us|company|felix-about|why-felix)/?$ https://felixbd.com/about/ [R=301,L]
+RewriteRule ^html/(company|management|mission|why_felix)\.html$ https://felixbd.com/about/ [R=301,L]
+RewriteRule ^building-management-systems/?$ https://felixbd.com/solutions/building-management/ [R=301,L]
+RewriteRule ^html/bms\.html$ https://felixbd.com/solutions/building-management/ [R=301,L]
+RewriteRule ^fire-detection-protection-systems/?$ https://felixbd.com/solutions/fire-detection/ [R=301,L]
+RewriteRule ^html/fds\.html$ https://felixbd.com/solutions/fire-detection/ [R=301,L]
+RewriteRule ^home-automation-lighting-controls/?$ https://felixbd.com/solutions/home-automation/ [R=301,L]
+RewriteRule ^html/haalc\.html$ https://felixbd.com/solutions/home-automation/ [R=301,L]
+RewriteRule ^(security-systems|access-control-system)/?$ https://felixbd.com/solutions/security/ [R=301,L]
+RewriteRule ^html/ss\.html$ https://felixbd.com/solutions/security/ [R=301,L]
+RewriteRule ^hvac-control-products/?$ https://felixbd.com/solutions/hvac-controls/ [R=301,L]
+RewriteRule ^variable-frequency-drive/?$ https://felixbd.com/solutions/variable-frequency-drives/ [R=301,L]
+RewriteRule ^pharmaceuticals-monitoring-systems/?$ https://felixbd.com/sectors/life-sciences/ [R=301,L]
+RewriteRule ^html/pharma\.html$ https://felixbd.com/sectors/life-sciences/ [R=301,L]
+RewriteRule ^other-products/?$ https://felixbd.com/solutions/ [R=301,L]
+RewriteRule ^html/other_products\.html$ https://felixbd.com/solutions/ [R=301,L]
+RewriteRule ^career/?$ https://felixbd.com/careers/ [R=301,L]
+RewriteRule ^html/career\.html$ https://felixbd.com/careers/ [R=301,L]
+RewriteRule ^(enquiry|our-office)/?$ https://felixbd.com/contact/ [R=301,L]
+RewriteRule ^html/(contact\.html|enquiry\.php)$ https://felixbd.com/contact/ [R=301,L]
+RewriteRule ^project/?$ https://felixbd.com/projects/ [R=301,L]
+RewriteRule ^html/projects\.html$ https://felixbd.com/projects/ [R=301,L]
+RewriteRule ^privacy-policy/?$ https://felixbd.com/privacy/ [R=301,L]
+RewriteRule ^terms-of-use/?$ https://felixbd.com/terms/ [R=301,L]
+RewriteRule ^html/index\.html$ https://felixbd.com/ [R=301,L]
 </IfModule>
 APACHE
 

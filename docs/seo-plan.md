@@ -7,6 +7,12 @@ Drafted 2026-11-29 using the `seo-audit` and `programmatic-seo` skills
 **Status (2026-11-29):** phases 1 and 2 and the brand pages (6.1) are built on `feat/seo-plan`, not
 yet deployed. Final wording is in [seo-copy-review.md](seo-copy-review.md).
 
+**Check on 2026-12-13:** the titles, descriptions and sitemap are live and the certificate is
+renewed (expires 2027-06-28). `site:felixbd.com` on Google still lists casino spam pages from a
+compromise of an earlier site (they now return 404) and `site:felixbd.com/solutions` returns
+nothing. `www` still points at `ghs.googlehosted.com`. Next, in Search Console: check for unknown
+owners and security issues, submit the sitemap and request indexing of the solution pages.
+
 Changes from this draft, decided by the owner:
 
 - The home title is "Felix Controls Limited", and the other titles are shorter than section 5's.

@@ -1,5 +1,6 @@
 import { networkInterfaces } from "node:os";
 import type { NextConfig } from "next";
+import imageWidths from "./lib/image-widths.json";
 
 const cpanelExport = process.env.FCL_CPANEL_EXPORT === "1";
 
@@ -15,7 +16,13 @@ const nextConfig: NextConfig = {
   distDir: cpanelExport ? ".next" : (process.env.FCL_DIST_DIR ?? ".next"),
   output: cpanelExport ? "export" : undefined,
   trailingSlash: cpanelExport,
-  images: { qualities: [75, 90], unoptimized: cpanelExport },
+  // The host only serves files, so images are resized before the build and the
+  // loader picks a copy. Both use the widths in lib/image-widths.json.
+  images: {
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    ...imageWidths,
+  },
   // Static export cannot redirect; the cPanel host needs its own rule.
   redirects: cpanelExport
     ? undefined

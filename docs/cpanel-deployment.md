@@ -31,9 +31,21 @@ If the release is still building or the download fails, cPanel stops before writ
 
 The contact form posts to the URL in the `CONTACT_ENDPOINT` repository variable, which the build passes in as `NEXT_PUBLIC_CONTACT_ENDPOINT`. Add it under **GitHub → Settings → Secrets and variables → Actions → Variables**. The value is public in the built JavaScript, so use a form-service or backend URL that is safe to expose and does not embed a secret. Variables are read at build time: after changing it, push a new commit so the site is rebuilt. If the variable is empty, the form opens an email draft instead and tells the visitor nothing was delivered.
 
+## Image caching
+
+The build adds resized images under `assets/optimized/`, and the deploy script's `.htaccess` lets browsers keep them for a year. Their names include a content hash, so replacing a photo gives it a new address. After deploying, check it with an image address copied from the page source:
+
+```bash
+curl -sI 'https://felixbd.com/assets/optimized/<name>.<hash>-<width>.webp' | grep -i cache-control
+```
+
+The result should include `max-age=31536000, immutable`.
+
 ## Redirects
 
 The deploy script writes `public_html/.htaccess` on every deployment, so add redirect rules to `scripts/deploy-cpanel.sh`. Changes made to that file in cPanel, including through its **Redirects** screen, are overwritten.
+
+It also sends the company pages of the earlier websites (`/security-systems/`, `/html/bms.html` and so on) to their new equivalents with a 301. Leave other old addresses, including the casino spam, as 404s.
 
 The script sends `www.felixbd.com` to `https://felixbd.com` with a 301 that keeps the path and query string. The rule takes effect once the `www` DNS record points to the web server and the SSL certificate covers `www`. After deploying, check it:
 

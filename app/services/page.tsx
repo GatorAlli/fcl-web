@@ -99,12 +99,14 @@ export default function Services() {
               name={stagePhotos[1].name}
               alt={stagePhotos[1].alt}
               className="max-desktop:order-6"
+              sizes="(max-width: 1024px) 100vw, 25vw"
             />
             <Photo
               href="/contact"
               name={stagePhotos[2].name}
               alt={stagePhotos[2].alt}
               className="max-desktop:order-8"
+              sizes="(max-width: 1024px) 100vw, 25vw"
             />
           </div>
         </div>

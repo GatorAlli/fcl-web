@@ -10,3 +10,4 @@ skills-lock.json
 .claude/skills
 next-env.d.ts
 *.tsbuildinfo
+lib/image-manifest.json

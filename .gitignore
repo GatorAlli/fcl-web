@@ -18,6 +18,10 @@
 /.next-*/
 /out/
 
+# resized images (npm run images)
+/public/assets/optimized/
+/lib/image-manifest.json
+
 # production
 /build
 

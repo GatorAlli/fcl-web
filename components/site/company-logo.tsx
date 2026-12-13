@@ -46,8 +46,9 @@ export function CompanyLogo({
       <Image
         src={logo.file}
         alt={alt}
-        width={logo.width}
-        height={logo.height}
+        // The drawn size, not the file's, so the logo is fetched at 1x or 2x of it.
+        width={Math.ceil(logo.width * scale)}
+        height={Math.ceil(logo.height * scale)}
         className="absolute max-w-none!"
         style={{
           width: `${((logo.width * scale) / width) * 100}%`,
@@ -55,7 +56,7 @@ export function CompanyLogo({
           left: `${(((width - visibleWidth * scale) / 2 - left * scale) / width) * 100}%`,
           top: `${(((height - visibleHeight * scale) / 2 - top * scale) / height) * 100}%`,
         }}
-        unoptimized
+        unoptimized={logo.file.endsWith(".svg")}
       />
     </span>
   );

@@ -30,6 +30,15 @@ application/json` and should drop repeats of the same `submissionId`.
   inside `:where()` so any class on an element overrides them. All other styling lives in
   `className` utilities; there are no component classes or CSS modules. See [`DESIGN.md`](../../DESIGN.md) for the full spec (colors, type, spacing,
   motion).
+- **Images.** The static host cannot resize images, so `scripts/optimize-images.mjs` makes WebP
+  copies of everything in `public/assets` at the widths in `lib/image-widths.json`, and
+  `lib/image-loader.ts` points every `next/image` at them. It runs before `npm run dev` and
+  `npm run build`; after adding or replacing an image while the dev server is running, run
+  `npm run images`. Copies are never larger than the original, and the loader serves the original
+  when a copy would not be smaller. The copies and `lib/image-manifest.json` are generated and
+  ignored by git. Do not set `unoptimized` except for SVGs, and give every `fill` or
+  fluid-width image a `sizes` that matches its drawn width. With `object-cover`, count the width
+  that is cropped away too (`cropScale` in `lib/project-photography.ts`).
 - **Inline links in copy.** Solution page copy in `lib/profile-content.ts` (`profileSolutions`)
   may contain `[label](href)` links; `ProfileProse` renders internal paths with `next/link` and
   external URLs in a new tab. Use `stripLinks`/`solutionPlainText` wherever that text is used

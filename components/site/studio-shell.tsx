@@ -638,10 +638,9 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           >
             <Image
               src="/assets/felix-logo-web.png"
-              width={270}
-              height={250}
+              width={65}
+              height={60}
               alt="Felix Controls Limited"
-              unoptimized
               className="h-[60px] w-[64px] object-contain"
             />
           </Link>

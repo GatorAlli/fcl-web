@@ -4,7 +4,7 @@ import { AnimatedCopy } from "@/components/site/animated-copy";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { projectPhotography } from "@/lib/project-photography";
+import { cropScale, projectPhotography } from "@/lib/project-photography";
 import { cn } from "@/lib/utils";
 import {
   asset,
@@ -12,6 +12,19 @@ import {
   referenceProjects,
 } from "@/lib/company-profile";
 const options = projectCategories;
+/** Image `sizes` for a card photo, which fills a 16:10 box. */
+function cardSizes(count: number, image: string) {
+  const crop = cropScale(image, 16 / 10);
+  const vw = (value: number) => `${Math.round(value * crop)}vw`;
+  const px = (value: number) => `${Math.round(value * crop)}px`;
+  if (count === 1) return `(max-width: 800px) ${vw(100)}, ${px(760)}`;
+  const stacked = `(max-width: 680px) ${vw(100)}, (max-width: 1024px) ${px(640)}`;
+  if (count === 2) return `${stacked}, ${vw(50)}`;
+  if (count === 4)
+    return `${stacked}, (max-width: 1300px) ${vw(50)}, ${vw(25)}`;
+  return `${stacked}, ${vw(33)}`;
+}
+
 export function ProjectShowcase({
   category,
   onCategoryChange,
@@ -87,7 +100,7 @@ export function ProjectShowcase({
                     width={projectPhotography[project.image]?.width ?? 315}
                     height={projectPhotography[project.image]?.height ?? 154}
                     alt=""
-                    unoptimized
+                    sizes={cardSizes(items.length, project.image)}
                     className={cn(
                       "h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.05] group-focus-visible/card:scale-[1.05] motion-reduce:transition-none",
                       asset(project.image).includes("mrt-line-6") &&

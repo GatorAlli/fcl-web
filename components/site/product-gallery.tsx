@@ -17,20 +17,16 @@ export function ProductGallery({
   if (!photo) return null;
   const primary = manufacturers[profileSolutions[slug].brands[0]];
   const dimensions = media.find((item) => item.name === photo.file)!;
+  const maxWidth = Math.min(
+    dimensions.deliveredWidth,
+    dimensions.deliveredWidth < dimensions.deliveredHeight ? 560 : 960,
+  );
   return (
     <section
       className={className}
       aria-label={`${primary.name} technology photography`}
     >
-      <figure
-        className="m-0 mx-auto w-full"
-        style={{
-          maxWidth: Math.min(
-            dimensions.deliveredWidth,
-            dimensions.deliveredWidth < dimensions.deliveredHeight ? 560 : 960,
-          ),
-        }}
-      >
+      <figure className="m-0 mx-auto w-full" style={{ maxWidth }}>
         <a
           href={primary.href}
           target="_blank"
@@ -43,7 +39,7 @@ export function ProductGallery({
             alt={photo.alt}
             width={dimensions.deliveredWidth}
             height={dimensions.deliveredHeight}
-            unoptimized
+            sizes={`(max-width: ${maxWidth}px) 100vw, ${maxWidth}px`}
             className="block h-auto w-full object-contain"
           />
         </a>

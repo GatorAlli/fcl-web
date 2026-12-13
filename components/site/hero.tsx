@@ -61,9 +61,10 @@ export function Hero() {
               src={"/assets/hero/" + slide.name + ".webp"}
               alt={slide.label}
               fill
-              sizes="100vw"
+              // The 3:2 photo covers the hero, so its height can set its width. Phones
+              // show a narrow, darkened slice and get a lighter copy.
+              sizes="(max-width: 600px) 480px, max(100vw, 930px, min(1200px, 150vh - 108px))"
               preload={index === 0}
-              unoptimized
               className="object-cover"
             />
           </div>

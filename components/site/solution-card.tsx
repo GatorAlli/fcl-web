@@ -37,8 +37,8 @@ export function SolutionCard({
         src={asset(solution.cardImage ?? solution.image)}
         alt=""
         fill
-        sizes="(max-width: 700px) 50vw, 17vw"
-        unoptimized
+        // Twice the card's width: a landscape photo is cropped to fill a portrait card.
+        sizes="(max-width: 650px) 90vw, (max-width: 1024px) 62vw, 31vw"
         className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] group-focus-visible:scale-[1.05] motion-reduce:transition-none"
       />
       <span

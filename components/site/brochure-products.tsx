@@ -42,7 +42,7 @@ export function BrochureProducts({
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
-                unoptimized
+                sizes={`(max-width: ${item.width}px) 100vw, ${item.width}px`}
                 className="h-auto w-full object-contain"
                 style={{ maxWidth: item.width }}
               />
