@@ -75,8 +75,17 @@ export const solutionBodyText =
 
 export const projectColumns =
   "grid grid-cols-[minmax(0,_1.2fr)_minmax(0,_0.8fr)] gap-12 py-12 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6";
+/* Placeholders are not headings (the loading screen is part of each page's HTML), so
+   they take the heading sizes from here. Keep in step with profileArticle. */
+export const profileTitlePlaceholder =
+  "mb-6 text-[24.3px] leading-[1] phone:text-[clamp(27px,3.24vw,46.8px)]";
+
 export const projectTitle =
   "text-[31.5px] phone:text-[clamp(27.54px,3.06vw,48.96px)]";
 export const projectFacts =
   "grid grid-cols-[100px_minmax(0,_1fr)] gap-4 font-data";
 export const projectActions = "mt-6 flex flex-wrap gap-6";
+
+/** Loading placeholder block with a band of light sweeping across it. Size it with utilities. */
+export const shimmer =
+  "relative overflow-hidden rounded-[2px] bg-rule/45 after:absolute after:inset-0 after:animate-shimmer after:bg-linear-to-r after:from-transparent after:via-ink/10 after:to-transparent motion-reduce:after:hidden";
