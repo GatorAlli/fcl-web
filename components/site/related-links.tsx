@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AnimatedCopy } from "./animated-copy";
 import { titleCase } from "@/lib/title-case";
-import { textLink } from "@/components/site/styles";
+import { labelledRow, textLink } from "@/components/site/styles";
 import { cn } from "@/lib/utils";
 
 export function RelatedLinks({
@@ -15,12 +15,7 @@ export function RelatedLinks({
 }) {
   if (items.length === 0) return null;
   return (
-    <section
-      className={cn(
-        "grid grid-cols-[minmax(180px,_0.7fr)_minmax(0,_2fr)] gap-10 border-t border-rule py-8 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6",
-        className,
-      )}
-    >
+    <section className={cn(labelledRow, className)}>
       <div>
         <h2>
           <AnimatedCopy>{titleCase(title)}</AnimatedCopy>

@@ -13,7 +13,15 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { RelatedLinks } from "@/components/site/related-links";
 import { projectSector, projectSolutions } from "@/lib/related-links";
 import { titleCase } from "@/lib/title-case";
-import { container, dataLabel, textLink } from "@/components/site/styles";
+import {
+  container,
+  dataLabel,
+  projectActions,
+  projectColumns,
+  projectFacts,
+  projectTitle,
+  textLink,
+} from "@/components/site/styles";
 import { cn } from "@/lib/utils";
 export function generateStaticParams() {
   return referenceProjects.map((p) => ({ slug: p.slug }));
@@ -50,12 +58,7 @@ export default async function Project({
           { name: project.title, path: `/projects/${slug}` },
         ])}
       />
-      <article
-        className={cn(
-          container,
-          "grid grid-cols-[minmax(0,_1.2fr)_minmax(0,_0.8fr)] gap-12 py-12 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6",
-        )}
-      >
+      <article className={cn(container, projectColumns)}>
         <div>
           <Breadcrumbs
             items={[
@@ -63,13 +66,13 @@ export default async function Project({
               { label: project.title },
             ]}
           />
-          <h1 className="text-[31.5px] phone:text-[clamp(27.54px,3.06vw,48.96px)]">
+          <h1 className={projectTitle}>
             <AnimatedCopy>{titleCase(project.title)}</AnimatedCopy>
           </h1>
           <p>
             <AnimatedCopy>{project.description}</AnimatedCopy>
           </p>
-          <dl className="grid grid-cols-[100px_minmax(0,_1fr)] gap-4 font-data">
+          <dl className={projectFacts}>
             <dt>
               <AnimatedCopy>Sector</AnimatedCopy>
             </dt>
@@ -101,7 +104,7 @@ export default async function Project({
               </>
             )}
           </dl>
-          <div className="mt-6 flex flex-wrap gap-6">
+          <div className={projectActions}>
             <Link href="/services" className={textLink}>
               Engineering Services
             </Link>

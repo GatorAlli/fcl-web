@@ -8,7 +8,14 @@ import { asset, photoAlt, type Solution } from "@/lib/company-profile";
 import { DisplayText } from "./display-text";
 import { titleCase } from "@/lib/title-case";
 import { cn } from "@/lib/utils";
-import { container, sectionAction } from "./styles";
+import {
+  container,
+  introBand,
+  introGrid,
+  introLead,
+  sectionAction,
+  solutionRow,
+} from "./styles";
 export function EditorialSection({
   title,
   headingId,
@@ -205,26 +212,15 @@ export function PageIntro({
   className?: string;
 }) {
   return (
-    <div className={cn("bg-panel py-12", className)} data-tone={tone}>
-      <header
-        className={cn(
-          container,
-          image &&
-            "grid grid-cols-2 items-start gap-12 max-desktop:grid-cols-1 max-desktop:gap-6",
-        )}
-      >
+    <div className={cn(introBand, className)} data-tone={tone}>
+      <header className={cn(container, image && introGrid)}>
         <div>
           {navigation}
           <h1>
             <DisplayText text={title.replace(/\.+$/, "")} />
           </h1>
           {text && (
-            <p
-              className={cn(
-                "m-0 max-w-[65ch] text-[22px] phone:text-[15.4px]",
-                leadClassName,
-              )}
-            >
+            <p className={cn(introLead, leadClassName)}>
               <AnimatedCopy>{text}</AnimatedCopy>
             </p>
           )}
@@ -248,7 +244,7 @@ export function SolutionLinks({ items }: { items: Solution[] }) {
         <Link
           key={s.slug}
           href={`/solutions/${s.slug}`}
-          className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10 border-t border-rule py-8 text-ink hover:text-surface max-desktop:grid-cols-1 max-desktop:gap-6"
+          className={cn(solutionRow, "text-ink hover:text-surface")}
         >
           <Photo name={s.image} alt={s.short} />
           <div>

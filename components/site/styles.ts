@@ -41,3 +41,42 @@ export const profileArticle =
 /** Body copy size inside profile pages (intro lead, process and directory paragraphs). */
 export const profileText =
   "text-[19.8px] phone:text-[15.4px] leading-[1.4] max-phone:text-[16.5px]";
+
+/* Page layouts that a route's loading.tsx has to match, so both read the same classes. */
+
+export const introBand = "bg-panel py-12";
+export const introGrid =
+  "grid grid-cols-2 items-start gap-12 max-desktop:grid-cols-1 max-desktop:gap-6";
+export const introLead = "m-0 max-w-[65ch] text-[22px] phone:text-[15.4px]";
+
+/** A heading column beside its content; stacked below desktop. */
+export const labelledRow =
+  "grid grid-cols-[minmax(180px,_0.7fr)_minmax(0,_2fr)] gap-10 border-t border-rule py-8 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6";
+
+export const solutionRow =
+  "grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10 border-t border-rule py-8 max-desktop:grid-cols-1 max-desktop:gap-6";
+
+export const solutionFrame = "max-w-[1480px] pt-8 pb-12 max-phone:pb-8";
+export const solutionTopRow =
+  "mb-4 flex items-start justify-between gap-8 max-desktop:flex-wrap max-desktop:gap-4";
+/* Two independent columns, so the body copy follows the lead instead of waiting
+   for the hero photo to end. Stacked, the wrappers dissolve and the order is
+   intro, hero, body, figure. */
+export const solutionColumns =
+  "grid grid-cols-[minmax(0,_1.1fr)_minmax(0,_0.9fr)] items-start gap-[clamp(32px,4vw,64px)] max-desktop:flex max-desktop:flex-col max-desktop:items-stretch max-desktop:gap-8";
+export const solutionTextColumn = "min-w-0 max-desktop:contents";
+export const solutionMediaColumn =
+  "flex min-w-0 flex-col gap-8 max-desktop:contents";
+export const solutionLead =
+  "m-0 max-w-[52ch] text-[18.7px] leading-[1.28] text-muted phone:text-[15.4px]";
+export const solutionBody = "mt-6 min-w-0 max-desktop:order-3 max-desktop:mt-0";
+export const solutionBodyText =
+  "!text-[17.6px] !leading-[1.36] phone:!text-[15.4px]";
+
+export const projectColumns =
+  "grid grid-cols-[minmax(0,_1.2fr)_minmax(0,_0.8fr)] gap-12 py-12 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6";
+export const projectTitle =
+  "text-[31.5px] phone:text-[clamp(27.54px,3.06vw,48.96px)]";
+export const projectFacts =
+  "grid grid-cols-[100px_minmax(0,_1fr)] gap-4 font-data";
+export const projectActions = "mt-6 flex flex-wrap gap-6";

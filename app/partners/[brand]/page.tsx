@@ -15,6 +15,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 import {
   buttonVariants,
   container,
+  labelledRow,
   profileArticle,
   profileText,
   sectionAction,
@@ -88,7 +89,7 @@ export default async function BrandPage({
         </div>
       </section>
       <div className={cn(container, "py-16 max-desktop:py-10")}>
-        <section className="grid grid-cols-[minmax(180px,_0.7fr)_minmax(0,_2fr)] gap-10 border-t border-rule py-8 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6">
+        <section className={labelledRow}>
           <div>
             <h2>
               <AnimatedCopy>Product Lines</AnimatedCopy>
@@ -105,7 +106,7 @@ export default async function BrandPage({
             ))}
           </ul>
         </section>
-        <section className="grid grid-cols-[minmax(180px,_0.7fr)_minmax(0,_2fr)] gap-10 border-t border-rule py-8 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6">
+        <section className={labelledRow}>
           <div>
             <h2>
               <AnimatedCopy>Relevant Sectors</AnimatedCopy>
@@ -123,7 +124,7 @@ export default async function BrandPage({
               ))}
           </ul>
         </section>
-        <section className="grid grid-cols-[minmax(180px,_0.7fr)_minmax(0,_2fr)] gap-10 border-t border-rule py-8 max-desktop:grid-cols-[minmax(0,_1fr)] max-desktop:gap-6">
+        <section className={labelledRow}>
           <div>
             <h2>
               <AnimatedCopy>Support From Felix</AnimatedCopy>

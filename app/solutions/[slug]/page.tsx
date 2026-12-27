@@ -24,7 +24,19 @@ import {
   solutionSectors,
 } from "@/lib/related-links";
 import { titleCase } from "@/lib/title-case";
-import { container, profileArticle, textLink } from "@/components/site/styles";
+import {
+  container,
+  profileArticle,
+  solutionBody,
+  solutionBodyText,
+  solutionColumns,
+  solutionFrame,
+  solutionLead,
+  solutionMediaColumn,
+  solutionTextColumn,
+  solutionTopRow,
+  textLink,
+} from "@/components/site/styles";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -72,10 +84,8 @@ export default async function SolutionPage({
           { name: solution.short, path: `/solutions/${slug}` },
         ])}
       />
-      <div
-        className={cn(container, "max-w-[1480px] pt-8 pb-12 max-phone:pb-8")}
-      >
-        <div className="mb-4 flex items-start justify-between gap-8 max-desktop:flex-wrap max-desktop:gap-4">
+      <div className={cn(container, solutionFrame)}>
+        <div className={solutionTopRow}>
           <Breadcrumbs
             items={[
               { label: "Solutions", href: "/solutions" },
@@ -97,27 +107,21 @@ export default async function SolutionPage({
             ))}
           </div>
         </div>
-        {/* Two independent columns, so the body copy follows the lead instead of
-            waiting for the hero photo to end. Stacked, the wrappers dissolve and
-            the order is intro, hero, body, figure. */}
-        <div className="grid grid-cols-[minmax(0,_1.1fr)_minmax(0,_0.9fr)] items-start gap-[clamp(32px,4vw,64px)] max-desktop:flex max-desktop:flex-col max-desktop:items-stretch max-desktop:gap-8">
-          <div className="min-w-0 max-desktop:contents">
+        <div className={solutionColumns}>
+          <div className={solutionTextColumn}>
             <header className="max-desktop:order-1">
               <h1 className="mb-6">
                 <AnimatedCopy>{titleCase(copy.title)}</AnimatedCopy>
               </h1>
-              <p className="m-0 max-w-[52ch] text-[18.7px] leading-[1.28] text-muted phone:text-[15.4px]">
+              <p className={solutionLead}>
                 <AnimatedCopy>{solutionCopy[slug].lead}</AnimatedCopy>
               </p>
             </header>
-            <section
-              className="mt-6 min-w-0 max-desktop:order-3 max-desktop:mt-0"
-              aria-label={copy.title}
-            >
+            <section className={solutionBody} aria-label={copy.title}>
               <ProfileProse
                 paragraphs={copy.paragraphs}
                 bullets={copy.bullets}
-                className="!text-[17.6px] !leading-[1.36] phone:!text-[15.4px]"
+                className={solutionBodyText}
               />
               {copy.sections?.map((section) => (
                 <section key={section.heading} className="mt-10 max-phone:mt-8">
@@ -127,7 +131,7 @@ export default async function SolutionPage({
                   <ProfileProse
                     paragraphs={section.paragraphs}
                     bullets={section.bullets}
-                    className="!text-[17.6px] !leading-[1.36] phone:!text-[15.4px] [&>ul+p]:mt-6"
+                    className={cn(solutionBodyText, "[&>ul+p]:mt-6")}
                   />
                 </section>
               ))}
@@ -147,7 +151,7 @@ export default async function SolutionPage({
               )}
             </section>
           </div>
-          <div className="flex min-w-0 flex-col gap-8 max-desktop:contents">
+          <div className={solutionMediaColumn}>
             <Photo
               name={solution.heroImage ?? solution.image}
               alt={`${solution.short} — learn more from ${primary.name}`}
