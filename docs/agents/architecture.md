@@ -32,13 +32,18 @@ application/json` and should drop repeats of the same `submissionId`.
   motion).
 - **Images.** The static host cannot resize images, so `scripts/optimize-images.mjs` makes WebP
   copies of everything in `public/assets` at the widths in `lib/image-widths.json`, and
-  `lib/image-loader.ts` points every `next/image` at them. It runs before `npm run dev` and
+  `lib/image-loader.ts` points every `next/image` at them. The hero photos also get AVIF copies,
+  which `components/site/hero.tsx` offers first. It runs before `npm run dev` and
   `npm run build`; after adding or replacing an image while the dev server is running, run
   `npm run images`. Copies are never larger than the original, and the loader serves the original
   when a copy would not be smaller. The copies and `lib/image-manifest.json` are generated and
   ignored by git. Do not set `unoptimized` except for SVGs, and give every `fill` or
   fluid-width image a `sizes` that matches its drawn width. With `object-cover`, count the width
   that is cropped away too (`cropScale` in `lib/project-photography.ts`).
+- **Logo strips.** The home page strips each show one SVG from `public/assets/logo-strips/`, with the
+  links laid over it by `components/site/partner-strip.tsx`. After changing a logo, its entry in
+  `lib/company-logos.json` or the order in `lib/logo-strips.json`, run `npm run logos` and commit
+  the result. The Clients and Partners pages use the separate files in `public/assets/logos/`.
 - **Inline links in copy.** Solution page copy in `lib/profile-content.ts` (`profileSolutions`)
   may contain `[label](href)` links; `ProfileProse` renders internal paths with `next/link` and
   external URLs in a new tab. Use `stripLinks`/`solutionPlainText` wherever that text is used

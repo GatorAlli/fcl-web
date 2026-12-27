@@ -46,10 +46,12 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+AddType image/avif .avif
+
 # Resized images carry a content hash in their name, so a changed image gets a
 # new address and browsers can keep the old one for good.
 <IfModule mod_headers.c>
-<FilesMatch "\.[0-9a-f]{8}-[0-9]+\.webp$">
+<FilesMatch "\.[0-9a-f]{8}-[0-9]+\.(webp|avif)$">
 Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 </IfModule>

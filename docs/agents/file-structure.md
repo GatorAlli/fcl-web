@@ -126,7 +126,7 @@ fcl-web/
 │       ├── manufacturer-links.tsx      # manufacturer/partner link list
 │       ├── page-canvas.tsx             # shared black-canvas page layout wrapper
 │       ├── page-parts.tsx              # shared page section building blocks
-│       ├── partner-strip.tsx           # partner logo strip
+│       ├── partner-strip.tsx           # home page partner and client logo strips, with links over one SVG each
 │       ├── policy-page.tsx             # Privacy/Terms layout: page tabs, contents, text, summary card
 │       ├── product-gallery.tsx         # manufacturer photograph for a solution page
 │       ├── profile-prose.tsx           # long-form company profile prose renderer
@@ -149,6 +149,7 @@ fcl-web/
 │   ├── company-logos.json              # client/partner logo metadata
 │   ├── company-profile.ts              # company profile content model
 │   ├── image-loader.ts                 # next/image loader: picks a resized copy for each width
+│   ├── logo-strips.json                # logo order and spacing of the home page strips
 │   ├── image-manifest.json             # generated, not in git: resized copies available per image
 │   ├── image-widths.json               # widths shared by next.config.ts and optimize-images.mjs
 │   ├── leadership.ts                   # Managing Director + Director profile data and the Director's message
@@ -177,6 +178,7 @@ fcl-web/
 │       ├── *.ttf / *.txt               # original fonts (sources for app/fonts) + OFL/license text
 │       ├── optimized/                  # generated, not in git: resized WebP copies (`npm run images`)
 │       ├── hero/                       # 3 hero background images
+│       ├── logo-strips/                # partners.svg and clients.svg, made by build-logo-strips.mjs from logos/
 │       ├── logos/                      # 76 files — client logos (`client-NN.{svg,png,jpg,webp}`) and partner logos (`partner-<name>.{svg,png,webp}`)
 │       ├── photography/                # 37 files — sector/solution/technology photography, plus `solution-media.json` + `sources.json` metadata
 │       ├── projects/                   # 16 files — one showcase photo per project, plus `sources.json` metadata
@@ -225,6 +227,7 @@ fcl-web/
     ├── deploy-cpanel.sh                 # publish the static release for HEAD to public_html
     ├── download_photography.py         # script: download photography assets
     ├── enhance-projects.py              # script: enhance/process project images
+    ├── build-logo-strips.mjs            # combine the logos into one transparent SVG per home page strip
     ├── optimize-images.mjs              # make resized WebP copies and the image manifest
     ├── subset-fonts.py                  # make the Latin-only WOFF2 fonts in app/fonts
     └── verify-frontend.mjs              # script: verify frontend build/output

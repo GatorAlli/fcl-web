@@ -11,6 +11,7 @@ const entries = manifest as unknown as Record<string, Entry>;
 /**
  * Points every `next/image` at the resized copies made by
  * `scripts/optimize-images.mjs`, since the static host cannot resize images.
+ * A hero photo's name with `.avif` gives its AVIF copies.
  * Files without copies (SVGs, images already small) are served as they are.
  */
 export default function imageLoader({ src, width }: ImageLoaderProps) {
@@ -20,5 +21,6 @@ export default function imageLoader({ src, width }: ImageLoaderProps) {
   const match = widths.find((available) => available >= width) ?? widths.at(-1);
   if (!match) return src;
   const name = src.replace(/^\/assets\//, "").replace(/\.\w+$/, "");
-  return `/assets/optimized/${name}.${hash}-${match}.webp`;
+  const format = src.endsWith(".avif") ? "avif" : "webp";
+  return `/assets/optimized/${name}.${hash}-${match}.${format}`;
 }

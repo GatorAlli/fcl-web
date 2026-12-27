@@ -55,7 +55,9 @@ Read the matching file **before** starting that kind of work.
 | Command                | Purpose                                   |
 | ---------------------- | ----------------------------------------- |
 | `npm run dev`          | Start the Next.js dev server              |
+| `npm run start:dev`    | Same as `npm run dev`                     |
 | `npm run images`       | Resize new or changed images              |
+| `npm run logos`        | Rebuild the home page logo strips         |
 | `npm run build`        | Production build (`next build --webpack`) |
 | `npm run start`        | Run the production build                  |
 | `npm run lint`         | ESLint (flat config, Next.js rules)       |
