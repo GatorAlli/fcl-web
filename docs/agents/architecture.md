@@ -51,6 +51,8 @@ application/json` and should drop repeats of the same `submissionId`.
   and official client/project sites.
 - **Path alias:** `@/*` resolves to the repo root (`tsconfig.json`), e.g. `@/lib/company-data`.
 - **Routing:** every content section (`solutions`, `sectors`, `projects`) follows the same
-  index + `[slug]` + `loading.tsx` pattern under `app/`.
+  index + `[slug]` + `loading.tsx` pattern under `app/` (partners too, as `[brand]`). Each `loading.tsx`
+  mirrors its page's layout through class strings in `components/site/styles.ts`; change both
+  together. It is shared by every slug, so only text common to all of them is written out.
 - **`references/`** is historical/reference-only material (old PDFs, retired CSS/components,
   one-off extraction scripts) and is never imported by live app code.

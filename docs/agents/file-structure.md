@@ -133,7 +133,7 @@ fcl-web/
 │       ├── project-gallery.tsx         # project image gallery
 │       ├── project-showcase.tsx        # featured project showcase block
 │       ├── related-links.tsx           # linked list section for related solutions, sectors and projects
-│       ├── route-loading.tsx           # route-transition loading indicator
+│       ├── route-loading.tsx           # shimmer placeholder parts for the detail routes' loading.tsx
 │       ├── site-analytics.tsx          # consented GA4 + Cloudflare loading and click events
 │       ├── studio-shell.tsx            # app shell (header/footer/nav wrapper)
 │       ├── solution-card.tsx           # solution photo card and order (/solutions grid, header menus)

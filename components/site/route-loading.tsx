@@ -1,12 +1,10 @@
 /* Placeholders for the loading.tsx of the four detail routes. Those are prefetched once per
    route and shown for every slug, so only text that is the same on every page is written out. */
 import type { ReactNode } from "react";
-import { AnimatedCopy } from "@/components/site/animated-copy";
 import { cn } from "@/lib/utils";
 import { Breadcrumbs } from "./page-parts";
 import {
   container,
-  dataLabel,
   introBand,
   introGrid,
   introLead,
@@ -107,22 +105,5 @@ export function ListLoading({ widths }: { widths: string[] }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-export function RouteLoading() {
-  return (
-    <main
-      id="main"
-      className={cn(container, "py-10 text-muted")}
-      aria-busy="true"
-    >
-      <div role="status">
-        <span className={dataLabel}>FELIX CONTROLS LIMITED</span>
-        <p>
-          <AnimatedCopy>Opening page…</AnimatedCopy>
-        </p>
-      </div>
-    </main>
   );
 }
