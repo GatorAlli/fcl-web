@@ -14,7 +14,7 @@ There is **no backend, API or database**. Content lives in `lib/` modules, and t
 static export.
 
 **Stack:** React 19, TypeScript, Next.js 16 (App Router), Tailwind CSS v4, shadcn/ui and Base UI,
-class-variance-authority. Package manager: pnpm. When you add technology (Drizzle, a database,
+class-variance-authority, OGL (WebGL, Home solutions carousel only). Package manager: pnpm. When you add technology (Drizzle, a database,
 Better Auth and so on), update this line and the [architecture guide](docs/agents/architecture.md)
 in the same change.
 

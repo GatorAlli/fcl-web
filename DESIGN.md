@@ -134,6 +134,8 @@ Green primary actions use white text. Secondary actions have a quiet border, gre
 
 Both Solutions menus show the /solutions photo cards (`SolutionCard`): six across with the second row centred on desktop, sized to fit the window height; two across on phones and four from 651px, with the last card spanning two columns. The Reference Projects menu lists the five project categories, All Projects and Our Clients.
 
+Home's Solutions & services section is a full-width, endless row of portrait photographs (`FlexCarousel`, adapted from React Bits) with 45px gaps and 2px corners. It moves by drag, swipe, horizontal wheel or the left/right keys, and never captures vertical scrolling. Clicking any photograph opens its solution page; Enter opens the centred one. Each title sits on its photograph over a dark fade, as on `SolutionCard`, and turns green when pointed at. The photographs rise into place once (a plain fade for reduced motion). A hidden list holds the real links for search engines and screen readers, and is shown when WebGL 2 is unavailable.
+
 The project filter carousel sits on the project index and in Home's Reference projects section: All Projects plus the five categories, with the selected label centered and green. Selecting one updates the results, and the project index retains it in the URL. Project-specific search stays removed. The carousel uses 420ms position transitions, a roving tab stop and arrow/Home/End keys. Desktop shows the selected item and two neighbours on each side, while narrow screens show one neighbour on each side. Outgoing and incoming project galleries crossfade over 200ms, with no transform.
 
 `lib/company-data.ts` holds the supplied company facts. `CompanyDataSheet` displays them but is not currently placed on a page.

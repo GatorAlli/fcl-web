@@ -7,6 +7,8 @@
 - [Next.js](https://nextjs.org) 16 (App Router, `app/` directory)
 - [Tailwind CSS](https://tailwindcss.com) v4 (CSS-first config via `@theme` in `app/globals.css`, no `tailwind.config.*`)
 - [shadcn/ui](https://ui.shadcn.com) + [Base UI](https://base-ui.com) primitives, [class-variance-authority](https://cva.style) for variants
+- [OGL](https://github.com/oframe/ogl) for WebGL, used only by `components/site/flex-carousel.tsx` and loaded when Home's
+  Solutions & services section comes near
 - [lucide-react](https://lucide.dev) is installed but unused; icons are inline SVG
 - [pnpm](https://pnpm.io) locally; the deploy build uses `npm ci`, so `package-lock.json` must be
   kept in step with `pnpm-lock.yaml`

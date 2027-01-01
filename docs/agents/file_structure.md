@@ -144,9 +144,11 @@ fcl-web/  # Felix Controls Limited website
 │   │   ├── direction-icon.tsx  # directional icons (menu chevron, card wide chevron)
 │   │   ├── display-text.tsx  # title-cases heading text (no animation)
 │   │   ├── element-defaults.ts  # element default classes applied on <html>
+│   │   ├── flex-carousel.tsx  # WebGL image carousel adapted from React Bits
 │   │   ├── hero.tsx  # page hero section
-│   │   ├── home-expertise.tsx  # home page "expertise/solutions" section
+│   │   ├── home-expertise.tsx  # home page "Solutions & services" section: slide photos and titles
 │   │   ├── home-sectors.tsx  # home page sectors section
+│   │   ├── home-solutions-carousel.tsx  # lazy-loads the solutions carousel, with a link list fallback
 │   │   ├── json-ld.tsx  # renders a JSON-LD structured data script
 │   │   ├── leadership-profile.tsx  # About page leadership row: circular photo (left/right), bio, optional inline "Read More"
 │   │   ├── manufacturer-links.tsx  # manufacturer/partner link list
