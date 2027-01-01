@@ -14,6 +14,7 @@ import {
 import { FooterPrivacyLinks } from "./analytics-consent";
 import { CardNavPanel, MobileNavCards, type CardMenuKey } from "./card-nav";
 import { DirectionIcon } from "./direction-icon";
+import { StaggeredLabel, StaggeredMenu } from "./staggered-menu";
 import { businessDetails } from "@/lib/business-details";
 import { brandPages } from "@/lib/partners";
 import { titleCase } from "@/lib/title-case";
@@ -36,7 +37,11 @@ const footerColumn = "flex flex-col items-start gap-[10px] max-phone:gap-1.5";
 const footerContactItem = "flex flex-col items-start gap-1 max-phone:gap-0.5";
 const footerLabel = "text-[14px] text-muted max-phone:text-[12px]";
 const mobileRow =
-  "flex min-h-14 w-full items-center justify-between gap-4 border-b border-rule py-3 text-[20px] max-phone:text-[19px] text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
+  "flex min-h-14 w-full items-center justify-between gap-4 border-b border-rule py-3 text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
+const mobileMenuRow = cn(
+  mobileRow,
+  "min-h-16 py-2 text-left font-display text-[clamp(21px,6.8vw,34px)] leading-[1.2] font-bold tracking-[-0.03em] hyphens-none",
+);
 const mobileSubLink =
   "block py-2 text-[17px] max-phone:text-[16px] text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
 
@@ -95,10 +100,12 @@ function NavLabel({
 }
 function MobileSection({
   title,
+  index,
   active,
   children,
 }: {
   title: string;
+  index: number;
   active: boolean;
   children: React.ReactNode;
 }) {
@@ -106,12 +113,12 @@ function MobileSection({
     <details className="group/section" open={active || undefined}>
       <summary
         className={cn(
-          mobileRow,
+          mobileMenuRow,
           "cursor-pointer list-none [&::-webkit-details-marker]:hidden",
           active && "text-link",
         )}
       >
-        {title}
+        <StaggeredLabel index={index}>{title}</StaggeredLabel>
         <span className="h-5 w-5 shrink-0 rotate-90 transition-[transform] duration-[180ms] group-open/section:-rotate-90">
           <ActionChevron />
         </span>
@@ -131,12 +138,14 @@ const screenHidden = "invisible transition-[translate,visibility]";
 
 function MobileDrillRow({
   title,
+  index,
   panel,
   open,
   active,
   onOpen,
 }: {
   title: string;
+  index: number;
   panel: CardMenuKey;
   open: boolean;
   active: boolean;
@@ -149,12 +158,12 @@ function MobileDrillRow({
       aria-controls={`mobile-${panel}`}
       onClick={(event) => onOpen(panel, event.currentTarget)}
       className={cn(
-        mobileRow,
-        "border-x-0 border-t-0 bg-transparent px-0 text-left",
+        mobileMenuRow,
+        "border-x-0 border-t-0 bg-transparent px-0",
         active && "text-link",
       )}
     >
-      {title}
+      <StaggeredLabel index={index}>{title}</StaggeredLabel>
       <span className="h-5 w-5 shrink-0">
         <ActionChevron />
       </span>
@@ -188,7 +197,7 @@ function MobilePanel({
         onClick={onBack}
         className={cn(
           mobileRow,
-          "sticky top-0 z-10 min-h-16 justify-start border-x-0 border-t-0 bg-paper px-0 text-left font-bold",
+          "sticky top-0 z-10 min-h-16 justify-start border-x-0 border-t-0 bg-paper px-0 text-left text-[20px] font-bold max-phone:text-[19px]",
         )}
       >
         <svg
@@ -242,7 +251,7 @@ function MobileMenu({
   return (
     <nav
       ref={menu}
-      className="relative h-[calc(100svh_-_72px)] overflow-clip"
+      className="relative h-full overflow-clip"
       aria-label="Main navigation"
     >
       <div
@@ -257,12 +266,13 @@ function MobileMenu({
             href="/"
             onClick={close}
             aria-current={current("/")}
-            className={mobileRow}
+            className={mobileMenuRow}
           >
-            Home
+            <StaggeredLabel index={0}>Home</StaggeredLabel>
           </Link>
           <MobileDrillRow
             title="Solutions & Services"
+            index={1}
             panel="solutions"
             open={panel === "solutions"}
             active={
@@ -274,21 +284,15 @@ function MobileMenu({
           />
           <MobileDrillRow
             title="Reference Projects"
+            index={2}
             panel="projects"
             open={panel === "projects"}
             active={pathname.startsWith("/projects")}
             onOpen={openPanel}
           />
-          <Link
-            href="/about"
-            onClick={close}
-            aria-current={current("/about")}
-            className={mobileRow}
-          >
-            About
-          </Link>
           <MobileSection
             title="Company"
+            index={3}
             active={["/partners", "/clients", "/careers", "/resources"].some(
               (href) => pathname.startsWith(href),
             )}
@@ -322,10 +326,18 @@ function MobileMenu({
             </div>
           </MobileSection>
           <Link
+            href="/about"
+            onClick={close}
+            aria-current={current("/about")}
+            className={mobileMenuRow}
+          >
+            <StaggeredLabel index={4}>About</StaggeredLabel>
+          </Link>
+          <Link
             href="/contact"
             onClick={close}
             aria-current={current("/contact")}
-            className="mt-6 flex min-h-13 items-center justify-center bg-brand px-5 py-3.5 text-[18px] font-bold text-surface hover:bg-brand-deep hover:text-surface max-phone:text-[17px]"
+            className="mt-6 flex min-h-13 items-center justify-center bg-brand px-5 py-3.5 text-[18px] font-bold text-surface transition-[translate,opacity] delay-[420ms] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-brand-deep hover:text-surface max-phone:text-[17px] starting:translate-y-6 starting:opacity-0"
           >
             Contact Us
           </Link>
@@ -399,6 +411,9 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [menu, setMenu] = useState<CardMenuKey | "all" | null>(null);
   const cardMenu = menu === "all" ? null : menu;
+  // Counts openings of the full-screen menu. As its key, each opening starts afresh at the
+  // first screen, while a closed menu stays mounted to slide out.
+  const [menuOpening, setMenuOpening] = useState(0);
   // Kept while the dropdown slides shut, so its cards do not vanish first.
   const [lastCardMenu, setLastCardMenu] = useState<CardMenuKey>("solutions");
   if (cardMenu && cardMenu !== lastCardMenu) setLastCardMenu(cardMenu);
@@ -626,7 +641,9 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                 aria-controls="studio-menu"
                 onClick={(e) => {
                   menuButton.current = e.currentTarget;
-                  setMenu(menu === "all" ? null : "all");
+                  if (menu === "all") return close();
+                  setMenuOpening((count) => count + 1);
+                  setMenu("all");
                 }}
               >
                 <span className="block w-[24px]">
@@ -647,12 +664,12 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </div>
-        <div
-          id="studio-menu"
-          className="max-h-[calc(100svh_-_72px)] animate-menu-enter overflow-y-auto bg-paper text-ink scheme-dark"
-          hidden={menu !== "all"}
-        >
-          {menu === "all" && <MobileMenu close={close} pathname={pathname} />}
+        <div id="studio-menu">
+          {menuOpening > 0 && (
+            <StaggeredMenu key={menuOpening} open={menu === "all"}>
+              <MobileMenu close={close} pathname={pathname} />
+            </StaggeredMenu>
+          )}
         </div>
         <CardNavPanel
           menu={cardMenu ?? lastCardMenu}

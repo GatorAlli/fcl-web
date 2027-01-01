@@ -165,6 +165,7 @@ fcl-web/  # Felix Controls Limited website
 │   │   ├── route-loading.tsx  # shimmer placeholder parts for the detail routes' loading.tsx
 │   │   ├── site-analytics.tsx  # consented GA4 + Cloudflare loading and click events
 │   │   ├── solution-card.tsx  # solution photo card and order (/solutions grid)
+│   │   ├── staggered-menu.tsx  # full-screen mobile menu that slides in from the right, adapted from React Bits
 │   │   ├── studio-shell.tsx  # app shell (header/footer/nav wrapper)
 │   │   └── styles.ts  # shared Tailwind class strings (container, buttonVariants, links, profile type)
 │   └── ui/  # shared UI primitives
