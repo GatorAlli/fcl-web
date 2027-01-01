@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const projectDir = fileURLToPath(new URL("../../", import.meta.url));
 
 const FORMATTABLE_EXTENSIONS = new Set([
   ".ts",
@@ -35,7 +38,8 @@ async function main() {
 
   if (!filePath || !FORMATTABLE_EXTENSIONS.has(getExtension(filePath))) return;
 
-  spawnSync("npx", ["--no-install", "prettier", "--write", filePath], {
+  spawnSync("pnpm", ["exec", "prettier", "--write", filePath], {
+    cwd: projectDir,
     stdio: "ignore",
   });
 }

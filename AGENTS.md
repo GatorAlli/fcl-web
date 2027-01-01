@@ -1,70 +1,145 @@
 # AGENTS.md
 
-This is the **canonical** entry point for every coding agent working in this repository (Claude
-Code, Codex, or any other agent). It holds the rules that apply to every task; situational
-instructions live in [`docs/agents/`](docs/agents/). `CLAUDE.md` only imports this file — it never
-duplicates content from it.
+The single source of truth for every coding agent in this repository. Rules for every task are here;
+situational instructions are in [`docs/agents/`](docs/agents/). `CLAUDE.md` only imports this file.
 
 ## Project
 
-**Felix Controls Limited** — the marketing/brochure website for an engineering firm (building
-management systems, HVAC controls, fire & security, lighting, parking, home automation, etc.).
-It is a content-driven, image-led site: 54 routes (home, About/Services/Partners/Clients/
-Contact/Careers/Resources, Privacy/Terms, six partner brand pages, a solutions index + solution
-detail pages, a sectors index + sector detail pages, a projects index + project detail pages).
-There is currently **no backend, API, or database** — all content is authored in `lib/*.ts` data
-modules and rendered statically/server-side by Next.js.
+**Felix Controls Limited**: the marketing website for an engineering firm in Bangladesh (building
+management, SCADA, HVAC controls, fire and security, lighting, parking, home automation). Its
+visitors are potential clients and partners. It covers the company, its solutions, sectors,
+reference projects, partners, clients and contact details.
 
-**Stack:** React 19, TypeScript, Next.js 16 (App Router), Tailwind CSS v4, shadcn/ui + Base UI.
+There is **no backend, API or database**. Content lives in `lib/` modules, and the live site is a
+static export.
 
-## Read when relevant
-
-Read the matching file **before** starting that kind of work.
-
-| When you are…                                    | Read                                                             |
-| ------------------------------------------------ | ---------------------------------------------------------------- |
-| Changing code, styling, content, routes or deps  | [`docs/agents/architecture.md`](docs/agents/architecture.md)     |
-| Locating files, or adding/removing/renaming them | [`docs/agents/file-structure.md`](docs/agents/file-structure.md) |
-| Doing UI, Tailwind, README or database work      | [`docs/agents/skills.md`](docs/agents/skills.md)                 |
-| Writing a commit message                         | [`docs/agents/commits.md`](docs/agents/commits.md)               |
+**Stack:** React 19, TypeScript, Next.js 16 (App Router), Tailwind CSS v4, shadcn/ui and Base UI,
+class-variance-authority. Package manager: pnpm. When you add technology (Drizzle, a database,
+Better Auth and so on), update this line and the [architecture guide](docs/agents/architecture.md)
+in the same change.
 
 ## Working agreements (all agents)
 
-- **Format on every edit.** Run `npx prettier --write <file>` on every file you create or edit,
-  immediately after writing it. Claude Code does this automatically via the PostToolUse hook in
-  `.claude/settings.json`; every other agent must do it manually.
-- **Keep the file tree current.** Whenever a file or folder is added, removed, renamed, or
-  repurposed, update [`docs/agents/file-structure.md`](docs/agents/file-structure.md) in the _same_
-  change.
-- **Keep instructions in the right place.** Never copy or duplicate shared content into
-  `CLAUDE.md`. Rules that apply to every task go here; situational ones go in a file under
-  `docs/agents/`, with a row in the table above.
-- **Tailwind only; `app/globals.css` holds no CSS rules.** Style everything with Tailwind utility
-  classes in the markup (use `cn()` for conditional/merged classes, `cva` for variants, and a
-  shared component or exported class string for patterns reused across files). Do **not** add
-  selectors, component classes, CSS modules, or other stylesheets. `app/globals.css` may only
-  hold the Tailwind import and `@theme` tokens (colors, fonts, keyframes/animations). Element
-  defaults (headings, links, focus, scrollbar) live in `components/site/element-defaults.ts`.
-  Anything else needs the project owner's approval first, and the reason belongs in a comment
-  beside it.
-- **Ask when unclear.** If anything about a request, these instructions, or the existing code is
-  even remotely unclear, ask the project owner before acting.
+1. **Format every edit.** Run `pnpm exec prettier --write <file>` on each file you create or edit,
+   immediately after writing it. Claude Code does this through a hook; every other agent does it
+   manually. Do not reformat the whole repo unless asked.
+2. **Keep the file tree current.** When a file or folder is added, removed, renamed or repurposed,
+   update [Project file structure](#project-file-structure) in the same change.
+3. **AGENTS.md is canonical.** `CLAUDE.md` imports it and adds only Claude Code notes. Never copy
+   shared content into `CLAUDE.md`. Put situational instructions in `docs/agents/` and link them
+   here.
+4. **Ask when unclear.** If a request, these instructions or the existing code is even remotely
+   unclear, ask the project owner before acting.
+5. **Use Conventional Commits.** Follow the `conventional-commit` skill and the
+   [commit guide](docs/agents/commits.md).
+6. **Style with Tailwind utilities only.** Use `cn()` for conditional or merged classes (Prettier
+   trims spaces inside class strings, so joining them by hand breaks), `cva` for variants, and a
+   shared component or class string for patterns reused across files. `app/globals.css` holds only
+   the Tailwind import and `@theme` tokens; element defaults are in
+   `components/site/element-defaults.ts`. Any other stylesheet, selector or CSS module needs the
+   owner's approval, with the reason in a comment beside it.
+7. **Keep both lockfiles in step.** Install with pnpm. The deploy build runs `npm ci` from
+   `package-lock.json`, so after any dependency change also run `npm install --package-lock-only`
+   and commit both lockfiles.
+
+## UI decisions
+
+Before making any UI decision (layout, styling, components, motion, imagery or visible copy):
+
+1. Read the [website brief](docs/agents/website-brief.md) and the `docs/agents/ui/` section that it
+   links for your task.
+2. Use the colours and fonts below.
+3. Check [`DESIGN.md`](DESIGN.md) for how existing pages and components behave.
+
+If `DESIGN.md` disagrees with this file or the code, this file and the code win; correct
+`DESIGN.md` in the same change. Never upscale images; use genuine originals and list any gaps.
+
+### Colour palette
+
+Use the token (`bg-brand`, `text-muted`), not the hex value. Values live in `app/globals.css`; when
+one changes, update this table.
+
+| Token        | Hex       | When to use it                                                              |
+| ------------ | --------- | --------------------------------------------------------------------------- |
+| `paper`      | `#0c0c0c` | The black page canvas, and dark text on white sections.                     |
+| `panel`      | `#0c0c0c` | Panels over the canvas: intro bands, the search dialog and select popups.   |
+| `surface`    | `#ffffff` | The navbar, white sections, logo wells, and text on green or photographs.   |
+| `ink`        | `#f6f6f3` | Default text on black.                                                      |
+| `muted`      | `#dedfda` | Secondary text on black: captions, hints and field labels.                  |
+| `rule`       | `#444b46` | Dividers, section borders and loading placeholders on black.                |
+| `quiet-rule` | `#7c877e` | Borders of interactive controls: inputs, choice cards, secondary buttons.   |
+| `brand`      | `#155430` | Solid fills (primary buttons, Contact, green band) and green text on white. |
+| `brand-deep` | `#0f4025` | Hover and pressed state of `brand`.                                         |
+| `brand-wash` | `#243a2b` | Selected or highlighted backgrounds on black.                               |
+| `link`       | `#239b54` | Links, focus outlines, active states and green headings on black.           |
+| `accent`     | `#239b54` | Technical data labels, form errors and single-word emphasis on black.       |
+| `navy-wash`  | `#1a2a21` | Defined but unused; do not use it for new work.                             |
+
+- `brand` is too dark for text on black, and `link`/`accent` are too light for small text on white.
+- The white navbar in `studio-shell.tsx` writes its light-theme values literally: `#0c0c0c` text,
+  `#edf4ee` hover wash and `#dedfda` rule.
+- One dark design only: no theme switch, no gradient text and no glass cards.
+
+### Fonts
+
+All are self-hosted from `app/fonts/` and loaded in `app/layout.tsx`.
+
+| Token             | Font          | When to use it                                                                |
+| ----------------- | ------------- | ----------------------------------------------------------------------------- |
+| `font-impact`     | Archivo Black | Big statements: the home hero, Home section titles and Contact headings.      |
+| `font-display`    | Manrope       | All other headings; `h1`–`h4` use it by default.                              |
+| `font-reading`    | Poppins       | Body copy, buttons, navigation and footer; inherited from `<body>`.           |
+| `font-data`       | IBM Plex Mono | Factual data: technical labels, manufacturer names, phone and office details. |
+| `font-contact-ui` | Public Sans   | Copy and form controls on the Contact page only.                              |
+
+- `font-display` is Manrope, **not** Archivo Black.
+- Manrope and Poppins ship 400 and 700 only; Archivo Black is used at 400 (`font-normal`).
+- Never add Inter, Space Grotesk, Plus Jakarta Sans or Instrument Serif.
+
+## Skills
+
+| Skill                 | Source                                                                            | When to use it                                                            |
+| --------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `frontend-design`     | [vercel-labs/agent-eval](https://github.com/vercel-labs/agent-eval)               | Building or restyling UI: pages, sections and components.                 |
+| `tailwind-v4`         | [mastra-ai/mastra](https://github.com/mastra-ai/mastra)                           | Writing or reviewing Tailwind v4 classes and `@theme` config.             |
+| `tailwind-4-docs`     | [Lombiq/Tailwind-Agent-Skills](https://github.com/Lombiq/Tailwind-Agent-Skills)   | Looking up exact Tailwind v4 API behaviour.                               |
+| `conventional-commit` | [github/awesome-copilot](https://github.com/github/awesome-copilot)               | Writing every commit message.                                             |
+| `create-readme`       | [github/awesome-copilot](https://github.com/github/awesome-copilot)               | Drafting or restructuring `README.md`.                                    |
+| `seo-audit`           | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Auditing technical SEO, crawlability, indexing and page metadata.         |
+| `postgres-drizzle`    | [ccheney/robust-skills](https://github.com/ccheney/robust-skills)                 | Only once a Postgres and Drizzle backend is introduced (none exists yet). |
+
+Skills live in `.agents/skills/<name>/`, are symlinked into `.claude/skills/` and are tracked in
+`skills-lock.json`. Add one with
+`pnpm dlx skills add <repo-url> --skill <name> -a claude-code -a codex -y`, then add it to this
+table.
 
 ## Commands
 
-| Command                | Purpose                                   |
-| ---------------------- | ----------------------------------------- |
-| `npm run dev`          | Start the Next.js dev server              |
-| `npm run start:dev`    | Same as `npm run dev`                     |
-| `npm run images`       | Resize new or changed images              |
-| `npm run logos`        | Rebuild the home page logo strips         |
-| `npm run build`        | Production build (`next build --webpack`) |
-| `npm run start`        | Run the production build                  |
-| `npm run lint`         | ESLint (flat config, Next.js rules)       |
-| `npm run format`       | Format the whole repo with Prettier       |
-| `npm run format:check` | Check formatting without writing          |
+| Command             | Purpose                                                   |
+| ------------------- | --------------------------------------------------------- |
+| `pnpm dev`          | Resize images, then start the dev server                  |
+| `pnpm build`        | Resize images, then build for production (webpack)        |
+| `pnpm start`        | Serve the production build                                |
+| `pnpm lint`         | Run ESLint                                                |
+| `pnpm format`       | Format the whole repo with Prettier (only when asked)     |
+| `pnpm format:check` | Check formatting without writing                          |
+| `pnpm test`         | No test script or suite is configured                     |
+| `pnpm images`       | Resize new or changed images while the dev server runs    |
+| `pnpm logos`        | Rebuild the home page logo strips; commit the SVG results |
 
-There is no test suite configured yet.
+## Project file structure
+
+The annotated tree, with a purpose for every file and folder, is in
+[`docs/agents/file_structure.md`](docs/agents/file_structure.md).
+
+## Architecture and other guides
+
+| Read                                              | Before                                                                   |
+| ------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Architecture guide](docs/agents/architecture.md) | Changing code, styling, content, routes, images or dependencies.         |
+| [Website brief](docs/agents/website-brief.md)     | Any product, design, copy or QA decision.                                |
+| [Commit guide](docs/agents/commits.md)            | Committing.                                                              |
+| [cPanel deployment](docs/cpanel-deployment.md)    | Deploying or changing the build. A push to `main` starts a deploy build. |
 
 <!-- BEGIN:nextjs-agent-rules -->
 

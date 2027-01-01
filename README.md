@@ -1,80 +1,148 @@
+<div align="center">
+
+<img src="public/assets/felix-logo-web.png" alt="Felix Controls Limited logo" width="96" />
+
 # Felix Controls Limited
 
-The Felix Controls Limited frontend website, built with Next.js App Router, React, TypeScript and Tailwind CSS v4. It includes 54 pages: the homepage; About, Services, Partners, Clients, Contact, Careers and Resources; Privacy Policy and Terms of Service; six partner brand pages; a solutions index and 11 solution details; a sectors index and 9 sector details; and a projects index and 15 project references.
+**The website of an engineering firm in Bangladesh: building management, automation, energy controls and safety systems.**
 
-## Requirements
+[![Build website for cPanel](https://github.com/GatorAlli/fcl-web/actions/workflows/cpanel-build.yml/badge.svg?branch=main)](https://github.com/GatorAlli/fcl-web/actions/workflows/cpanel-build.yml)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=nextdotjs)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Node.js 22.13 or newer](https://img.shields.io/badge/Node.js->=22.13-3c873a?style=flat-square)
 
-- Node.js **20.9.0 or newer**.
-- npm, included with Node.js.
+[felixbd.com](https://felixbd.com)
 
-## Installation
+[Overview](#overview) • [Getting started](#getting-started) • [Commands](#commands) • [Configuration](#configuration) • [Checking changes](#checking-changes) • [Deployment](#deployment) • [Project layout](#project-layout)
 
-Open a terminal in the project root (the folder containing `package.json`) and install the dependencies:
+</div>
 
-```bash
-npm ci
-```
+## Overview
 
-This installs the versions recorded in `package-lock.json`, including Next.js, React, Tailwind CSS and shadcn/ui. No separate UI setup, environment variables, API keys or database are required.
+A content-led, image-led site for potential clients and partners, built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and Base UI. All content lives in `lib/`. There is no backend, database or API, and the live site is a static export.
 
-## Development
+It has 53 pages:
 
-```bash
-npm run dev
-```
+| Section       | Pages                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| Company       | Home, About, Services, Partners, Clients, Contact, Careers, Resources, Privacy Policy, Terms |
+| Solutions     | Index and 11 solutions                                                                       |
+| Sectors       | Index and 8 sectors                                                                          |
+| Projects      | Index and 15 reference projects                                                              |
+| Partner pages | 6 brands                                                                                     |
 
-Open [localhost:3000](http://localhost:3000). Changes update automatically while the server is running. Press `Ctrl+C` to stop it.
+### Features
 
-To use another port:
+- **Guided contact form.** One question per step. It posts to a configured endpoint, or opens an email draft and says that nothing was delivered.
+- **Site search** over solutions, partners, sectors and projects, run entirely in the browser.
+- **Project filters** by category, kept in the URL.
+- **Pre-sized images.** WebP copies (and AVIF for the hero) are made before each build, because the host cannot resize.
+- **Opt-in analytics** that load only after the visitor accepts.
+- **Company profile** as a downloadable PDF.
 
-```bash
-npm run dev -- --port 3001
-```
+> [!NOTE]
+> The Privacy Policy and Terms of Service are drafts awaiting review by Felix Controls.
 
-## Production
+## Getting started
 
-Build the site, then start the production server:
-
-```bash
-npm run build
-npm start
-```
-
-Open [localhost:3000](http://localhost:3000). Run `npm run build` again after changing the source before restarting the production server.
-
-The production script uses Next.js's supported Webpack compiler. Turbopack repeatedly failed to connect to its CSS worker process on this Windows setup, including outside the restricted environment. The Webpack production build passed. Development continues to use the existing Next.js default compiler.
-
-## Code checks
+You need [Node.js](https://nodejs.org) 22.13 or newer and [pnpm](https://pnpm.io/installation) 11.
 
 ```bash
-npm run lint
-npx tsc --noEmit
+pnpm install
+pnpm dev
 ```
 
-## Files
+Open [localhost:3000](http://localhost:3000). To use another port, run `pnpm dev --port 3001`. No environment variables or API keys are required.
 
-- `app/page.tsx` renders the landing page; `app/layout.tsx` loads the local Archivo Black, Manrope and Poppins font roles and page metadata. Both OFL licences are retained alongside the fonts.
-- `components/site/studio-shell.tsx` owns the shared navigation, footer and site search.
-- `components/site/` contains shared page parts, the project gallery, enquiry form, product gallery and profile viewer.
-- `lib/company-profile.ts` contains the shared solution, sector, project, partner, client and profile-page content.
-- `app/globals.css` is the sole application stylesheet. It contains the Tailwind theme, shared layout, and page-specific styles. Retired styles and components are archived under `references/retired-runtime/`.
-- `public/assets/` contains the original images, logos, fonts and font licenses.
-- `public/assets/brochure/` contains extracted images, three restored illustrative hero photos, the client logo board, product details and all 20 original profile pages. `manifest.json` records provenance and processing.
-- `public/assets/photography/` contains the optimized contextual photographs. `sources.json` records source pages, photographers and license; these are illustrative and are never passed off as named Felix project installations.
-- `public/assets/projects/` contains fifteen authentic site photographs from verified online sources, replacing the small brochure crops. `sources.json` records exact source files, credits and processing. Original brochure images remain unchanged.
-- `components/site/animated-copy.tsx` and `display-text.tsx` share the reference-style masked word reveal across headings and body copy, with a reduced-motion fallback.
-- `public/downloads/felix-company-profile.pdf` serves the real company profile.
-- `references/PROFILE_ANALYSIS.md` records every PDF section/subsection and its website use. `references/IMAGE_RESTORATION.md` records restoration prompts and limitations.
-- `DESIGN.md`, `PROJECT_SCOPE.md` and `FOUNDATION_PROMPT.md` preserve design decisions and the owner's brief.
+To run a production build:
 
-Navigation uses real routes. Project category filters persist in URL parameters; the project search box is removed. The five category names rotate through centered positions using the reference’s 420ms eased slide, depth, scale and opacity; photographs crossfade in 200ms. Keyboard navigation and reduced-motion handling remain available. Single results and incomplete rows are centered. Site search runs locally. The carousel changes every three seconds with a smooth image crossfade, previous/next arrows and reduced-motion handling. The image surface pauses rotation when clicked; reduced motion and hidden tabs stop auto-rotation. The shared accessible dropdown updates an illustrative photograph, factual description and destination for all nine sectors; its dark variant is used in the enquiry form. Clients uses the original 64-logo board without a duplicate name directory. Product illustrations retain native dimensions. The brochure viewer includes every supplied page and a real PDF download. The full-color original logo and white navbar remain. The directory footer appears only on Home and Contact; the copyright strip is omitted. No vacancies, project outcomes, endorsements, certifications have been invented. The Privacy Policy and Terms of Service are drafts awaiting Felix review.
+```bash
+pnpm build
+pnpm start
+```
 
-The enquiry form validates locally, retains values while editing its review step, and prepares an email draft. It does not submit to a server or claim the enquiry was sent. A separate backend developer can replace that delivery step with an integration. There are no API endpoints, databases, accounts or upload services.
+The build uses webpack, because Turbopack could not reach its CSS worker on the original Windows setup. Development uses the Next.js default compiler.
 
-After a successful build, run a production preview, then `node scripts/verify-frontend.mjs http://localhost:3000` to crawl generated pages, validate internal destinations and public assets, and check the real profile download. The report is saved under `references/analysis/`. Browser checks are still required for layout and interaction behavior.
+## Commands
 
-For an isolated review build, set `FCL_DIST_DIR` to a different build directory, such as `.next-brand`, for both build and start. This keeps the current preview usable while another build is prepared. Pass that directory as the crawler's third argument, for example `node scripts/verify-frontend.mjs http://localhost:3002 .next-brand`.
+| Command             | Purpose                                                   |
+| ------------------- | --------------------------------------------------------- |
+| `pnpm dev`          | Resize images, then start the dev server                  |
+| `pnpm build`        | Resize images, then build for production                  |
+| `pnpm start`        | Serve the production build                                |
+| `pnpm lint`         | Run ESLint                                                |
+| `pnpm format`       | Format the whole repository with Prettier                 |
+| `pnpm format:check` | Check formatting without writing                          |
+| `pnpm images`       | Resize images added while the dev server is running       |
+| `pnpm logos`        | Rebuild the home page logo strips; commit the SVG results |
 
-The owner authorized committing and pushing the completed website to the connected GitHub main branch, which deploys to https://fcl-web-one.vercel.app. See `references/DELIVERY_NOTES.md` for verification and source-image provenance.
+## Configuration
 
-Contact uses locally hosted Public Sans for its form and supporting text, Archivo Black for both principal headings, and IBM Plex Mono for telephone/address data. The Public Sans font and OFL license come from the official Google Fonts repository (`ofl/publicsans`); its root font variable is not preloaded on unrelated pages.
+All variables are optional and read at build time.
+
+| Variable                                     | Effect                                                           |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT`               | URL the contact form posts to. Unset, it opens an email draft.   |
+| `NEXT_PUBLIC_GA4_MEASUREMENT_ID`             | Google Analytics measurement ID                                  |
+| `NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` | Cloudflare Web Analytics token                                   |
+| `FCL_PUBLIC_URL`                             | Base URL for page metadata. Defaults to the production site.     |
+| `FCL_CPANEL_EXPORT`                          | `1` writes a static export to `out/`                             |
+| `FCL_STATIC_EXPORT`                          | `1` asks search engines not to index the pages                   |
+| `FCL_DIST_DIR`                               | Alternative build directory, for a second build beside the first |
+
+> [!WARNING]
+> `NEXT_PUBLIC_` values are visible in the published JavaScript. Never put a secret in them.
+
+## Checking changes
+
+There is no test suite. Lint and type-check:
+
+```bash
+pnpm lint
+pnpm exec tsc --noEmit
+```
+
+The site checker crawls the built pages, validates internal links and public assets, and checks the profile download. With `pnpm start` running, use a second terminal:
+
+```bash
+node scripts/verify-frontend.mjs http://localhost:3000
+```
+
+Or check the static export that gets deployed:
+
+```bash
+FCL_CPANEL_EXPORT=1 pnpm build
+node scripts/verify-frontend.mjs --static
+```
+
+The report is saved to `references/analysis/frontend-verification.json`. The checker currently treats `/apple-icon.png` as a page and reports errors for it; those are false positives. Check layout and interactions in a browser as well.
+
+## Deployment
+
+A push to `main` makes [GitHub Actions](.github/workflows/cpanel-build.yml) build the static export. Publishing it is a separate step in cPanel: **Update from Remote**, then **Deploy HEAD Commit**. See the [deployment guide](docs/cpanel-deployment.md) for the full steps, caching, redirects and rollback.
+
+> [!IMPORTANT]
+> The deploy build runs `npm ci` from `package-lock.json`. After changing dependencies, run `npm install --package-lock-only` and commit both lockfiles.
+
+## Project layout
+
+| Path               | Contents                                                    |
+| ------------------ | ----------------------------------------------------------- |
+| `app/`             | Routes, root layout, local fonts and Tailwind theme tokens  |
+| `components/site/` | Page sections, navigation, footer, search and contact form  |
+| `lib/`             | Site content and shared logic                               |
+| `public/`          | Images, logos, font licences and the company profile        |
+| `scripts/`         | Image, logo, font, checking and deployment scripts          |
+| `references/`      | Source material and archived work, not imported by the site |
+
+The [annotated file tree](docs/agents/file_structure.md) describes every file.
+
+## Documentation
+
+- [AGENTS.md](AGENTS.md): rules for coding agents, including the colour palette and fonts
+- [DESIGN.md](DESIGN.md): layout, components and motion
+- [Architecture guide](docs/agents/architecture.md): content modules, styling and the image pipeline
+- [Website brief](docs/agents/website-brief.md): product, design and QA requirements
+- [Profile analysis](references/PROFILE_ANALYSIS.md): how each section of the company profile is used
+
+Project photographs are of the actual sites. Other photography is illustrative and is never presented as a Felix installation. Sources and credits are recorded in [`public/assets/projects/sources.json`](public/assets/projects/sources.json) and [`public/assets/photography/sources.json`](public/assets/photography/sources.json).
