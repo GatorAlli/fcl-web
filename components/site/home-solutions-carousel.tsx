@@ -25,6 +25,9 @@ export function HomeSolutionsCarousel({ slides }: { slides: SolutionSlide[] }) {
   const [state, setState] = useState<"waiting" | "ready" | "unsupported">(
     "waiting",
   );
+  // Fixed when the carousel first loads: a new image address would reload the whole carousel.
+  const [imageWidth, setImageWidth] = useState(1440);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const element = ref.current;
@@ -33,6 +36,7 @@ export function HomeSolutionsCarousel({ slides }: { slides: SolutionSlide[] }) {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
+        setImageWidth(window.innerWidth > 650 ? 1440 : 1080);
         setState(supportsWebGL2() ? "ready" : "unsupported");
       },
       { rootMargin: "600px" },
@@ -51,10 +55,7 @@ export function HomeSolutionsCarousel({ slides }: { slides: SolutionSlide[] }) {
             <FlexCarousel
               label="Solutions"
               items={slides.map(({ src, title }) => ({
-                src: imageLoader({
-                  src,
-                  width: window.innerWidth > 650 ? 1440 : 1080,
-                }),
+                src: imageLoader({ src, width: imageWidth }),
                 title,
               }))}
               preset="liquid"
@@ -67,6 +68,7 @@ export function HomeSolutionsCarousel({ slides }: { slides: SolutionSlide[] }) {
               captureWheel={false}
               fit="portrait"
               bend={0}
+              onChange={setActive}
               onSelect={(index, _item, event) => {
                 const { href } = slides[index];
                 if (event.metaKey || event.ctrlKey) window.open(href, "_blank");
@@ -74,6 +76,29 @@ export function HomeSolutionsCarousel({ slides }: { slides: SolutionSlide[] }) {
               }}
             />
           )}
+        </div>
+      )}
+      {/* Which solution is centred. The carousel already announces this to screen readers. */}
+      {!unsupported && (
+        <div
+          className="mx-auto mt-5 flex max-w-[560px] items-center gap-5"
+          aria-hidden="true"
+        >
+          <div className="flex h-1 flex-1 items-center gap-1.5">
+            {slides.map(({ href }, index) => (
+              <span
+                key={href}
+                className={cn(
+                  "h-0.5 flex-1 bg-rule transition-[height,background-color] duration-300 motion-reduce:transition-none",
+                  index === active && "h-1 bg-link",
+                )}
+              />
+            ))}
+          </div>
+          <span className="font-data text-[15px] text-muted tabular-nums max-phone:text-[14px]">
+            {String(active + 1).padStart(2, "0")} /{" "}
+            {String(slides.length).padStart(2, "0")}
+          </span>
         </div>
       )}
       {/* The carousel is a canvas, so these are the links that search engines and screen readers

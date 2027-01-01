@@ -134,6 +134,7 @@ fcl-web/  # Felix Controls Limited website
 │   │   ├── animated-copy.tsx  # pass-through wrapper for body copy (no animation)
 │   │   ├── brand-select.tsx  # brand/manufacturer selector UI
 │   │   ├── brochure-products.tsx  # solution product range from the company profile
+│   │   ├── card-nav.tsx  # navbar dropdown and mobile link cards (solutions, projects), adapted from React Bits
 │   │   ├── company-data-sheet.tsx  # company facts list (not currently used by a page)
 │   │   ├── company-logo.tsx  # Felix Controls logo component
 │   │   ├── company.tsx  # company profile section component
@@ -163,7 +164,7 @@ fcl-web/  # Felix Controls Limited website
 │   │   ├── related-links.tsx  # linked list section for related solutions, sectors and projects
 │   │   ├── route-loading.tsx  # shimmer placeholder parts for the detail routes' loading.tsx
 │   │   ├── site-analytics.tsx  # consented GA4 + Cloudflare loading and click events
-│   │   ├── solution-card.tsx  # solution photo card and order (/solutions grid, header menus)
+│   │   ├── solution-card.tsx  # solution photo card and order (/solutions grid)
 │   │   ├── studio-shell.tsx  # app shell (header/footer/nav wrapper)
 │   │   └── styles.ts  # shared Tailwind class strings (container, buttonVariants, links, profile type)
 │   └── ui/  # shared UI primitives

@@ -38,6 +38,7 @@
   --animate-partner-pass: partner-pass 42s linear infinite;
   --animate-step-in: step-in 240ms ease-out both;
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-slide-progress: slide-progress 5s linear both;
 
   @keyframes menu-enter {
     from {
@@ -81,6 +82,12 @@
       transform: translateX(100%);
     }
   }
+  @keyframes slide-progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
   @keyframes partner-pass {
     to {
       transform: translateX(-50%);

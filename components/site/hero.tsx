@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { preload } from "react-dom";
 import { getImageProps } from "next/image";
 import Link from "next/link";
@@ -47,23 +47,6 @@ export function Hero() {
   const next = (current + 1) % slides.length;
   const nextReady = loaded.includes(next);
   const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: ReturnType<typeof setInterval> | undefined;
-    function update() {
-      clearInterval(timer);
-      if (nextReady && !paused && !motion.matches && !document.hidden)
-        timer = setInterval(() => setCurrent(next), 3000);
-    }
-    update();
-    motion.addEventListener("change", update);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      clearInterval(timer);
-      motion.removeEventListener("change", update);
-      document.removeEventListener("visibilitychange", update);
-    };
-  }, [paused, next, nextReady]);
 
   const first = photo(slides[0].name, slides[0].label, "avif");
   preload(first.src, {
@@ -145,6 +128,43 @@ export function Hero() {
         >
           Explore Solutions
         </Link>
+      </div>
+      <div
+        className={cn(
+          container,
+          "pointer-events-none absolute inset-x-0 bottom-0 z-[3] flex items-center gap-12 pr-0 pb-2 max-phone:gap-6 print:hidden",
+        )}
+      >
+        <div className="pointer-events-auto flex w-1/2 gap-4 max-phone:w-2/3 max-phone:gap-2">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.name}
+              type="button"
+              className="group flex h-11 flex-1 items-center"
+              aria-label={`Show image ${index + 1} of ${slides.length}`}
+              aria-current={index === current ? "true" : undefined}
+              onClick={() => setCurrent(index)}
+            >
+              <span className="block h-0.5 w-full overflow-hidden bg-surface/30 group-hover:bg-surface/60">
+                {index < current && (
+                  <span className="block h-full bg-surface" />
+                )}
+                {index === current && (
+                  // The slide changes when this line is full, so pausing it pauses both.
+                  <span
+                    className={cn(
+                      "block h-full origin-left animate-slide-progress bg-surface motion-reduce:animate-none",
+                      (paused || !nextReady) && "[animation-play-state:paused]",
+                    )}
+                    onAnimationEnd={() => setCurrent(next)}
+                  />
+                )}
+              </span>
+            </button>
+          ))}
+        </div>
+        {/* Decoration only: carries the row of lines on to the screen edge. */}
+        <span className="h-0.5 flex-1 bg-surface/30" aria-hidden="true" />
       </div>
     </section>
   );

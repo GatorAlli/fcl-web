@@ -14,7 +14,7 @@ export const metadata = sitePageMetadata(
 );
 export default function Projects() {
   return (
-    <main id="main" className="pt-[var(--reference-menu-height,0px)]">
+    <main id="main">
       <header className={cn(container, "py-[48px_32px]")}>
         <h1 className="mb-5">
           <DisplayText text="Reference of Major Projects" />

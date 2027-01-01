@@ -1,7 +1,7 @@
 "use client";
 import { AnimatedCopy } from "@/components/site/animated-copy";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -10,11 +10,10 @@ import {
   solutions,
   sectors,
   referenceProjects,
-  projectCategories,
 } from "@/lib/company-profile";
 import { FooterPrivacyLinks } from "./analytics-consent";
+import { CardNavPanel, MobileNavCards, type CardMenuKey } from "./card-nav";
 import { DirectionIcon } from "./direction-icon";
-import { orderedSolutions, SolutionCard } from "./solution-card";
 import { businessDetails } from "@/lib/business-details";
 import { brandPages } from "@/lib/partners";
 import { titleCase } from "@/lib/title-case";
@@ -23,23 +22,19 @@ import { container } from "./styles";
 
 /* The header re-points the old --ink, --accent-ink, --green-wash, --link-ink and --rule
    tokens to light-theme values. Those are written out literally below (ink #0c0c0c,
-   accent and link = brand, wash #edf4ee, rule #dedfda). The menus reset them to the
-   dark tokens, so their classes use the theme tokens directly. */
+   accent and link = brand, wash #edf4ee, rule #dedfda). The full-screen menu below desktop
+   is dark, so its classes use the theme tokens directly. */
 const headerIcon =
   "h-12 w-12 place-items-center border-0 bg-transparent p-3 text-[#0c0c0c] hover:bg-[#edf4ee] hover:text-brand";
 const primaryLink =
   "group inline-flex min-h-12 items-center gap-2.5 border-0 bg-transparent px-4 py-3 font-reading text-[16px] max-phone:text-[15px] leading-[1.12] font-normal text-[#0c0c0c] hover:text-brand focus-visible:text-brand active:text-brand aria-[current=page]:text-brand aria-expanded:text-brand";
 const navContact =
   "inline-flex min-h-12 items-center gap-2.5 border-0 bg-brand px-[22px] py-3 font-reading text-[16px] max-phone:text-[15px] leading-[1.12] font-bold text-surface hover:bg-brand-deep hover:text-surface focus-visible:text-surface active:text-surface";
-const menuLink =
-  "text-surface hover:bg-transparent hover:text-link transition-[color] duration-[180ms] ease-[ease]";
 const footerHeading =
   "m-0 mb-3 font-reading text-[18px] leading-[1.12] font-bold tracking-normal max-phone:mb-2 max-phone:text-[13.5px]";
 const footerColumn = "flex flex-col items-start gap-[10px] max-phone:gap-1.5";
 const footerContactItem = "flex flex-col items-start gap-1 max-phone:gap-0.5";
 const footerLabel = "text-[14px] text-muted max-phone:text-[12px]";
-const menuEyebrow =
-  "m-0 mb-2 border-b border-rule pb-3 text-[14px] max-phone:text-[13px] font-bold text-muted";
 const mobileRow =
   "flex min-h-14 w-full items-center justify-between gap-4 border-b border-rule py-3 text-[20px] max-phone:text-[19px] text-surface transition-[color] duration-[180ms] ease-[ease] hover:text-link aria-[current=page]:text-link";
 const mobileSubLink =
@@ -98,54 +93,6 @@ function NavLabel({
     </span>
   );
 }
-function ProjectDirectory({ close }: { close: () => void }) {
-  const navigate = (event: React.MouseEvent<HTMLAnchorElement>) =>
-    projectLinkClick(event, close);
-  return (
-    <nav
-      className="mx-auto grid w-full max-w-[1320px] grid-cols-[minmax(0,_3fr)_minmax(200px,_0.9fr)] gap-x-10 pb-5"
-      aria-label="Explore project references"
-    >
-      <div>
-        <p className={menuEyebrow}>Projects by category</p>
-        <div className="grid grid-cols-3 gap-x-10">
-          {projectCategories.slice(1).map(([value, label]) => (
-            <Link
-              href={`/projects?category=${value}`}
-              key={value}
-              onClick={navigate}
-              className={cn(
-                "block py-2 text-[17px] max-phone:text-[16px]",
-                menuLink,
-              )}
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-      </div>
-      <div className="border-l border-rule pl-8">
-        <p className={menuEyebrow}>Explore</p>
-        {[
-          ["/projects", "All Projects"],
-          ["/clients", "Our Clients"],
-        ].map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            onClick={navigate}
-            className={cn(
-              "block py-2 text-[17px] font-bold max-phone:text-[16px]",
-              menuLink,
-            )}
-          >
-            {label}
-          </Link>
-        ))}
-      </div>
-    </nav>
-  );
-}
 function MobileSection({
   title,
   active,
@@ -175,7 +122,6 @@ function MobileSection({
     </details>
   );
 }
-type MobilePanelKey = "solutions" | "projects";
 const mobileScreen =
   "absolute inset-0 overflow-y-auto overscroll-contain px-gutter duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]";
 /* Visibility is only transitioned on the way out: a screen sliding in has to be
@@ -191,10 +137,10 @@ function MobileDrillRow({
   onOpen,
 }: {
   title: string;
-  panel: MobilePanelKey;
+  panel: CardMenuKey;
   open: boolean;
   active: boolean;
-  onOpen: (panel: MobilePanelKey, opener: HTMLButtonElement) => void;
+  onOpen: (panel: CardMenuKey, opener: HTMLButtonElement) => void;
 }) {
   return (
     <button
@@ -222,7 +168,7 @@ function MobilePanel({
   onBack,
   children,
 }: {
-  panel: MobilePanelKey;
+  panel: CardMenuKey;
   title: string;
   open: boolean;
   onBack: () => void;
@@ -273,13 +219,13 @@ function MobileMenu({
   close: () => void;
   pathname: string;
 }) {
-  const [panel, setPanel] = useState<MobilePanelKey | null>(null);
+  const [panel, setPanel] = useState<CardMenuKey | null>(null);
   const menu = useRef<HTMLElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const current = (href: string) => (pathname === href ? "page" : undefined);
   const navigate = (event: React.MouseEvent<HTMLAnchorElement>) =>
     projectLinkClick(event, close);
-  const openPanel = (next: MobilePanelKey, button: HTMLButtonElement) => {
+  const openPanel = (next: CardMenuKey, button: HTMLButtonElement) => {
     opener.current = button;
     setPanel(next);
   };
@@ -391,40 +337,11 @@ function MobileMenu({
         open={panel === "solutions"}
         onBack={back}
       >
-        <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 phone:grid-cols-4">
-          {orderedSolutions.map((item) => (
-            <li key={item.slug} className="last:col-span-2">
-              <SolutionCard
-                solution={item}
-                onClick={close}
-                current={pathname === `/solutions/${item.slug}`}
-                className={cn(
-                  "aspect-[4/5]",
-                  item === orderedSolutions.at(-1) &&
-                    "aspect-[2/1] phone:aspect-auto phone:h-full",
-                )}
-                titleClassName="right-3 bottom-3 left-3 text-[15px] leading-[1.1] max-phone:text-[15px]"
-              />
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-wrap gap-2">
-          {[
-            ["/solutions", "All Solutions"],
-            ["/services", "Engineering Services"],
-            ["/sectors", "Sectors"],
-          ].map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={close}
-              aria-current={current(href)}
-              className="border border-rule px-4 py-2 text-[15px] text-surface hover:border-link hover:text-link aria-[current=page]:border-link aria-[current=page]:text-link max-phone:text-[14px]"
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
+        <MobileNavCards
+          menu="solutions"
+          pathname={pathname}
+          onNavigate={close}
+        />
       </MobilePanel>
       <MobilePanel
         panel="projects"
@@ -432,34 +349,11 @@ function MobileMenu({
         open={panel === "projects"}
         onBack={back}
       >
-        <div>
-          {projectCategories.slice(1).map(([value, label]) => (
-            <Link
-              key={value}
-              href={`/projects?category=${value}`}
-              onClick={navigate}
-              className={mobileSubLink}
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {[
-            ["/projects", "All Projects"],
-            ["/clients", "Our Clients"],
-          ].map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={navigate}
-              aria-current={current(href)}
-              className="border border-rule px-4 py-2 text-[15px] text-surface hover:border-link hover:text-link aria-[current=page]:border-link aria-[current=page]:text-link max-phone:text-[14px]"
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
+        <MobileNavCards
+          menu="projects"
+          pathname={pathname}
+          onNavigate={navigate}
+        />
       </MobilePanel>
     </nav>
   );
@@ -503,7 +397,11 @@ const searchItems = [
 export function StudioShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname().replace(/\/$/, "") || "/";
   const router = useRouter();
-  const [menu, setMenu] = useState<string | null>(null);
+  const [menu, setMenu] = useState<CardMenuKey | "all" | null>(null);
+  const cardMenu = menu === "all" ? null : menu;
+  // Kept while the dropdown slides shut, so its cards do not vanish first.
+  const [lastCardMenu, setLastCardMenu] = useState<CardMenuKey>("solutions");
+  if (cardMenu && cardMenu !== lastCardMenu) setLastCardMenu(cardMenu);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [hoverCapable, setHoverCapable] = useState(() =>
@@ -515,8 +413,6 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
   const searchButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const referenceContent = useRef<HTMLDivElement>(null);
-  const [referenceHeight, setReferenceHeight] = useState(0);
   const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const close = () => setMenu(null);
   function navigateTo(href: string) {
@@ -526,17 +422,13 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
       router.push(href);
     }
   }
-  function openProjects() {
-    navigateTo("/projects");
-    setMenu(menu === "projects" ? null : "projects");
-  }
   function cancelMenuClose() {
     if (hoverCloseTimer.current) {
       clearTimeout(hoverCloseTimer.current);
       hoverCloseTimer.current = null;
     }
   }
-  function openMenuOnHover(key: string) {
+  function openMenuOnHover(key: CardMenuKey) {
     if (!hoverCapable) return;
     cancelMenuClose();
     setMenu(key);
@@ -559,15 +451,6 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
   useEffect(() => {
-    const element = referenceContent.current;
-    if (!element) return;
-    const observer = new ResizeObserver(() =>
-      setReferenceHeight(element.getBoundingClientRect().height),
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
     delete document.documentElement.dataset.theme;
     try {
       localStorage.removeItem("felix-theme");
@@ -579,14 +462,14 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
     };
     const wheel = (e: WheelEvent) => {
       if (
-        menu === "projects" &&
+        cardMenu &&
         Math.abs(e.deltaY) > 8 &&
         !header.current?.contains(e.target as Node)
       )
         setMenu(null);
     };
     const touchMove = (e: TouchEvent) => {
-      if (menu === "projects" && !header.current?.contains(e.target as Node))
+      if (cardMenu && !header.current?.contains(e.target as Node))
         setMenu(null);
     };
     const escape = (e: KeyboardEvent) => {
@@ -605,7 +488,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
       document.removeEventListener("touchmove", touchMove);
       document.removeEventListener("keydown", escape);
     };
-  }, [menu]);
+  }, [menu, cardMenu]);
   useEffect(() => {
     if (searchOpen && !dialog.current?.open) {
       dialog.current?.showModal();
@@ -616,7 +499,6 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
   const matches = searchItems.filter((i) =>
     `${i.title} ${i.text}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
-  const menuOpen = Boolean(menu) && menu !== "projects";
   return (
     <>
       <a
@@ -657,10 +539,12 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               >
                 <NavLabel>Home</NavLabel>
               </Link>
-              {[
-                ["solutions", "Solutions & Services"],
-                ["projects", "Reference Projects"],
-              ].map(([key, label]) => {
+              {(
+                [
+                  ["solutions", "Solutions & Services"],
+                  ["projects", "Reference Projects"],
+                ] as const
+              ).map(([key, label]) => {
                 const isCurrent =
                   pathname.startsWith(`/${key}`) ||
                   (key === "solutions" && pathname === "/services") ||
@@ -669,22 +553,17 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                   <button
                     key={key}
                     aria-expanded={menu === key}
-                    aria-controls={
-                      key === "projects" ? "reference-menu" : "studio-menu"
-                    }
+                    aria-controls={`${key}-menu`}
                     onMouseEnter={() => openMenuOnHover(key)}
                     onMouseLeave={scheduleMenuClose}
                     onClick={(e) => {
                       menuButton.current = e.currentTarget;
                       if (hoverCapable) {
                         close();
-                        navigateTo(
-                          key === "projects" ? "/projects" : "/solutions",
-                        );
+                        navigateTo(`/${key}`);
                         return;
                       }
-                      if (key === "projects") openProjects();
-                      else setMenu(menu === key ? null : key);
+                      setMenu(menu === key ? null : key);
                     }}
                     className={cn(primaryLink, isCurrent && "text-brand")}
                   >
@@ -742,27 +621,25 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               </button>
               <button
                 className={cn("hidden max-desktop:grid", headerIcon)}
-                aria-label={menu ? "Close menu" : "Open menu"}
-                aria-expanded={Boolean(menu)}
-                aria-controls={
-                  menu === "projects" ? "reference-menu" : "studio-menu"
-                }
+                aria-label={menu === "all" ? "Close menu" : "Open menu"}
+                aria-expanded={menu === "all"}
+                aria-controls="studio-menu"
                 onClick={(e) => {
                   menuButton.current = e.currentTarget;
-                  setMenu(menu ? null : "all");
+                  setMenu(menu === "all" ? null : "all");
                 }}
               >
                 <span className="block w-[24px]">
                   <i
                     className={cn(
                       "my-1.5 block h-px bg-[#0c0c0c] transition-[transform] duration-[180ms]",
-                      menu && "translate-y-[3.5px] rotate-45",
+                      menu === "all" && "translate-y-[3.5px] rotate-45",
                     )}
                   />
                   <i
                     className={cn(
                       "my-1.5 block h-px bg-[#0c0c0c] transition-[transform] duration-[180ms]",
-                      menu && "-translate-y-[3.5px] -rotate-45",
+                      menu === "all" && "-translate-y-[3.5px] -rotate-45",
                     )}
                   />
                 </span>
@@ -772,95 +649,21 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
         </div>
         <div
           id="studio-menu"
-          className={cn(
-            "max-h-[calc(100svh_-_72px)] overflow-y-auto bg-paper text-ink scheme-dark",
-            menuOpen && "max-desktop:animate-menu-enter",
-          )}
-          hidden={!menu || menu === "projects"}
-          onMouseEnter={cancelMenuClose}
-          onMouseLeave={scheduleMenuClose}
+          className="max-h-[calc(100svh_-_72px)] animate-menu-enter overflow-y-auto bg-paper text-ink scheme-dark"
+          hidden={menu !== "all"}
         >
           {menu === "all" && <MobileMenu close={close} pathname={pathname} />}
-          <div
-            className="m-auto px-gutter py-7 desktop:pb-2"
-            hidden={menu === "all"}
-          >
-            {menu === "solutions" && (
-              <nav
-                /* The width follows the window height so both card rows fit without scrolling. */
-                className="mx-auto w-full max-w-[max(820px,_min(1320px,_calc((100svh_-_200px)_*_2.25_+_60px)))]"
-                aria-label="Explore solutions and services"
-              >
-                <ul className="m-0 grid list-none grid-cols-12 gap-3 p-0">
-                  {orderedSolutions.map((item) => (
-                    <li
-                      key={item.slug}
-                      className="col-span-2 nth-[7]:col-start-2"
-                    >
-                      <SolutionCard
-                        solution={item}
-                        onClick={close}
-                        current={pathname === `/solutions/${item.slug}`}
-                        titleClassName="right-3 bottom-3 left-3 text-[clamp(13px,1.2vw,18px)] leading-[1.1] max-phone:text-[13px]"
-                      />
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-3 flex justify-center gap-10 border-t border-rule pt-1">
-                  {[
-                    ["/solutions", "All Solutions"],
-                    ["/services", "Engineering Services"],
-                    ["/sectors", "Sectors"],
-                  ].map(([href, label]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={close}
-                      className={cn(
-                        "block py-2 text-[17px] font-bold",
-                        menuLink,
-                      )}
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              </nav>
-            )}
-          </div>
         </div>
-        <div
-          id="reference-menu"
-          className={cn(
-            "max-h-[calc(100svh_-_72px)] overflow-y-auto bg-paper text-ink scheme-dark aria-hidden:hidden",
-            menu === "projects" && "max-desktop:animate-menu-enter",
-          )}
-          aria-hidden={menu !== "projects"}
-          inert={menu !== "projects"}
+        <CardNavPanel
+          menu={cardMenu ?? lastCardMenu}
+          open={cardMenu !== null}
+          pathname={pathname}
+          onNavigate={(event) => projectLinkClick(event, close)}
           onMouseEnter={cancelMenuClose}
           onMouseLeave={scheduleMenuClose}
-        >
-          <div>
-            <div
-              className="m-auto px-gutter py-7 desktop:pb-2"
-              ref={referenceContent}
-            >
-              <ProjectDirectory close={close} />
-            </div>
-          </div>
-        </div>
+        />
       </header>
-      <div
-        className="bg-paper pt-[72px] text-ink print:pt-0"
-        style={
-          {
-            "--reference-menu-height":
-              menu === "projects" ? `${referenceHeight}px` : "0px",
-          } as CSSProperties
-        }
-      >
-        {children}
-      </div>
+      <div className="bg-paper pt-[72px] text-ink print:pt-0">{children}</div>
       <footer className="bg-paper text-surface print:hidden">
         {pathname === "/" && (
           <section
