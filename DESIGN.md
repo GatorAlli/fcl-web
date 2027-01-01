@@ -152,7 +152,7 @@ Headings and body copy do not animate in. `AnimatedCopy` renders its children un
 
 Menu items and links change to green on hover (180ms in menus) without background boxes. Photo cards scale to 1.05 over 500ms, and their titles change colour over 300ms. The hero crossfades its three photographs over 900ms every 3000ms, with a click-to-pause surface and no arrows; it stops for reduced motion and hidden tabs. Home counters count up once when they scroll into view. The leadership Read More panel expands over 600ms as its text appears.
 
-Client and partner logos link to each company's official site in a new tab. Partner logos move on a 42-second loop and client logos on a 256-second loop, with hover/focus pause (keyboard focus on a logo rests the strip at its start) and a keyboard-accessible pause action that is visually hidden until focused, as requested. Reduced motion shows a still strip that scrolls horizontally.
+Client and partner logos link to each company's official site in a new tab. Partner logos move on a 42-second loop. The home client strip mixes 15 clients across sectors in a 60-second loop. Both strips pause on hover or keyboard focus, and keyboard focus on a logo resets the strip to its start. The pause button appears on keyboard focus. Reduced motion shows a still strip that scrolls horizontally.
 
 While a solution, sector, partner or project page is still arriving, its `loading.tsx` shows blocks in the rule colour with a soft band of light crossing every 1.6s. Reduced motion shows still blocks. There are no stacking-card animations, sticky content layers or parallax.
 

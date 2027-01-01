@@ -18,20 +18,19 @@ function LogoStrip({
   src,
   logos,
   label,
-  slow = false,
 }: {
   src: string;
   logos: Logo[];
-  label: string;
-  slow?: boolean;
+  label: "client" | "partner";
 }) {
   const [paused, setPaused] = useState(false);
+  const isClient = label === "client";
   return (
     <div className="group relative overflow-hidden pt-2 pb-6 motion-reduce:overflow-x-auto">
       <div
         className={cn(
-          "flex w-max animate-partner-pass group-hover:[animation-play-state:paused] group-has-[:focus-visible]:[animation-play-state:paused] has-[:focus-visible]:animate-none motion-reduce:animate-none",
-          slow && "[animation-duration:256s]!",
+          "relative flex w-max animate-partner-pass group-hover:[animation-play-state:paused] group-has-[:focus-visible]:[animation-play-state:paused] has-[:focus-visible]:animate-none motion-reduce:animate-none",
+          isClient && "[animation-duration:60s]!",
           paused && "[animation-play-state:paused]",
         )}
         onBlur={(event) => {
@@ -41,11 +40,15 @@ function LogoStrip({
           }
         }}
       >
-        {[0, 1].map((copy) => (
+        {(isClient ? [0, 1, 2] : [0, 1]).map((copy) => (
           <div
-            className="relative shrink-0 motion-reduce:aria-[hidden=true]:hidden"
+            className={cn(
+              "shrink-0 motion-reduce:aria-[hidden=true]:hidden",
+              // Fill wide viewports without changing the two-copy loop width.
+              copy === 2 ? "absolute top-0 left-full" : "relative",
+            )}
             key={copy}
-            aria-hidden={copy === 1 ? true : undefined}
+            aria-hidden={copy > 0 ? true : undefined}
           >
             <Image
               src={src}
@@ -116,7 +119,6 @@ export function ClientStrip() {
   return (
     <LogoStrip
       label="client"
-      slow
       src="/assets/logo-strips/clients.svg"
       logos={strips.clients.map((id) => ({
         name:
